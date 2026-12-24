@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ХҮНС КОМПЛЕКС ХХК — Шинэ жилийн урилга 2027</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #1a0207;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+  }
+  #webgl, #fallbackCanvas {
+    position: fixed; inset: 0; z-index: 1;
+    width: 100%; height: 100%; display: block;
+  }
+  #fallbackCanvas { display: none; }
+  .top {
+    position: fixed; top: 14px; left: 0; right: 0; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .logos {
+    pointer-events: auto; display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, 0.96); padding: 7px 18px; border-radius: 14px;
+    border: 2px solid #fbbf24; box-shadow: 0 8px 25px rgba(153, 27, 27, 0.65);
+  }
+  .logos img { height: 34px; width: auto; display: block; }
+  .ln { width: 1.5px; height: 24px; background: #cbd5e1; }
+  .bar { pointer-events: auto; display: flex; gap: 8px; align-items: center; }
+  .pill {
+    background: rgba(69, 10, 18, 0.88); border: 1px solid #fbbf24;
+    color: #fde68a; padding: 6px 14px; border-radius: 99px;
+    font-size: 12px; font-weight: 700; backdrop-filter: blur(8px);
+  }
+  .sbtn {
+    cursor: pointer; background: linear-gradient(135deg, #fde047, #f59e0b);
+    border: none; color: #3b0710;
+    padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.5);
+    transition: transform 0.15s ease;
+  }
+  .sbtn:active { transform: scale(0.95); }
+  .worker-badge {
+    position: fixed; top: 105px; left: 50%; transform: translateX(-50%);
+    z-index: 18; pointer-events: none; white-space: nowrap;
+    background: rgba(153, 27, 27, 0.92); border: 1px solid #fbbf24;
+    color: #fef08a; padding: 6px 15px; border-radius: 99px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  .stage {
+    position: fixed; inset: 0; z-index: 15;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 18px; pointer-events: none;
+  }
+  .card {
+    display: none; pointer-events: auto; width: 100%; max-width: 560px;
+    background: linear-gradient(165deg, rgba(76, 5, 25, 0.86), rgba(38, 3, 12, 0.92));
+    border: 1.5px solid rgba(251, 191, 36, 0.8);
+    border-radius: 22px; padding: 18px 20px; text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(225, 29, 72, 0.3);
+    backdrop-filter: blur(10px);
+    animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card.on { display: block; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .tag {
+    display: inline-block; background: rgba(225, 29, 72, 0.4);
+    border: 1px solid #fbbf24; color: #fef08a;
+    font-size: 10.5px; font-weight: 700; padding: 4px 12px;
+    border-radius: 99px; margin-bottom: 7px; letter-spacing: 0.5px;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(18px, 3.8vw, 24px); line-height: 1.25;
+    margin-bottom: 7px; color: #fde047;
+    text-shadow: 0 2px 12px rgba(251, 191, 36, 0.35);
+  }
+  p {
+    font-size: clamp(13px, 2.2vw, 14px); line-height: 1.55;
+    color: #fff1f2; margin-bottom: 12px;
+  }
+  .nbtn {
+    cursor: pointer; border: none; width: 100%;
+    background: linear-gradient(135deg, #fde047, #d97706);
+    color: #2b040a; font-size: 15px; font-weight: 800;
+    padding: 13px 20px; border-radius: 13px;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+    transition: transform 0.15s ease;
+  }
+  .nbtn:active { transform: scale(0.98); }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin: 10px 0; text-align: left;
+  }
+  .box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 12px; padding: 9px 11px;
+    font-size: 12px; line-height: 1.5;
+  }
+  .box b { color: #fde047; display: block; margin-bottom: 2px; }
+  .wish {
+    background: rgba(225, 29, 72, 0.4); border: 1px solid #fbbf24;
+    border-radius: 10px; padding: 8px; font-size: 12px;
+    font-weight: 700; color: #fef08a; margin: 8px 0 12px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="webgl"></div>
+<canvas id="fallbackCanvas"></canvas>
+
+<div class="top">
+  <div class="logos" id="logoWrap">
+    <img src="logo2.png" alt="Logo 2" onerror="this.style.display='none'; checkLogos();">
+    <div class="ln" id="logoLine"></div>
+    <img src="logo1.jpg" alt="Logo 1" onerror="this.style.display='none'; checkLogos();">
+  </div>
+  <div class="bar">
+    <span class="pill" id="hint">Алхам 1 / 8</span>
+    <button type="button" class="sbtn" id="sbtn">🔇 Дуу асаах</button>
+  </div>
+</div>
+
+<div class="worker-badge" id="wbadge">👋 Тавтай морил! Аяллаа эхлүүлээрэй →</div>
+
+<div class="stage">
+  <div class="card on">
+    <div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН 3D АЯЛАЛ ✨</div>
+    <h1>Баярын гэрэлтсэн үйлдвэр рүү тавтай морил</h1>
+    <p>Товч бүр дээр дарахад манай хамт олны ажилтнууд зам дээр угтан авч, таныг дараагийн алхам руу чиглүүлэн үйлдвэрийн төв талбай болон баярын урилга руу хүргэх болно.</p>
+    <button type="button" class="nbtn" data-step="1">Аяллаа эхлүүлэх →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">1-Р АЛХАМ — ҮЙЛДВЭРИЙН ЭХЛЭЛ</div>
+    <h1>Бидний бүтээдэг амт, бидний хамтын хөдөлмөр</h1>
+    <p>Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү аялал бол үйлдвэрлэлийн хамт олондоо зориулсан талархал юм.</p>
+    <button type="button" class="nbtn" data-step="2">Цааш алхах →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">2-Р АЛХАМ — ТҮҮХИЙ ЭД, БЭЛТГЭЛ ХЭСЭГ</div>
+    <h1>Бүтээлийн эхлэл та бүхнээс</h1>
+    <p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p>
+    <button type="button" class="nbtn" data-step="3">Үйлдвэр лүү дөхөх →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">3-Р АЛХАМ — БОЛОВСРУУЛАЛТЫН ЦЕХ</div>
+    <h1>Амтыг бүтээх ур чадвар</h1>
+    <p>Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг ур чадвар, сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог. Мэргэжлийн ур чадвар, тууштай байдлыг тань өндрөөр үнэлж байна.</p>
+    <button type="button" class="nbtn" data-step="4">Цааш алхах →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">4-Р АЛХАМ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН</div>
+    <h1>Хэрэглэгчид хүрэх сүүлийн алхам</h1>
+    <p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p>
+    <button type="button" class="nbtn" data-step="5">Чанарын алба руу →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">5-Р АЛХАМ — ЧАНАР БА ЭРҮҮЛ АХУЙ</div>
+    <h1>Чанарын ард байдаг хариуцлага</h1>
+    <p>Ариун цэвэр, эрүүл ахуй, хяналт, шалгалтын төлөө өдөр бүр нямбай ажиллаж, үйлдвэрлэлийн найдвартай ажиллагааг хангадаг чанарын хамт олондоо чин сэтгэлийн талархал илэрхийлье.</p>
+    <button type="button" class="nbtn" data-step="6">Үйлдвэрийн төв талбай руу →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">6-Р АЛХАМ — 2027 ОН • 35 ЖИЛИЙН ОЙ</div>
+    <h1>Шинэ жилийн мэнд хүргэе!</h1>
+    <p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөрт тань баярлалаа. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b> Эрүүл энх, аз жаргал хүсье!</p>
+    <button type="button" class="nbtn" data-step="7">🎄 Баярын урилга нээх</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАНЫГ УРЬЖ БАЙНА ✨</div>
+    <h1>ШИНЭ ОНОО УГТАХ УУЛЗАЛТ</h1>
+    <p style="font-size:12.5px">2026 оны дурсамжаа хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p>
+    <div class="grid">
+      <div class="box">
+        <b>📅 Хэзээ, хаана:</b>
+        • Огноо: 2026.12.25<br>
+        • Цаг: 14:00, 16:00 цагаас<br>
+        • Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө
+      </div>
+      <div class="box">
+        <b>👔 Дресс код:</b>
+        • Эрэгтэй: Gentleman<br>
+        • Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх
+      </div>
+    </div>
+    <div class="wish">✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div>
+    <button type="button" class="nbtn" data-step="0">↻ Дахин алхах</button>
+  </div>
+</div>
+
+<!-- Зөв, найдвартай Three.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+  function checkLogos() {
+    var imgs = document.querySelectorAll('#logoWrap img');
+    var visible = 0;
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].style.display !== 'none') visible++;
+    }
+    var line = document.getElementById('logoLine');
+    if (line) line.style.display = visible < 2 ? 'none' : 'block';
+    if (visible === 0) document.getElementById('logoWrap').style.display = 'none';
+  }
+
+  var WORKER_STEPS = [
+    { msg: '👋 Тавтай морил! Аяллаа эхлүүлээрэй →', suit: 0xdc2626, hat: 0xfbbf24, side: 1.55 },
+    { msg: '🏭 Үйлдвэрлэлийн баг угтаж байна →', suit: 0xb91c1c, hat: 0xffffff, side: -1.55 },
+    { msg: '📦 Түүхий эдийн хэсэг цааш чиглүүлж байна →', suit: 0x0284c7, hat: 0xfde047, side: 1.55 },
+    { msg: '⚙️ Боловсруулах цех урагш урьж байна →', suit: 0xea580c, hat: 0xffffff, side: -1.55 },
+    { msg: '🎁 Савлах цех дараагийн алхам руу →', suit: 0x059669, hat: 0xfde047, side: 1.55 },
+    { msg: '🔬 Чанарын алба шалгаад цааш явууллаа →', suit: 0xf8fafc, hat: 0xdc2626, side: -1.55 },
+    { msg: '🎆 35 жилийн ойн баярын салют! →', suit: 0xdc2626, hat: 0xfbbf24, side: 1.75 },
+    { msg: '🥂 Баярын уулзалтад тавтай морил!', suit: 0x991b1b, hat: 0xfde047, side: -1.75 }
+  ];
+
+  var CAM_Z = [34, 29, 24, 19, 14.5, 10, 5.5, 2.2];
+  var CAM_X = [0, -1.1, 1.2, -0.9, 1.0, -0.7, 0, 0];
+  var currentStep = 0;
+  var targetZ = CAM_Z[0];
+  var targetX = CAM_X[0];
+  var pushPulse = 0;
+
+  // Хөгжим тоглуулагч (Бүх хөтөч дээр ажиллана)
+  var audioCtx = null, soundEnabled = false, musicTimer = null;
+  var NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00 };
+  var MELODY = [
+    ['E4', 240], ['E4', 240], ['E4', 480], ['E4', 240], ['E4', 240], ['E4', 480],
+    ['E4', 240], ['G4', 240], ['C4', 340], ['D4', 150], ['E4', 820],
+    ['F4', 240], ['F4', 240], ['F4', 340], ['F4', 150], ['F4', 240], ['E4', 240],
+    ['E4', 240], ['E4', 240], ['G4', 240], ['G4', 240], ['F4', 240], ['D4', 240], ['C4', 900]
+  ];
+
+  function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var buf = audioCtx.createBuffer(1, 1, 22050);
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function startMusic() {
+    if (!unlockAudio()) return;
+    clearTimeout(musicTimer);
+    var idx = 0;
+    function playNext() {
+      if (!soundEnabled) return;
+      try {
+        var item = MELODY[idx];
+        var freq = NOTES[item[0]];
+        var dur = item[1];
+        var now = audioCtx.currentTime;
+
+        var osc = audioCtx.createOscillator();
+        var osc2 = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur / 1000);
+
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + dur / 1000);
+        osc2.stop(now + dur / 1000);
+      } catch (e) {}
+      idx = (idx + 1) % MELODY.length;
+      musicTimer = setTimeout(playNext, dur + 35);
+    }
+    playNext();
+  }
+
+  var sbtn = document.getElementById('sbtn');
+  sbtn.addEventListener('click', function () {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? '🔊 Дуу: асаалттай' : '🔇 Дуу асаах';
+    if (soundEnabled) startMusic();
+    else clearTimeout(musicTimer);
+  });
+
+  // 3D Хөдөлгүүр эхлүүлэх (Three.js амжилттай ачаалсан эсэхийг шалгана)
+  var useWebGL = false;
+  var workerSuitMat, workerHatMat, launchFireworkFn = function () {};
+
+  try {
+    if (typeof THREE !== 'undefined') {
+      var container = document.getElementById('webgl');
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x28040c);
+      scene.fog = new THREE.FogExp2(0x3b0612, 0.021);
+
+      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 120);
+      camera.position.set(0, 2.5, CAM_Z[0]);
+
+      var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.appendChild(renderer.domElement);
+
+      // Гэрэлтүүлэг
+      var hemiLight = new THREE.HemisphereLight(0xffccd5, 0x450a14, 1.2);
+      scene.add(hemiLight);
+
+      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.3);
+      dirLight.position.set(8, 18, 14);
+      scene.add(dirLight);
+
+      var redAmbient = new THREE.PointLight(0xff1e42, 2.4, 48);
+      redAmbient.position.set(0, 8, 12);
+      scene.add(redAmbient);
+
+      // Цаст талбай
+      var ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(140, 140),
+        new THREE.MeshStandardMaterial({ color: 0xffe4e6, roughness: 0.75 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      scene.add(ground);
+
+      // Улаан хивсэн зам
+      var road = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.4, 80),
+        new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.45 })
+      );
+      road.rotation.x = -Math.PI / 2;
+      road.position.set(0, 0.02, 10);
+      scene.add(road);
+
+      var goldMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.8
+      });
+
+      var trimGeo = new THREE.BoxGeometry(0.18, 0.06, 80);
+      var leftTrim = new THREE.Mesh(trimGeo, goldMat);
+      leftTrim.position.set(-2.2, 0.03, 10);
+      scene.add(leftTrim);
+
+      var rightTrim = new THREE.Mesh(trimGeo, goldMat);
+      rightTrim.position.set(2.2, 0.03, 10);
+      scene.add(rightTrim);
+
+      for (var st = -14; st <= 36; st += 2.2) {
+        var stone = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.03, 0.9), goldMat);
+        stone.position.set(0, 0.03, st);
+        scene.add(stone);
+      }
+
+      var redBallMat = new THREE.MeshStandardMaterial({
+        color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.55, roughness: 0.15, metalness: 0.75
+      });
+
+      function createPineTree(x, z, scale) {
+        var group = new THREE.Group();
+        var trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.24, 0.9, 8),
+          new THREE.MeshStandardMaterial({ color: 0x451a03 })
+        );
+        trunk.position.y = 0.45;
+        group.add(trunk);
+
+        var leafMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.65 });
+        var snowMat = new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.4 });
+        var levels = [
+          { y: 1.3, r: 1.25, h: 1.6 },
+          { y: 2.2, r: 0.95, h: 1.4 },
+          { y: 3.0, r: 0.65, h: 1.1 }
+        ];
+
+        for (var i = 0; i < levels.length; i++) {
+          var lv = levels[i];
+          var cone = new THREE.Mesh(new THREE.ConeGeometry(lv.r, lv.h, 10), leafMat);
+          cone.position.y = lv.y;
+          group.add(cone);
+
+          var cap = new THREE.Mesh(new THREE.ConeGeometry(lv.r * 0.48, lv.h * 0.42, 10), snowMat);
+          cap.position.y = lv.y + lv.h * 0.3;
+          group.add(cap);
+
+          for (var b = 0; b < 4; b++) {
+            var ang = (b * Math.PI) / 2 + i * 0.5;
+            var ball = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), redBallMat);
+            ball.position.set(Math.cos(ang) * (lv.r * 0.78), lv.y - lv.h * 0.25, Math.sin(ang) * (lv.r * 0.78));
+            group.add(ball);
+          }
+        }
+
+        var star = new THREE.Mesh(new THREE.OctahedronGeometry(0.18), goldMat);
+        star.position.y = 3.7;
+        group.add(star);
+
+        group.position.set(x, 0, z);
+        group.scale.setScalar(scale);
+        scene.add(group);
+      }
+
+      function createStreetLamp(x, z) {
+        var lamp = new THREE.Group();
+        var pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.07, 0.11, 3.4, 8),
+          new THREE.MeshStandardMaterial({ color: 0x1c1917, metalness: 0.7 })
+        );
+        pole.position.y = 1.7;
+        lamp.add(pole);
+
+        var ribbon = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.35, 10), redBallMat);
+        ribbon.position.y = 2.4;
+        lamp.add(ribbon);
+
+        var hangingBall = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 12), redBallMat);
+        hangingBall.position.set(x > 0 ? -0.35 : 0.35, 2.2, 0);
+        lamp.add(hangingBall);
+
+        var lantern = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.24, 0.16, 0.42, 6),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a })
+        );
+        lantern.position.y = 3.55;
+        lamp.add(lantern);
+
+        var roof = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.25, 6), redBallMat);
+        roof.position.y = 3.88;
+        lamp.add(roof);
+
+        var ptLight = new THREE.PointLight(0xffb703, 1.35, 11);
+        ptLight.position.set(0, 3.5, 0);
+        lamp.add(ptLight);
+
+        lamp.position.set(x, 0, z);
+        scene.add(lamp);
+      }
+
+      for (var zPos = -10; zPos <= 34; zPos += 4.5) {
+        createStreetLamp(-2.7, zPos);
+        createStreetLamp(2.7, zPos);
+        createPineTree(-4.8 - Math.random() * 2, zPos + 1.8, 0.9 + Math.random() * 0.4);
+        createPineTree(4.8 + Math.random() * 2, zPos + 1.8, 0.9 + Math.random() * 0.4);
+      }
+
+      for (var fz = -24; fz <= 36; fz += 3.8) {
+        createPineTree(-9 - Math.random() * 8, fz, 1.1 + Math.random() * 0.6);
+        createPineTree(9 + Math.random() * 8, fz, 1.1 + Math.random() * 0.6);
+      }
+
+      // 3D Үйлдвэр
+      var factoryGroup = new THREE.Group();
+      factoryGroup.position.set(0, 0, -14);
+
+      var wallRedMat = new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.45 });
+      var wallDarkRedMat = new THREE.MeshStandardMaterial({ color: 0x4c0519, roughness: 0.5 });
+      var roofSnowMat = new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.3 });
+      var winGlowMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+
+      function addFactoryBlock(x, w, h, d, mat) {
+        var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        mesh.position.set(x, h / 2, 0);
+        factoryGroup.add(mesh);
+
+        var roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.3, d + 0.4), roofSnowMat);
+        roof.position.set(x, h + 0.15, 0);
+        factoryGroup.add(roof);
+
+        var trim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.45, 0.18, d + 0.45), goldMat);
+        trim.position.set(x, h - 0.1, 0);
+        factoryGroup.add(trim);
+
+        for (var wy = 1.5; wy < h - 1.2; wy += 1.6) {
+          for (var wx = x - w / 2 + 1.1; wx <= x + w / 2 - 1.1; wx += 1.4) {
+            var win = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.95), winGlowMat);
+            win.position.set(wx, wy, d / 2 + 0.03);
+            factoryGroup.add(win);
+          }
+        }
+      }
+
+      addFactoryBlock(0, 7.6, 5.4, 5.0, wallRedMat);
+      addFactoryBlock(-6.2, 4.8, 3.8, 4.2, wallDarkRedMat);
+      addFactoryBlock(6.2, 4.8, 3.8, 4.2, wallDarkRedMat);
+
+      [-2.2, 2.2].forEach(function (cx) {
+        var stack = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.38, 0.48, 3.5, 12),
+          new THREE.MeshStandardMaterial({ color: 0x3b0712 })
+        );
+        stack.position.set(cx, 6.8, -0.8);
+        factoryGroup.add(stack);
+
+        var ring = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.3, 12), goldMat);
+        ring.position.set(cx, 8.1, -0.8);
+        factoryGroup.add(ring);
+      });
+
+      var signCanvas = document.createElement('canvas');
+      signCanvas.width = 512;
+      signCanvas.height = 96;
+      var sctx = signCanvas.getContext('2d');
+      sctx.fillStyle = '#2b040a';
+      sctx.fillRect(0, 0, 512, 96);
+      sctx.strokeStyle = '#fbbf24';
+      sctx.lineWidth = 8;
+      sctx.strokeRect(4, 4, 504, 88);
+      sctx.fillStyle = '#fde047';
+      sctx.font = 'bold 34px sans-serif';
+      sctx.textAlign = 'center';
+      sctx.textBaseline = 'middle';
+      sctx.fillText('ХҮНС КОМПЛЕКС ХХК', 256, 50);
+
+      var signBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 1.05, 0.25),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) })
+      );
+      signBoard.position.set(0, 4.65, 2.6);
+      factoryGroup.add(signBoard);
+
+      createPineTree(0, -10.5, 1.35);
+
+      var factoryGlow = new THREE.PointLight(0xff4d6d, 3.2, 24);
+      factoryGlow.position.set(0, 4, 4);
+      factoryGroup.add(factoryGlow);
+      scene.add(factoryGroup);
+
+      // 3D Угтах Ажилтан
+      var workerGroup = new THREE.Group();
+      workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+      workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 });
+      var skinMat = new THREE.MeshStandardMaterial({ color: 0xfed7aa });
+
+      var bodyMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.32, 0.95, 12), workerSuitMat);
+      bodyMesh.position.y = 0.95;
+      workerGroup.add(bodyMesh);
+
+      var beltMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 12), goldMat);
+      beltMesh.position.y = 0.85;
+      workerGroup.add(beltMesh);
+
+      var headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), skinMat);
+      headMesh.position.y = 1.65;
+      workerGroup.add(headMesh);
+
+      var hatMesh = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), workerHatMat);
+      hatMesh.position.y = 1.72;
+      workerGroup.add(hatMesh);
+
+      var armPivot = new THREE.Group();
+      armPivot.position.set(0, 1.32, 0);
+      var armMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.65, 8), workerSuitMat);
+      armMesh.position.set(0, -0.25, 0);
+      armPivot.add(armMesh);
+      var gloveMesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), goldMat);
+      gloveMesh.position.set(0, -0.58, 0);
+      armPivot.add(gloveMesh);
+      workerGroup.add(armPivot);
+
+      workerGroup.position.set(1.55, 0, CAM_Z[0] - 4.2);
+      scene.add(workerGroup);
+
+      // Цас ба хөвөх улаан бөмбөлгүүд
+      var snowCount = 450;
+      var snowGeo = new THREE.BufferGeometry();
+      var snowPos = new Float32Array(snowCount * 3);
+      for (var i = 0; i < snowCount; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * 45;
+        snowPos[i * 3 + 1] = Math.random() * 18;
+        snowPos[i * 3 + 2] = -20 + Math.random() * 60;
+      }
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      var snowSystem = new THREE.Points(
+        snowGeo,
+        new THREE.PointsMaterial({ color: 0xffe4e6, size: 0.16, transparent: true, opacity: 0.85 })
+      );
+      scene.add(snowSystem);
+
+      var floatingOrnaments = [];
+      for (var fo = 0; fo < 28; fo++) {
+        var orb = new THREE.Mesh(new THREE.SphereGeometry(0.24 + Math.random() * 0.16, 14, 14), redBallMat);
+        orb.position.set((Math.random() - 0.5) * 18, 2.2 + Math.random() * 6.5, -12 + Math.random() * 46);
+        orb.userData = { baseY: orb.position.y, phase: Math.random() * Math.PI * 2 };
+        scene.add(orb);
+        floatingOrnaments.push(orb);
+      }
+
+      // 3D Салют
+      var fwGroups = [];
+      launchFireworkFn = function () {
+        var fx = (Math.random() - 0.5) * 14;
+        var fy = 7.5 + Math.random() * 4.5;
+        var fz = -13 + (Math.random() - 0.5) * 4;
+        var cols = [0xfde047, 0xff2a55, 0x38bdf8, 0xfbbf24, 0xffffff];
+        var col = cols[Math.floor(Math.random() * cols.length)];
+
+        var count = 42;
+        var geo = new THREE.BufferGeometry();
+        var pos = new Float32Array(count * 3);
+        var vels = [];
+
+        for (var p = 0; p < count; p++) {
+          pos[p * 3] = fx;
+          pos[p * 3 + 1] = fy;
+          pos[p * 3 + 2] = fz;
+          var theta = Math.random() * Math.PI * 2;
+          var phi = Math.acos(2 * Math.random() - 1);
+          var spd = 0.08 + Math.random() * 0.12;
+          vels.push({
+            x: Math.sin(phi) * Math.cos(theta) * spd,
+            y: Math.cos(phi) * spd,
+            z: Math.sin(phi) * Math.sin(theta) * spd
+          });
+        }
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        var mat = new THREE.PointsMaterial({ color: col, size: 0.35, transparent: true, opacity: 1 });
+        var pts = new THREE.Points(geo, mat);
+        pts.userData = { vels: vels, life: 1.0 };
+        scene.add(pts);
+        fwGroups.push(pts);
+      };
+
+      var clock = new THREE.Clock();
+      function animateWebGL() {
+        requestAnimationFrame(animateWebGL);
+        var t = clock.getElapsedTime();
+
+        camera.position.z += (targetZ - camera.position.z) * 0.045;
+        camera.position.x += (targetX - camera.position.x) * 0.045;
+        camera.position.y = 2.4 + Math.sin(t * 2) * 0.06;
+        camera.lookAt(0, 2.2, -14);
+
+        var st = WORKER_STEPS[currentStep];
+        var desiredWorkerZ = targetZ - 4.4;
+        workerGroup.position.z += (desiredWorkerZ - workerGroup.position.z) * 0.07;
+        workerGroup.position.x += (st.side - workerGroup.position.x) * 0.07;
+        workerGroup.position.y = Math.abs(Math.sin(t * 5)) * 0.08;
+        workerGroup.lookAt(0, 0.8, desiredWorkerZ - 3);
+
+        pushPulse *= 0.93;
+        armPivot.rotation.x = -1.1 - pushPulse * 0.9 + Math.sin(t * 6) * 0.25;
+
+        var pArr = snowSystem.geometry.attributes.position.array;
+        for (var i = 0; i < snowCount; i++) {
+          pArr[i * 3 + 1] -= 0.035;
+          pArr[i * 3] += Math.sin(t + i) * 0.006;
+          if (pArr[i * 3 + 1] < 0) pArr[i * 3 + 1] = 18;
+        }
+        snowSystem.geometry.attributes.position.needsUpdate = true;
+
+        for (var fo = 0; fo < floatingOrnaments.length; fo++) {
+          var orb = floatingOrnaments[fo];
+          orb.position.y = orb.userData.baseY + Math.sin(t * 1.6 + orb.userData.phase) * 0.35;
+        }
+
+        if (currentStep >= 6 && Math.random() < 0.065) {
+          launchFireworkFn();
+        }
+        for (var f = fwGroups.length - 1; f >= 0; f--) {
+          var fw = fwGroups[f];
+          fw.userData.life -= 0.016;
+          if (fw.userData.life <= 0) {
+            scene.remove(fw);
+            fw.geometry.dispose();
+            fw.material.dispose();
+            fwGroups.splice(f, 1);
+          } else {
+            fw.material.opacity = fw.userData.life;
+            var arr = fw.geometry.attributes.position.array;
+            for (var p = 0; p < fw.userData.vels.length; p++) {
+              arr[p * 3] += fw.userData.vels[p].x;
+              arr[p * 3 + 1] += fw.userData.vels[p].y;
+              arr[p * 3 + 2] += fw.userData.vels[p].z;
+              fw.userData.vels[p].y -= 0.002;
+            }
+            fw.geometry.attributes.position.needsUpdate = true;
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      animateWebGL();
+
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      useWebGL = true;
+    }
+  } catch (err) {
+    console.error("Three.js/WebGL эхлүүлэхэд алдаа гарлаа:", err);
+    useWebGL = false;
+  }
+
+  // Нөөц 3D Canvas горим (Хэрэв Three.js блоклогдсон бол автоматаар ажиллана)
+  if (!useWebGL) {
+    document.getElementById('webgl').style.display = 'none';
+    var fb = document.getElementById('fallbackCanvas');
+    fb.style.display = 'block';
+    var ctx = fb.getContext('2d');
+    var W = 0, H = 0;
+    function rsFB() {
+      W = fb.width = window.innerWidth;
+      H = fb.height = window.innerHeight;
+    }
+    window.addEventListener('resize', rsFB);
+    rsFB();
+
+    var curZ = 0.4, curX = 0;
+    var ZOOMS = [0.4, 0.52, 0.65, 0.78, 0.92, 1.06, 1.22, 1.38];
+    var fworks = [];
+    launchFireworkFn = function () {
+      var fx = W * (0.25 + Math.random() * 0.5);
+      var fy = H * (0.12 + Math.random() * 0.22);
+      var pts = [];
+      for (var p = 0; p < 28; p++) {
+        var a = (Math.PI * 2 * p) / 28;
+        var sp = 1.5 + Math.random() * 2.5;
+        pts.push({ x: fx, y: fy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1 });
+      }
+      fworks.push(pts);
+    };
+
+    function drawFB(ms) {
+      var t = ms * 0.001;
+      curZ += (ZOOMS[currentStep] - curZ) * 0.06;
+      curX += (CAM_X[currentStep] * 25 - curX) * 0.06;
+      var hy = H * 0.53;
+
+      var sky = ctx.createLinearGradient(0, 0, 0, hy);
+      sky.addColorStop(0, '#140206');
+      sky.addColorStop(1, '#881337');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, hy);
+
+      if (currentStep >= 6 && Math.random() < 0.07) launchFireworkFn();
+      for (var f = fworks.length - 1; f >= 0; f--) {
+        var fw = fworks[f], alive = false;
+        for (var p = 0; p < fw.length; p++) {
+          var pt = fw[p];
+          pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.018;
+          if (pt.life > 0) {
+            alive = true;
+            ctx.fillStyle = 'rgba(253, 224, 71,' + pt.life + ')';
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.5, 0, 6.28); ctx.fill();
+          }
+        }
+        if (!alive) fworks.splice(f, 1);
+      }
+
+      ctx.fillStyle = '#ffe4e6';
+      ctx.fillRect(0, hy, W, H - hy);
+
+      ctx.fillStyle = '#7f1d1d';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5 + curX - 35 * curZ, hy);
+      ctx.lineTo(W * 0.5 + curX + 35 * curZ, hy);
+      ctx.lineTo(W * 0.5 + curX * 1.5 + 180, H);
+      ctx.lineTo(W * 0.5 + curX * 1.5 - 180, H);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(W * 0.5 + curX, hy + 5);
+      ctx.scale(curZ, curZ);
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(-100, -140, 200, 140);
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ХҮНС КОМПЛЕКС ХХК', 0, -110);
+      ctx.restore();
+
+      requestAnimationFrame(drawFB);
+    }
+    requestAnimationFrame(drawFB);
+  }
+
+  // Алхам шилжүүлэх
+  var cards = document.querySelectorAll('.card');
+  var btns = document.querySelectorAll('.nbtn');
+  var wbadge = document.getElementById('wbadge');
+
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener('click', function () {
+      var step = parseInt(this.getAttribute('data-step'), 10);
+      currentStep = step;
+      pushPulse = 1.0;
+
+      if (!soundEnabled && step === 1) {
+        soundEnabled = true;
+        sbtn.textContent = '🔊 Дуу: асаалттай';
+        startMusic();
+      }
+
+      var info = WORKER_STEPS[step];
+      if (useWebGL && workerSuitMat && workerHatMat) {
+        workerSuitMat.color.setHex(info.suit);
+        workerHatMat.color.setHex(info.hat);
+      }
+      wbadge.textContent = info.msg;
+
+      if (step >= 6) {
+        launchFireworkFn();
+        launchFireworkFn();
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.toggle('on', i === step);
+      }
+      document.getElementById('hint').textContent = 'Алхам ' + (step + 1) + ' / ' + cards.length;
+      targetZ = CAM_Z[step];
+      targetX = CAM_X[step];
+    });
+  }
+</script>
+</body>
+</html>
