@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ХҮНС КОМПЛЕКС ХХК — Шинэ жилийн урилга ба талархал 2027</title>
+  <title>ХҮНС КОМПЛЕКС ХХК — Шинэ жилийн урилга 2027</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body, html {
@@ -14,15 +14,15 @@
     }
     #canvas-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
     .header-logos {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-      z-index: 20; display: flex; align-items: center; gap: 16px;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 20; display: flex; align-items: center; gap: 14px;
       background: rgba(255, 255, 255, 0.96);
-      padding: 10px 24px; border-radius: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      padding: 8px 20px; border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
       border: 2px solid #fbbf24;
     }
-    .header-logos img { height: 42px; width: auto; object-fit: contain; }
-    .divider-v { width: 1.5px; height: 30px; background: #cbd5e1; }
+    .header-logos img { height: 38px; width: auto; object-fit: contain; }
+    .divider-v { width: 1.5px; height: 28px; background: #cbd5e1; }
     .timeline-bar {
       position: fixed; top: 0; left: 0; right: 0; height: 5px;
       background: rgba(255,255,255,0.15); z-index: 30;
@@ -35,93 +35,66 @@
     .stage {
       position: fixed; inset: 0; z-index: 10;
       display: flex; align-items: center; justify-content: center;
-      padding: 92px 18px 82px;
+      padding: 85px 16px 76px;
     }
     .slide {
-      display: none;
-      width: 100%; max-width: 700px;
-      background: rgba(9, 20, 38, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      display: none; width: 100%; max-width: 680px;
+      background: rgba(9, 20, 38, 0.9);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 28px;
-      padding: 32px 36px;
+      border-radius: 26px; padding: 28px 32px;
       text-align: center;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
-      animation: slideFadeIn 0.6s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .slide::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, #e11d48, #fbbf24, #10b981);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      animation: fadeUp 0.5s ease;
     }
     .slide.active { display: block; }
     .tag {
       display: inline-block;
       background: rgba(251, 191, 36, 0.18);
       border: 1px solid #fbbf24;
-      color: #fde68a;
-      font-size: 11.5px; font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 6px 14px; border-radius: 999px;
-      margin-bottom: 14px;
+      color: #fde68a; font-size: 11px; font-weight: 800;
+      padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
     }
     .slide h1 {
-      font-size: clamp(22px, 4vw, 31px);
+      font-size: clamp(20px, 4vw, 29px);
       font-weight: 800; line-height: 1.25;
-      margin-bottom: 14px;
-      color: #fde047;
+      margin-bottom: 12px; color: #fde047;
     }
     .slide p {
-      font-size: clamp(14.5px, 2.3vw, 16.5px);
-      line-height: 1.68; color: #e2e8f0;
-      margin-bottom: 12px;
+      font-size: clamp(14px, 2.3vw, 16px);
+      line-height: 1.65; color: #e2e8f0; margin-bottom: 10px;
     }
     .invite-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      margin: 16px 0; text-align: left;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: 14px 0; text-align: left;
     }
     .info-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-      line-height: 1.6;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(251,191,36,0.35);
+      border-radius: 14px; padding: 12px 14px;
+      font-size: 13px; line-height: 1.55;
     }
-    .info-card strong {
-      color: #fde047;
-      display: block;
-      margin-bottom: 4px;
-      font-size: 14px;
-    }
+    .info-card strong { color: #fde047; display: block; margin-bottom: 4px; }
     .wish-banner {
-      background: rgba(251, 191, 36, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.5);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fef08a;
-      margin-top: 10px;
+      background: rgba(251,191,36,0.18);
+      border: 1px solid rgba(251,191,36,0.5);
+      border-radius: 12px; padding: 10px 14px;
+      font-size: 13.5px; font-weight: 700; color: #fef08a; margin-top: 8px;
     }
     .controls {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      z-index: 25; display: flex; align-items: center; gap: 10px;
-      background: rgba(9, 20, 38, 0.88);
-      padding: 9px 16px; border-radius: 999px;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 25; display: flex; align-items: center; gap: 8px;
+      background: rgba(9, 20, 38, 0.9);
+      padding: 8px 14px; border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.2);
     }
     .ctrl-btn {
       cursor: pointer; border: none; border-radius: 999px;
-      padding: 9px 18px; font-family: inherit;
-      font-size: 13px; font-weight: 700;
-      white-space: nowrap;
+      padding: 8px 16px; font-family: inherit;
+      font-size: 12.5px; font-weight: 700;
     }
     .btn-play { background: #f59e0b; color: #09111e; }
     .btn-sub { background: rgba(255,255,255,0.16); color: #fff; }
-    .slide-counter { font-size: 12px; font-weight: 700; color: #fde68a; padding: 0 6px; }
+    .slide-counter { font-size: 12px; font-weight: 700; color: #fde68a; padding: 0 5px; }
     #start-overlay {
       position: fixed; inset: 0; z-index: 40;
       background: radial-gradient(circle, #0f2240, #050c18);
@@ -129,29 +102,25 @@
       text-align: center; padding: 24px;
     }
     .start-logos {
-      display: flex; gap: 20px; align-items: center;
-      background: #fff; padding: 16px 28px; border-radius: 22px;
-      margin-bottom: 24px; border: 2px solid #fbbf24;
+      display: flex; gap: 18px; align-items: center;
+      background: #fff; padding: 14px 24px; border-radius: 20px;
+      margin-bottom: 20px; border: 2px solid #fbbf24;
     }
-    .start-logos img { height: 60px; width: auto; }
+    .start-logos img { height: 54px; width: auto; }
     .big-play {
-      margin-top: 22px; cursor: pointer; border: none;
-      background: #fbbf24;
-      color: #071120; font-family: inherit;
+      margin-top: 20px; cursor: pointer; border: none;
+      background: #fbbf24; color: #071120; font-family: inherit;
       font-size: 18px; font-weight: 800;
-      padding: 18px 38px; border-radius: 999px;
-      box-shadow: 0 12px 35px rgba(251, 191, 36, 0.45);
+      padding: 16px 36px; border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(251, 191, 36, 0.45);
     }
-    @keyframes slideFadeIn {
-      from { opacity: 0; transform: translateY(20px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 640px) {
-      .invite-grid { grid-template-columns: 1fr; gap: 10px; }
-      .slide { padding: 22px 18px; }
-      .header-logos img { height: 34px; }
-      .start-logos img { height: 46px; }
-      .ctrl-btn { padding: 8px 12px; font-size: 12px; }
+      .invite-grid { grid-template-columns: 1fr; }
+      .slide { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -162,15 +131,15 @@
   <div id="start-overlay">
     <div class="start-logos">
       <img src="logo2.png" alt="Хүнс Комплекс" onerror="this.style.display='none'" />
-      <div class="divider-v" style="height:44px;"></div>
+      <div class="divider-v" style="height:40px;"></div>
       <img src="logo1.jpg" alt="Khuns Group" onerror="this.style.display='none'" />
     </div>
     <div class="tag">✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨</div>
-    <h1 style="font-size:clamp(24px,4.2vw,38px); max-width:650px; line-height:1.25; color:#fde047;">
+    <h1 style="font-size:clamp(22px,4vw,36px); max-width:620px; color:#fde047;">
       ШИНЭ ОНОО УГТАХ УУЛЗАЛТ
     </h1>
-    <p style="color:#cbd5e1; margin-top:10px; font-size:15px;">ХҮНС КОМПЛЕКС ХХК • 2026 — 2027</p>
-    <button type="button" class="big-play" id="start-btn" onclick="startVideo()">▶ Нээж үзэх</button>
+    <p style="color:#cbd5e1; margin-top:8px;">ХҮНС КОМПЛЕКС ХХК • 2026 — 2027</p>
+    <button type="button" class="big-play" onclick="startApp()">▶ Нээж үзэх</button>
   </div>
 
   <div class="header-logos">
@@ -189,7 +158,6 @@
   </div>
 
   <script>
-    var SLIDE_INTERVAL = 5000;
     var SLIDES = [
       {
         tag: "I БҮЛЭГ — ҮЙЛДВЭРЛЭЛ",
@@ -229,3 +197,18 @@
       {
         tag: "✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨",
         title: "ШИНЭ ОНОО УГТАХ УУЛЗАЛТ",
+        body: "<p style='font-size:13.5px;'>Эрхэм хүндэт таныг 2026 оны дурсамж дүүрэн мөчүүдээ хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p><div class='invite-grid'><div class='info-card'><strong>📅 Хэзээ, хаана:</strong>• Огноо: 2026 оны 12-р сарын 25<br>• Цаг: 14:00 цагаас<br>• Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө</div><div class='info-card'><strong>👔 ДРЕСС КОД:</strong>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div></div><div class='wish-banner'>✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div>"
+      }
+    ];
+
+    var stage = document.getElementById("stage");
+    var html = "";
+    for (var i = 0; i < SLIDES.length; i++) {
+      html += "<div class='slide' id='s" + i + "'><div class='tag'>" + SLIDES[i].tag + "</div><h1>" + SLIDES[i].title + "</h1>" + SLIDES[i].body + "</div>";
+    }
+    stage.innerHTML = html;
+
+    var idx = 0, playing = false, timer = null;
+    function showSlide(n) {
+      idx = (n + SLIDES.length) % SLIDES.length;
+      for (var i = 0; i < SLIDES.length; i++) {
