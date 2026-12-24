@@ -2,41 +2,118 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ХҮНС КОМПЛЕКС ХХК — Шинэ жилийн урилга 2027</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body,html{width:100%;height:100%;overflow:hidden;background:#071324;font-family:sans-serif;color:#fff}
-#c{position:fixed;inset:0;z-index:1;width:100%;height:100%;display:block}
-.top{position:fixed;top:14px;left:0;right:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.logos{pointer-events:auto;display:flex;align-items:center;gap:12px;background:#fff;padding:7px 18px;border-radius:14px;border:2px solid #fbbf24;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.logos img{height:34px;width:auto}
-.ln{width:1.5px;height:24px;background:#cbd5e1}
-.bar{pointer-events:auto;display:flex;gap:8px;align-items:center}
-.pill{background:rgba(8,19,38,.88);border:1px solid #fbbf24;color:#fde68a;padding:6px 13px;border-radius:99px;font-size:11.5px;font-weight:700}
-.sbtn{cursor:pointer;background:#fbbf24;border:none;color:#071120;padding:6px 14px;border-radius:99px;font-size:11.5px;font-weight:800}
-.stage{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:18px;pointer-events:none}
-.card{display:none;pointer-events:auto;width:100%;max-width:560px;background:rgba(8,19,38,.88);border:1px solid rgba(251,191,36,.6);border-radius:22px;padding:20px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.8)}
-.card.on{display:block}
-.tag{display:inline-block;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fde68a;font-size:10.5px;font-weight:700;padding:4px 11px;border-radius:99px;margin-bottom:8px}
-h1{font-size:clamp(18px,3.8vw,24px);line-height:1.25;margin-bottom:8px;color:#fde047}
-p{font-size:clamp(13px,2.2vw,14.5px);line-height:1.58;color:#e2e8f0;margin-bottom:12px}
-.nbtn{cursor:pointer;border:none;width:100%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#071120;font-size:15px;font-weight:800;padding:13px 20px;border-radius:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;text-align:left}
-.box{background:rgba(255,255,255,.09);border:1px solid rgba(251,191,36,.35);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.5}
-.box b{color:#fde047;display:block;margin-bottom:2px}
-.wish{background:rgba(251,191,36,.2);border:1px solid #fbbf24;border-radius:10px;padding:8px;font-size:12px;font-weight:700;color:#fef08a;margin:8px 0 12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #040b18;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+  }
+  #scene {
+    position: fixed; inset: 0; z-index: 1;
+    width: 100%; height: 100%; display: block;
+  }
+  .top {
+    position: fixed; top: 14px; left: 0; right: 0; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .logos {
+    pointer-events: auto; display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, 0.96); padding: 7px 18px; border-radius: 14px;
+    border: 2px solid #fbbf24; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  }
+  .logos img { height: 34px; width: auto; display: block; }
+  .ln { width: 1.5px; height: 24px; background: #cbd5e1; }
+  .bar { pointer-events: auto; display: flex; gap: 8px; align-items: center; }
+  .pill {
+    background: rgba(8, 19, 38, 0.9); border: 1px solid #fbbf24;
+    color: #fde68a; padding: 6px 14px; border-radius: 99px;
+    font-size: 12px; font-weight: 700; backdrop-filter: blur(6px);
+  }
+  .sbtn {
+    cursor: pointer; background: #fbbf24; border: none; color: #071120;
+    padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 800;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+    transition: transform 0.15s ease;
+  }
+  .sbtn:active { transform: scale(0.95); }
+  .stage {
+    position: fixed; inset: 0; z-index: 15;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 18px; pointer-events: none;
+  }
+  .card {
+    display: none; pointer-events: auto; width: 100%; max-width: 560px;
+    background: rgba(8, 19, 38, 0.88);
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    border-radius: 22px; padding: 20px 22px; text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    animation: fadeUp 0.4s ease;
+  }
+  .card.on { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tag {
+    display: inline-block; background: rgba(251, 191, 36, 0.2);
+    border: 1px solid #fbbf24; color: #fde68a;
+    font-size: 10.5px; font-weight: 700; padding: 4px 12px;
+    border-radius: 99px; margin-bottom: 8px; letter-spacing: 0.4px;
+  }
+  h1 {
+    font-size: clamp(18px, 3.8vw, 24px); line-height: 1.25;
+    margin-bottom: 8px; color: #fde047;
+  }
+  p {
+    font-size: clamp(13px, 2.2vw, 14.5px); line-height: 1.58;
+    color: #e2e8f0; margin-bottom: 14px;
+  }
+  .nbtn {
+    cursor: pointer; border: none; width: 100%;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #071120; font-size: 15px; font-weight: 800;
+    padding: 13px 20px; border-radius: 13px;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
+    transition: transform 0.15s ease;
+  }
+  .nbtn:active { transform: scale(0.98); }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin: 10px 0; text-align: left;
+  }
+  .box {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 12px; padding: 9px 11px;
+    font-size: 12px; line-height: 1.5;
+  }
+  .box b { color: #fde047; display: block; margin-bottom: 2px; }
+  .wish {
+    background: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24;
+    border-radius: 10px; padding: 8px; font-size: 12px;
+    font-weight: 700; color: #fef08a; margin: 8px 0 12px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 16px; }
+  }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+
+<canvas id="scene"></canvas>
 
 <div class="top">
-  <div class="logos">
-    <img src="logo2.png" onerror="this.style.display='none'">
-    <div class="ln"></div>
-    <img src="logo1.jpg" onerror="this.style.display='none'">
+  <div class="logos" id="logoWrap">
+    <img src="logo2.png" alt="Logo 2" onerror="this.style.display='none'; checkLogos();">
+    <div class="ln" id="logoLine"></div>
+    <img src="logo1.jpg" alt="Logo 1" onerror="this.style.display='none'; checkLogos();">
   </div>
   <div class="bar">
     <span class="pill" id="hint">Алхам 1 / 8</span>
@@ -45,259 +122,597 @@ p{font-size:clamp(13px,2.2vw,14.5px);line-height:1.58;color:#e2e8f0;margin-botto
 </div>
 
 <div class="stage">
-  <div class="card on"><div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН АЯЛАЛ ✨</div><h1>Цастай ой дундах үйлдвэр рүү тавтай морил</h1><p>Товч бүр дээр дарахад цастай ойн гүнээс үйлдвэр лүү нэг алхам ойртож, хамт олны маань хөдөлмөр бүтээл болон баярын урилга илчлэгдэнэ.</p><button type="button" class="nbtn" data-step="1">Аяллаа эхлүүлэх →</button></div>
-  <div class="card"><div class="tag">1-Р АЛХАМ — ҮЙЛДВЭРИЙН ЭХЛЭЛ</div><h1>Бидний бүтээдэг амт, бидний хамтын хөдөлмөр</h1><p>Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү аялал бол үйлдвэрлэлийн хамт олондоо зориулсан талархал юм.</p><button type="button" class="nbtn" data-step="2">Цааш алхах →</button></div>
-  <div class="card"><div class="tag">2-Р АЛХАМ — ҮЙЛДВЭРИЙН ХЭСЭГ</div><h1>Бүтээлийн эхлэл та бүхнээс</h1><p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p><button type="button" class="nbtn" data-step="3">Үйлдвэр лүү дөхөх →</button></div>
-  <div class="card"><div class="tag">3-Р АЛХАМ — БОЛОВСРУУЛАЛТЫН ЦЕХ</div><h1>Амтыг бүтээх ур чадвар</h1><p>Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг ур чадвар, сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог. Мэргэжлийн ур чадвар, тууштай байдлыг тань өндрөөр үнэлж байна.</p><button type="button" class="nbtn" data-step="4">Цааш алхах →</button></div>
-  <div class="card"><div class="tag">4-Р АЛХАМ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН</div><h1>Хэрэглэгчид хүрэх сүүлийн алхам</h1><p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p><button type="button" class="nbtn" data-step="5">Чанарын алба руу →</button></div>
-  <div class="card"><div class="tag">5-Р АЛХАМ — ЧАНАР БА ЭРҮҮЛ АХУЙ</div><h1>Чанарын ард байдаг хариуцлага</h1><p>Ариун цэвэр, эрүүл ахуй, хяналт, шалгалтын төлөө өдөр бүр нямбай ажиллаж, үйлдвэрлэлийн найдвартай ажиллагааг хангадаг чанарын хамт олондоо чин сэтгэлийн талархал илэрхийлье.</p><button type="button" class="nbtn" data-step="6">Үйлдвэрийн төв талбай руу →</button></div>
-  <div class="card"><div class="tag">6-Р АЛХАМ — 2027 ОН • 35 ЖИЛИЙН ОЙ</div><h1>Шинэ жилийн мэнд хүргэе!</h1><p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөрт тань баярлалаа. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b> Эрүүл энх, аз жаргал хүсье!</p><button type="button" class="nbtn" data-step="7">🎄 Баярын урилга нээх</button></div>
-  <div class="card"><div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАНЫГ УРЬЖ БАЙНА ✨</div><h1>ШИНЭ ОНОО УГТАХ УУЛЗАЛТ</h1><p style="font-size:12.5px">2026 оны дурсамжаа хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p><div class="grid"><div class="box"><b>📅 Хэзээ, хаана:</b>• Огноо: 2026.12.25<br>• Цаг: 14:00 цагаас<br>• Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө</div><div class="box"><b>👔 Дресс код:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div></div><div class="wish">✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div><button type="button" class="nbtn" data-step="0">↻ Дахин алхах</button></div>
+  <div class="card on">
+    <div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН АЯЛАЛ ✨</div>
+    <h1>Цастай ой дундах үйлдвэр рүү тавтай морил</h1>
+    <p>Товч бүр дээр дарахад цастай ойн гүнээс үйлдвэр лүү нэг алхам ойртож, хамт олны маань хөдөлмөр бүтээл болон баярын урилга илчлэгдэнэ.</p>
+    <button type="button" class="nbtn" data-step="1">Аяллаа эхлүүлэх →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">1-Р АЛХАМ — ҮЙЛДВЭРИЙН ЭХЛЭЛ</div>
+    <h1>Бидний бүтээдэг амт, бидний хамтын хөдөлмөр</h1>
+    <p>Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү аялал бол үйлдвэрлэлийн хамт олондоо зориулсан талархал юм.</p>
+    <button type="button" class="nbtn" data-step="2">Цааш алхах →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">2-Р АЛХАМ — ҮЙЛДВЭРИЙН ХЭСЭГ</div>
+    <h1>Бүтээлийн эхлэл та бүхнээс</h1>
+    <p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p>
+    <button type="button" class="nbtn" data-step="3">Үйлдвэр лүү дөхөх →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">3-Р АЛХАМ — БОЛОВСРУУЛАЛТЫН ЦЕХ</div>
+    <h1>Амтыг бүтээх ур чадвар</h1>
+    <p>Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг ур чадвар, сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог. Мэргэжлийн ур чадвар, тууштай байдлыг тань өндрөөр үнэлж байна.</p>
+    <button type="button" class="nbtn" data-step="4">Цааш алхах →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">4-Р АЛХАМ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН</div>
+    <h1>Хэрэглэгчид хүрэх сүүлийн алхам</h1>
+    <p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p>
+    <button type="button" class="nbtn" data-step="5">Чанарын алба руу →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">5-Р АЛХАМ — ЧАНАР БА ЭРҮҮЛ АХУЙ</div>
+    <h1>Чанарын ард байдаг хариуцлага</h1>
+    <p>Ариун цэвэр, эрүүл ахуй, хяналт, шалгалтын төлөө өдөр бүр нямбай ажиллаж, үйлдвэрлэлийн найдвартай ажиллагааг хангадаг чанарын хамт олондоо чин сэтгэлийн талархал илэрхийлье.</p>
+    <button type="button" class="nbtn" data-step="6">Үйлдвэрийн төв талбай руу →</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">6-Р АЛХАМ — 2027 ОН • 35 ЖИЛИЙН ОЙ</div>
+    <h1>Шинэ жилийн мэнд хүргэе!</h1>
+    <p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөрт тань баярлалаа. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b> Эрүүл энх, аз жаргал хүсье!</p>
+    <button type="button" class="nbtn" data-step="7">🎄 Баярын урилга нээх</button>
+  </div>
+
+  <div class="card">
+    <div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАНЫГ УРЬЖ БАЙНА ✨</div>
+    <h1>ШИНЭ ОНОО УГТАХ УУЛЗАЛТ</h1>
+    <p style="font-size:12.5px">2026 оны дурсамжаа хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p>
+    <div class="grid">
+      <div class="box">
+        <b>📅 Хэзээ, хаана:</b>
+        • Огноо: 2026.12.25<br>
+        • Цаг: 14:00 цагаас<br>
+        • Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө
+      </div>
+      <div class="box">
+        <b>👔 Дресс код:</b>
+        • Эрэгтэй: Gentleman<br>
+        • Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх
+      </div>
+    </div>
+    <div class="wish">✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div>
+    <button type="button" class="nbtn" data-step="0">↻ Дахин алхах</button>
+  </div>
 </div>
 
 <script>
-var cv = document.getElementById('c');
-var ctx = cv.getContext('2d');
-var W = 0, H = 0;
-function rs() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
-window.addEventListener('resize', rs);
-rs();
-
-var ZOOMS = [0.42, 0.52, 0.63, 0.75, 0.87, 1.0, 1.15, 1.28];
-var PANS = [0, -25, 30, 0, -30, 25, 0, 0];
-var curZ = 0.42, tgtZ = 0.42, curX = 0, tgtX = 0;
-
-var snow = [];
-for (var i = 0; i < 120; i++) {
-  snow.push({ x: Math.random() * 2000, y: Math.random() * 1200, r: 1.5 + Math.random() * 2.5, v: 0.7 + Math.random() * 1.5, g: Math.random() > 0.75 });
-}
-var smoke = [];
-for (var i = 0; i < 14; i++) {
-  smoke.push({ s: i % 2, a: i / 14 });
-}
-
-function pine(x, y, s) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s, s);
-  ctx.fillStyle = '#3b1d0e';
-  ctx.fillRect(-4, -12, 8, 12);
-  var tiers = [
-    { y: -10, w: 32, h: 34 },
-    { y: -30, w: 25, h: 30 },
-    { y: -48, w: 18, h: 26 }
-  ];
-  for (var i = 0; i < 3; i++) {
-    var pt = tiers[i];
-    ctx.fillStyle = '#0b3b2e';
-    ctx.beginPath();
-    ctx.moveTo(0, pt.y - pt.h);
-    ctx.lineTo(-pt.w, pt.y);
-    ctx.lineTo(pt.w, pt.y);
-    ctx.fill();
-    ctx.fillStyle = '#f1f5f9';
-    ctx.beginPath();
-    ctx.moveTo(0, pt.y - pt.h);
-    ctx.lineTo(-pt.w * 0.45, pt.y - pt.h * 0.55);
-    ctx.lineTo(pt.w * 0.45, pt.y - pt.h * 0.55);
-    ctx.fill();
+  // Лого зураг байхгүй бол хоосон хайрцгийг нуух
+  function checkLogos() {
+    var imgs = document.querySelectorAll('#logoWrap img');
+    var visible = 0;
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].style.display !== 'none') visible++;
+    }
+    var line = document.getElementById('logoLine');
+    if (line) line.style.display = visible < 2 ? 'none' : 'block';
+    if (visible === 0) document.getElementById('logoWrap').style.display = 'none';
   }
-  ctx.restore();
-}
 
-function factory(cx, gy, z, t) {
-  ctx.save();
-  ctx.translate(cx, gy);
-  ctx.scale(z, z);
-  var sx = [-52, 52];
-  for (var s = 0; s < 2; s++) {
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(sx[s] - 10, -225, 20, 80);
-    ctx.fillStyle = '#e11d48';
-    ctx.fillRect(sx[s] - 12, -215, 24, 7);
+  // Canvas тохиргоо
+  var cv = document.getElementById('scene');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  for (var k = 0; k < smoke.length; k++) {
-    var m = smoke[k];
-    m.a += 0.005;
-    if (m.a > 1) m.a = 0;
+  window.addEventListener('resize', resize);
+  resize();
+
+  // 3D Камерын байрлалууд (8 алхам)
+  var STEP_Z = [0.38, 0.50, 0.63, 0.77, 0.92, 1.08, 1.25, 1.42];
+  var STEP_X = [0, -35, 40, -25, 35, -20, 0, 0];
+  var curZ = 0.38, tgtZ = 0.38;
+  var curX = 0, tgtX = 0;
+  var currentStep = 0;
+
+  // Одод
+  var stars = [];
+  for (var s = 0; s < 90; s++) {
+    stars.push({
+      x: Math.random(),
+      y: Math.random() * 0.52,
+      r: 0.8 + Math.random() * 1.8,
+      p: Math.random() * Math.PI * 2
+    });
+  }
+
+  // Цас ба алтан гялтгануур
+  var snow = [];
+  for (var i = 0; i < 140; i++) {
+    snow.push({
+      x: Math.random() * 2000,
+      y: Math.random() * 1200,
+      z: 0.4 + Math.random() * 1.2,
+      r: 1.5 + Math.random() * 2.5,
+      v: 0.8 + Math.random() * 1.6,
+      gold: Math.random() > 0.72
+    });
+  }
+
+  // Яндангийн утаа
+  var smoke = [];
+  for (var k = 0; k < 18; k++) {
+    smoke.push({ s: k % 2, a: k / 18 });
+  }
+
+  // Салют (Сүүлийн 2 алхам дээр асна)
+  var fireworks = [];
+  function spawnFirework() {
+    var fx = W * (0.2 + Math.random() * 0.6);
+    var fy = H * (0.12 + Math.random() * 0.25);
+    var colors = ['#fde047', '#fb7185', '#38bdf8', '#34d399', '#c084fc'];
+    var col = colors[Math.floor(Math.random() * colors.length)];
+    var parts = [];
+    for (var p = 0; p < 28; p++) {
+      var ang = (Math.PI * 2 * p) / 28;
+      var spd = 1.5 + Math.random() * 2.5;
+      parts.push({ x: fx, y: fy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: col });
+    }
+    fireworks.push(parts);
+  }
+
+  // 3D Гацуур мод зурах
+  function drawPine(x, y, scale, lights) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    // Сүүдэр
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
     ctx.beginPath();
-    ctx.arc(sx[m.s] + Math.sin(t * 1.5 + m.a * 5) * 12 * m.a, -230 - m.a * 95, 8 + m.a * 16, 0, 6.28);
-    ctx.fillStyle = 'rgba(241,245,249,' + ((1 - m.a) * 0.3) + ')';
+    ctx.ellipse(0, 2, 28, 6, 0, 0, Math.PI * 2);
     ctx.fill();
-  }
-  function blk(x, w, h, c1, c2) {
-    ctx.fillStyle = c1;
-    ctx.fillRect(x - w / 2, -h, w, h);
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(x - w / 2 - 4, -h - 7, w + 8, 8);
-    ctx.fillStyle = c2;
-    ctx.fillRect(x - w / 2 - 4, -h + 1, w + 8, 4);
-    ctx.fillStyle = '#fef08a';
-    for (var r = 0; r < 2; r++) {
-      for (var c = -1; c <= 1; c++) {
-        ctx.fillRect(x + c * (w * 0.27) - 7, -h + 18 + r * 32, 14, 18);
+
+    // Иш
+    ctx.fillStyle = '#3b1d0e';
+    ctx.fillRect(-4, -14, 8, 14);
+
+    var tiers = [
+      { y: -12, w: 34, h: 36 },
+      { y: -33, w: 26, h: 32 },
+      { y: -52, w: 18, h: 27 }
+    ];
+
+    for (var i = 0; i < 3; i++) {
+      var pt = tiers[i];
+      ctx.fillStyle = '#064e3b';
+      ctx.beginPath();
+      ctx.moveTo(0, pt.y - pt.h);
+      ctx.lineTo(-pt.w, pt.y);
+      ctx.lineTo(pt.w, pt.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Цасан бүрхүүл
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(0, pt.y - pt.h);
+      ctx.lineTo(-pt.w * 0.45, pt.y - pt.h * 0.55);
+      ctx.lineTo(pt.w * 0.45, pt.y - pt.h * 0.55);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    if (lights) {
+      var cols = ['#fde047', '#f43f5e', '#38bdf8'];
+      for (var l = 0; l < 6; l++) {
+        ctx.fillStyle = cols[l % 3];
+        ctx.beginPath();
+        ctx.arc((l % 2 === 0 ? -1 : 1) * (8 + l * 2.5), -18 - l * 9, 2.5, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
+    ctx.restore();
   }
-  blk(-155, 120, 98, '#1e3a5f', '#ef4444');
-  blk(155, 120, 98, '#1b4958', '#10b981');
-  blk(0, 185, 145, '#162e4d', '#fbbf24');
 
-  ctx.fillStyle = '#071324';
-  ctx.fillRect(-85, -135, 170, 22);
-  ctx.strokeStyle = '#fbbf24';
-  ctx.strokeRect(-85, -135, 170, 22);
-  ctx.fillStyle = '#fde047';
-  ctx.font = 'bold 10px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('ХҮНС КОМПЛЕКС ХХК', 0, -120);
+  // 3D Үйлдвэрийн цогцолбор зурах
+  function drawFactory(cx, gy, z, t) {
+    ctx.save();
+    ctx.translate(cx, gy);
+    ctx.scale(z, z);
 
-  ctx.fillStyle = '#451a03';
-  ctx.fillRect(-5, -6, 10, 16);
-  var tt = [
-    { y: -4, w: 42, h: 44 },
-    { y: -32, w: 33, h: 38 },
-    { y: -58, w: 23, h: 32 },
-    { y: -80, w: 14, h: 25 }
+    // Үйлдвэрийн арын гэрэлтэлт (Glow)
+    var glow = ctx.createRadialGradient(0, -90, 20, 0, -90, 260);
+    glow.addColorStop(0, 'rgba(251, 191, 36, 0.25)');
+    glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, -90, 260, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Хоёр өндөр яндан
+    var sx = [-58, 58];
+    for (var s = 0; s < 2; s++) {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(sx[s] - 11, -235, 22, 95);
+      ctx.fillStyle = '#e11d48';
+      ctx.fillRect(sx[s] - 13, -222, 26, 8);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(sx[s] - 13, -210, 26, 5);
+    }
+
+    // Яндангийн утаа
+    for (var k = 0; k < smoke.length; k++) {
+      var m = smoke[k];
+      m.a += 0.0045;
+      if (m.a > 1) m.a = 0;
+      ctx.beginPath();
+      ctx.arc(
+        sx[m.s] + Math.sin(t * 1.5 + m.a * 5) * 14 * m.a,
+        -240 - m.a * 100,
+        8 + m.a * 18,
+        0,
+        Math.PI * 2
+      );
+      ctx.fillStyle = 'rgba(241, 245, 249, ' + ((1 - m.a) * 0.32) + ')';
+      ctx.fill();
+    }
+
+    // 3D Барилгын блокууд (хажуугийн сүүдэртэй)
+    function drawBlock(x, w, h, mainCol, sideCol, trimCol) {
+      // 3D хажуу тал
+      ctx.fillStyle = sideCol;
+      ctx.fillRect(x - w / 2 - 12, -h + 6, w + 24, h - 6);
+
+      // Нүүрэн тал
+      ctx.fillStyle = mainCol;
+      ctx.fillRect(x - w / 2, -h, w, h);
+
+      // Дээврийн цас
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(x - w / 2 - 6, -h - 8, w + 12, 9);
+
+      // Чимэглэлийн тууз
+      ctx.fillStyle = trimCol;
+      ctx.fillRect(x - w / 2 - 6, -h + 1, w + 12, 4);
+
+      // Гэрэлтэй цонхнууд
+      for (var r = 0; r < 2; r++) {
+        for (var c = -1; c <= 1; c++) {
+          var wx = x + c * (w * 0.28) - 8;
+          var wy = -h + 22 + r * 34;
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(wx, wy, 16, 20);
+          ctx.strokeStyle = '#92400e';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(wx, wy, 16, 20);
+        }
+      }
+    }
+
+    drawBlock(-165, 125, 102, '#1e3a5f', '#0f233c', '#ef4444');
+    drawBlock(165, 125, 102, '#1b4958', '#0e2c36', '#10b981');
+    drawBlock(0, 195, 152, '#162e4d', '#0b1b30', '#fbbf24');
+
+    // Төв хаалга
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(-24, -44, 48, 44);
+    ctx.fillStyle = '#fef9c3';
+    ctx.fillRect(-20, -40, 40, 40);
+
+    // Компанийн гэрэлт хаяг
+    ctx.fillStyle = '#071324';
+    ctx.fillRect(-94, -142, 188, 25);
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-94, -142, 188, 25);
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('ХҮНС КОМПЛЕКС ХХК', 0, -125);
+
+    // Төв талбайн сүлд мод
+    drawPine(0, 4, 1.35, true);
+
+    // Сүлд модны оройн од
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.arc(0, -108, 6.5 + Math.sin(t * 6) * 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Замын хажуугийн 3D моднууд
+  var pathTrees = [
+    { side: -1, z: 0.15 }, { side: 1, z: 0.15 },
+    { side: -1, z: 0.35 }, { side: 1, z: 0.35 },
+    { side: -1, z: 0.55 }, { side: 1, z: 0.55 },
+    { side: -1, z: 0.75 }, { side: 1, z: 0.75 },
+    { side: -1, z: 0.95 }, { side: 1, z: 0.95 }
   ];
-  for (var i = 0; i < 4; i++) {
-    ctx.fillStyle = '#065f46';
+
+  // Гол 3D дүрслэлийн давталт
+  function render(ms) {
+    var t = ms * 0.001;
+    curZ += (tgtZ - curZ) * 0.055;
+    curX += (tgtX - curX) * 0.055;
+
+    var hy = H * 0.54;
+
+    // Шөнийн тэнгэр
+    var sky = ctx.createLinearGradient(0, 0, 0, hy);
+    sky.addColorStop(0, '#030814');
+    sky.addColorStop(0.6, '#0d2242');
+    sky.addColorStop(1, '#1e3f6e');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, hy);
+
+    // Гялтганах одод
+    for (var s = 0; s < stars.length; s++) {
+      var st = stars[s];
+      var alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2 + st.p));
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha + ')';
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Саран авхай
+    ctx.fillStyle = '#fef9c3';
     ctx.beginPath();
-    ctx.moveTo(0, tt[i].y - tt[i].h);
-    ctx.lineTo(-tt[i].w, tt[i].y);
-    ctx.lineTo(tt[i].w, tt[i].y);
+    ctx.arc(W * 0.82, H * 0.15, 22, 0, Math.PI * 2);
     ctx.fill();
-  }
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(0, -108, 6 + Math.sin(t * 5) * 1.5, 0, 6.28);
-  ctx.fill();
-  ctx.restore();
-}
 
-var nearTrees = [
-  { side: -1, dist: 0.25 },
-  { side: 1, dist: 0.25 },
-  { side: -1, dist: 0.55 },
-  { side: 1, dist: 0.55 },
-  { side: -1, dist: 0.85 },
-  { side: 1, dist: 0.85 }
-];
+    // Салют (6, 7-р алхам дээр)
+    if (currentStep >= 6 && Math.random() < 0.045) {
+      spawnFirework();
+    }
+    for (var f = fireworks.length - 1; f >= 0; f--) {
+      var fw = fireworks[f];
+      var alive = false;
+      for (var p = 0; p < fw.length; p++) {
+        var pt = fw[p];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.03;
+        pt.life -= 0.018;
+        if (pt.life > 0) {
+          alive = true;
+          ctx.globalAlpha = pt.life;
+          ctx.fillStyle = pt.col;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!alive) fireworks.splice(f, 1);
+    }
 
-function draw(ms) {
-  var t = ms * 0.001;
-  curZ += (tgtZ - curZ) * 0.06;
-  curX += (tgtX - curX) * 0.06;
-
-  var hy = H * 0.55;
-  var sky = ctx.createLinearGradient(0, 0, 0, hy);
-  sky.addColorStop(0, '#040c1a');
-  sky.addColorStop(1, '#1b3b68');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, hy);
-
-  ctx.fillStyle = '#fef9c3';
-  ctx.beginPath();
-  ctx.arc(W * 0.82, H * 0.16, 22, 0, 6.28);
-  ctx.fill();
-
-  var gnd = ctx.createLinearGradient(0, hy, 0, H);
-  gnd.addColorStop(0, '#cbd5e1');
-  gnd.addColorStop(1, '#f8fafc');
-  ctx.fillStyle = gnd;
-  ctx.fillRect(0, hy, W, H - hy);
-
-  ctx.fillStyle = '#334155';
-  ctx.beginPath();
-  ctx.moveTo(W * 0.5 + curX - 32 * curZ, hy);
-  ctx.lineTo(W * 0.5 + curX + 32 * curZ, hy);
-  ctx.lineTo(W * 0.5 + curX * 1.5 + 150, H);
-  ctx.lineTo(W * 0.5 + curX * 1.5 - 150, H);
-  ctx.fill();
-
-  for (var k = -5; k <= 5; k++) {
-    if (Math.abs(k) >= 3) pine(W * 0.5 + curX + k * 90 * curZ, hy + 5, 0.5 * curZ);
-  }
-  factory(W * 0.5 + curX, hy + 6, curZ, t);
-
-  for (var n = 0; n < nearTrees.length; n++) {
-    var item = nearTrees[n];
-    var pr = (item.dist + (curZ - 0.42) * 1.1) % 1.05;
-    if (pr < 0.05) continue;
-    pine(W * 0.5 + curX + item.side * (80 + pr * 270), hy + pr * (H - hy), 0.45 + pr * 1.3);
-  }
-
-  for (var i = 0; i < snow.length; i++) {
-    var f = snow[i];
+    // Алсын цаст уулс (3D Parallax)
+    ctx.fillStyle = '#0f2544';
     ctx.beginPath();
-    ctx.arc(f.x % W, f.y % H, f.r, 0, 6.28);
-    ctx.fillStyle = f.g ? 'rgba(251,191,36,0.85)' : 'rgba(255,255,255,0.85)';
+    ctx.moveTo(0, hy);
+    ctx.lineTo(W * 0.2 + curX * 0.2, hy - 55);
+    ctx.lineTo(W * 0.5 + curX * 0.2, hy - 20);
+    ctx.lineTo(W * 0.8 + curX * 0.2, hy - 65);
+    ctx.lineTo(W, hy);
+    ctx.closePath();
     ctx.fill();
-    f.y += f.v;
-    if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+
+    // Цаст талбай
+    var ground = ctx.createLinearGradient(0, hy, 0, H);
+    ground.addColorStop(0, '#cbd5e1');
+    ground.addColorStop(0.4, '#e2e8f0');
+    ground.addColorStop(1, '#f8fafc');
+    ctx.fillStyle = ground;
+    ctx.fillRect(0, hy, W, H - hy);
+
+    // 3D Алсын зам
+    var roadTopX = W * 0.5 + curX;
+    var roadBotX = W * 0.5 + curX * 1.6;
+    ctx.fillStyle = '#334155';
+    ctx.beginPath();
+    ctx.moveTo(roadTopX - 36 * curZ, hy);
+    ctx.lineTo(roadTopX + 36 * curZ, hy);
+    ctx.lineTo(roadBotX + 180, H);
+    ctx.lineTo(roadBotX - 180, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Замын гэрэлтүүлгийн шонгууд ба цагаан зураас
+    ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([16, 18]);
+    ctx.lineDashOffset = -curZ * 260;
+    ctx.beginPath();
+    ctx.moveTo(roadTopX, hy);
+    ctx.lineTo(roadBotX, H);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Тэнгэрийн хаяаны ойн моднууд
+    for (var k = -6; k <= 6; k++) {
+      if (Math.abs(k) >= 3) {
+        drawPine(W * 0.5 + curX + k * 92 * curZ, hy + 5, 0.48 * curZ, false);
+      }
+    }
+
+    // Үйлдвэр
+    drawFactory(W * 0.5 + curX, hy + 8, curZ, t);
+
+    // 3D гүний моднууд (Урагшлах тусам хажуугаар өнгөрнө)
+    var forwardProgress = (curZ - 0.38) * 1.15;
+    for (var n = 0; n < pathTrees.length; n++) {
+      var item = pathTrees[n];
+      var depth = (item.z + forwardProgress) % 1.0;
+      if (depth < 0.04) continue;
+      var persp = depth * depth;
+      var tx = W * 0.5 + curX * (1 + persp * 0.6) + item.side * (55 + persp * 340);
+      var ty = hy + persp * (H - hy + 40);
+      var sc = 0.35 + persp * 1.65;
+      drawPine(tx, ty, sc, depth > 0.65);
+    }
+
+    // Бударч буй цас
+    for (var i = 0; i < snow.length; i++) {
+      var fl = snow[i];
+      var sx = (fl.x + Math.sin(t + i) * 18) % W;
+      if (sx < 0) sx += W;
+      var sy = fl.y % H;
+
+      ctx.beginPath();
+      ctx.arc(sx, sy, fl.r * fl.z, 0, Math.PI * 2);
+      ctx.fillStyle = fl.gold ? 'rgba(251, 191, 36, 0.9)' : 'rgba(255, 255, 255, 0.85)';
+      ctx.fill();
+
+      fl.y += fl.v * fl.z;
+      if (fl.y > H) {
+        fl.y = -5;
+        fl.x = Math.random() * W;
+      }
+    }
+
+    requestAnimationFrame(render);
   }
-  requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
+  requestAnimationFrame(render);
 
-var ac = null, sndOn = false, mt = null;
-var notes = { C: 261.6, D: 293.7, E: 329.6, F: 349.2, G: 392.0 };
-var mel = ['E', 260, 'E', 260, 'E', 520, 'E', 260, 'E', 260, 'E', 520, 'E', 260, 'G', 260, 'C', 360, 'D', 160, 'E', 900, 'F', 260, 'F', 260, 'F', 360, 'F', 160, 'F', 260, 'E', 260, 'E', 260, 'E', 260, 'G', 260, 'G', 260, 'F', 260, 'D', 260, 'C', 900];
+  // Шинэ жилийн баярын хөгжим (Jingle Bells - гар утсанд бүрэн нийцтэй)
+  var audioCtx = null;
+  var soundEnabled = false;
+  var musicTimer = null;
 
-function playMusic() {
-  try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!ac) ac = new AC();
-    if (ac.state === 'suspended') ac.resume();
-    clearTimeout(mt);
-    var p = 0;
-    function tick() {
-      if (!sndOn) return;
-      var freq = notes[mel[p]];
-      var dur = mel[p + 1];
-      var o = ac.createOscillator();
-      var g = ac.createGain();
-      o.type = 'triangle';
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(0.08, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur / 1000);
-      o.connect(g);
-      g.connect(ac.destination);
-      o.start();
-      o.stop(ac.currentTime + dur / 1000);
-      p = (p + 2) % mel.length;
-      mt = setTimeout(tick, dur);
-    }
-    tick();
-  } catch (e) {}
-}
-
-document.getElementById('sbtn').onclick = function() {
-  sndOn = !sndOn;
-  this.textContent = sndOn ? '🔊 Дуу: асаалттай' : '🔇 Дуу асаах';
-  if (sndOn) playMusic();
-  else clearTimeout(mt);
-};
-
-var cards = document.querySelectorAll('.card');
-var btns = document.querySelectorAll('.nbtn');
-for (var b = 0; b < btns.length; b++) {
-  btns[b].onclick = function() {
-    var n = parseInt(this.getAttribute('data-step'), 10);
-    if (!sndOn && n === 1) {
-      sndOn = true;
-      document.getElementById('sbtn').textContent = '🔊 Дуу: асаалттай';
-      playMusic();
-    }
-    for (var i = 0; i < cards.length; i++) {
-      cards[i].classList.toggle('on', i === n);
-    }
-    document.getElementById('hint').textContent = 'Алхам ' + (n + 1) + ' / ' + cards.length;
-    tgtZ = ZOOMS[n];
-    tgtX = PANS[n];
+  var NOTES = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00
   };
-}
+
+  var MELODY = [
+    ['E4', 240], ['E4', 240], ['E4', 480],
+    ['E4', 240], ['E4', 240], ['E4', 480],
+    ['E4', 240], ['G4', 240], ['C4', 340], ['D4', 150], ['E4', 820],
+    ['F4', 240], ['F4', 240], ['F4', 340], ['F4', 150],
+    ['F4', 240], ['E4', 240], ['E4', 240], ['E4', 240],
+    ['E4', 240], ['D4', 240], ['D4', 240], ['E4', 240], ['D4', 480], ['G4', 480],
+    ['E4', 240], ['E4', 240], ['E4', 480],
+    ['E4', 240], ['E4', 240], ['E4', 480],
+    ['E4', 240], ['G4', 240], ['C4', 340], ['D4', 150], ['E4', 820],
+    ['F4', 240], ['F4', 240], ['F4', 340], ['F4', 150],
+    ['F4', 240], ['E4', 240], ['E4', 240], ['E4', 240],
+    ['G4', 240], ['G4', 240], ['F4', 240], ['D4', 240], ['C4', 900]
+  ];
+
+  function unlockAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    // iOS Safari дууг нээхийн тулд хоосон дуу тоглуулах
+    var buf = audioCtx.createBuffer(1, 1, 22050);
+    var src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+    return true;
+  }
+
+  function startMusic() {
+    if (!unlockAudio()) return;
+    clearTimeout(musicTimer);
+    var idx = 0;
+
+    function playNext() {
+      if (!soundEnabled) return;
+      var item = MELODY[idx];
+      var freq = NOTES[item[0]];
+      var dur = item[1];
+      var now = audioCtx.currentTime;
+
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      // Хонх мэт зөөлөн өнгө нэмэх
+      var osc2 = audioCtx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur / 1000);
+
+      osc.connect(gain);
+      osc2.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + dur / 1000);
+      osc2.stop(now + dur / 1000);
+
+      idx = (idx + 1) % MELODY.length;
+      musicTimer = setTimeout(playNext, dur + 35);
+    }
+    playNext();
+  }
+
+  function stopMusic() {
+    clearTimeout(musicTimer);
+  }
+
+  var sbtn = document.getElementById('sbtn');
+  sbtn.addEventListener('click', function () {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? '🔊 Дуу: асаалттай' : '🔇 Дуу асаах';
+    if (soundEnabled) startMusic();
+    else stopMusic();
+  });
+
+  // Алхам шилжүүлэх товчнууд
+  var cards = document.querySelectorAll('.card');
+  var btns = document.querySelectorAll('.nbtn');
+
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener('click', function () {
+      var step = parseInt(this.getAttribute('data-step'), 10);
+      currentStep = step;
+
+      // Эхний товч дээр дарахад дууг автоматаар асаана
+      if (!soundEnabled && step === 1) {
+        soundEnabled = true;
+        sbtn.textContent = '🔊 Дуу: асаалттай';
+        startMusic();
+      } else if (soundEnabled && audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.toggle('on', i === step);
+      }
+
+      document.getElementById('hint').textContent = 'Алхам ' + (step + 1) + ' / ' + cards.length;
+      tgtZ = STEP_Z[step];
+      tgtX = STEP_X[step];
+    });
+  }
 </script>
 </body>
 </html>
