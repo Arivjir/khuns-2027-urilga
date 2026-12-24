@@ -181,3 +181,123 @@ var nearTrees = [
   { side: -1, dist: 0.55 },
   { side: 1, dist: 0.55 },
   { side: -1, dist: 0.85 },
+  { side: 1, dist: 0.85 }
+];
+
+function draw(ms) {
+  var t = ms * 0.001;
+  curZ += (tgtZ - curZ) * 0.06;
+  curX += (tgtX - curX) * 0.06;
+
+  var hy = H * 0.55;
+  var sky = ctx.createLinearGradient(0, 0, 0, hy);
+  sky.addColorStop(0, '#040c1a');
+  sky.addColorStop(1, '#1b3b68');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, hy);
+
+  ctx.fillStyle = '#fef9c3';
+  ctx.beginPath();
+  ctx.arc(W * 0.82, H * 0.16, 22, 0, 6.28);
+  ctx.fill();
+
+  var gnd = ctx.createLinearGradient(0, hy, 0, H);
+  gnd.addColorStop(0, '#cbd5e1');
+  gnd.addColorStop(1, '#f8fafc');
+  ctx.fillStyle = gnd;
+  ctx.fillRect(0, hy, W, H - hy);
+
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.moveTo(W * 0.5 + curX - 32 * curZ, hy);
+  ctx.lineTo(W * 0.5 + curX + 32 * curZ, hy);
+  ctx.lineTo(W * 0.5 + curX * 1.5 + 150, H);
+  ctx.lineTo(W * 0.5 + curX * 1.5 - 150, H);
+  ctx.fill();
+
+  for (var k = -5; k <= 5; k++) {
+    if (Math.abs(k) >= 3) pine(W * 0.5 + curX + k * 90 * curZ, hy + 5, 0.5 * curZ);
+  }
+  factory(W * 0.5 + curX, hy + 6, curZ, t);
+
+  for (var n = 0; n < nearTrees.length; n++) {
+    var item = nearTrees[n];
+    var pr = (item.dist + (curZ - 0.42) * 1.1) % 1.05;
+    if (pr < 0.05) continue;
+    pine(W * 0.5 + curX + item.side * (80 + pr * 270), hy + pr * (H - hy), 0.45 + pr * 1.3);
+  }
+
+  for (var i = 0; i < snow.length; i++) {
+    var f = snow[i];
+    ctx.beginPath();
+    ctx.arc(f.x % W, f.y % H, f.r, 0, 6.28);
+    ctx.fillStyle = f.g ? 'rgba(251,191,36,0.85)' : 'rgba(255,255,255,0.85)';
+    ctx.fill();
+    f.y += f.v;
+    if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+var ac = null, sndOn = false, mt = null;
+var notes = { C: 261.6, D: 293.7, E: 329.6, F: 349.2, G: 392.0 };
+var mel = ['E', 260, 'E', 260, 'E', 520, 'E', 260, 'E', 260, 'E', 520, 'E', 260, 'G', 260, 'C', 360, 'D', 160, 'E', 900, 'F', 260, 'F', 260, 'F', 360, 'F', 160, 'F', 260, 'E', 260, 'E', 260, 'E', 260, 'G', 260, 'G', 260, 'F', 260, 'D', 260, 'C', 900];
+
+function playMusic() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ac) ac = new AC();
+    if (ac.state === 'suspended') ac.resume();
+    clearTimeout(mt);
+    var p = 0;
+    function tick() {
+      if (!sndOn) return;
+      var freq = notes[mel[p]];
+      var dur = mel[p + 1];
+      var o = ac.createOscillator();
+      var g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur / 1000);
+      o.connect(g);
+      g.connect(ac.destination);
+      o.start();
+      o.stop(ac.currentTime + dur / 1000);
+      p = (p + 2) % mel.length;
+      mt = setTimeout(tick, dur);
+    }
+    tick();
+  } catch (e) {}
+}
+
+document.getElementById('sbtn').onclick = function() {
+  sndOn = !sndOn;
+  this.textContent = sndOn ? '🔊 Дуу: асаалттай' : '🔇 Дуу асаах';
+  if (sndOn) playMusic();
+  else clearTimeout(mt);
+};
+
+var cards = document.querySelectorAll('.card');
+var btns = document.querySelectorAll('.nbtn');
+for (var b = 0; b < btns.length; b++) {
+  btns[b].onclick = function() {
+    var n = parseInt(this.getAttribute('data-step'), 10);
+    if (!sndOn && n === 1) {
+      sndOn = true;
+      document.getElementById('sbtn').textContent = '🔊 Дуу: асаалттай';
+      playMusic();
+    }
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.toggle('on', i === n);
+    }
+    document.getElementById('hint').textContent = 'Алхам ' + (n + 1) + ' / ' + cards.length;
+    tgtZ = ZOOMS[n];
+    tgtX = PANS[n];
+  };
+}
+</script>
+</body>
+</html>
