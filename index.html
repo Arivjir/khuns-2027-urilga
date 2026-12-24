@@ -7,91 +7,93 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body,html{width:100%;height:100%;overflow:hidden;background:#071324;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff}
-#c3d{position:fixed;inset:0;z-index:1}
-.top-bar{position:fixed;top:14px;left:16px;right:16px;z-index:20;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.logos{pointer-events:auto;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);padding:6px 14px;border-radius:14px;border:2px solid #fbbf24;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.logos img{height:30px;width:auto}
-.line{width:1.5px;height:22px;background:#cbd5e1}
-.snd-btn{pointer-events:auto;cursor:pointer;background:rgba(8,19,38,.85);border:1px solid rgba(251,191,36,.5);color:#fde68a;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700}
-.stage{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:20px;pointer-events:none}
-.card{display:none;pointer-events:auto;width:100%;max-width:580px;background:rgba(8,19,38,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(251,191,36,.55);border-radius:24px;padding:24px 26px;text-align:center;box-shadow:0 22px 55px rgba(0,0,0,.8);animation:pop .4s ease}
+#scene{position:fixed;inset:0;z-index:1;width:100%;height:100%;display:block}
+.header{position:fixed;top:14px;left:0;right:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.logos{pointer-events:auto;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.96);padding:8px 20px;border-radius:16px;border:2px solid #fbbf24;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.logos img{height:36px;width:auto;object-fit:contain}
+.line{width:1.5px;height:26px;background:#cbd5e1}
+.sub-bar{pointer-events:auto;display:flex;align-items:center;gap:10px}
+.pill{background:rgba(8,19,38,.85);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:6px 14px;border-radius:99px;font-size:11.5px;font-weight:700}
+.snd-btn{cursor:pointer;background:rgba(8,19,38,.9);border:1px solid #fbbf24;color:#fde047;padding:6px 14px;border-radius:99px;font-size:11.5px;font-weight:700}
+.stage{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:18px;pointer-events:none}
+.card{display:none;pointer-events:auto;width:100%;max-width:580px;background:rgba(8,19,38,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(251,191,36,.55);border-radius:24px;padding:22px 24px;text-align:center;box-shadow:0 22px 55px rgba(0,0,0,.8);animation:pop .4s ease}
 .card.on{display:block}
-.tag{display:inline-block;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fde68a;font-size:11px;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:10px;letter-spacing:.04em}
-h1{font-size:clamp(19px,3.8vw,26px);line-height:1.25;margin-bottom:10px;color:#fde047}
-p{font-size:clamp(13.5px,2.2vw,15px);line-height:1.62;color:#e2e8f0;margin-bottom:12px}
-.next-btn{cursor:pointer;border:none;width:100%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#071120;font-size:15px;font-weight:800;padding:14px 24px;border-radius:14px;box-shadow:0 8px 24px rgba(251,191,36,.35);transition:transform .15s}
+.tag{display:inline-block;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fde68a;font-size:11px;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:8px;letter-spacing:.04em}
+h1{font-size:clamp(19px,3.8vw,25px);line-height:1.25;margin-bottom:8px;color:#fde047}
+p{font-size:clamp(13.5px,2.2vw,15px);line-height:1.6;color:#e2e8f0;margin-bottom:12px}
+.next-btn{cursor:pointer;border:none;width:100%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#071120;font-size:15px;font-weight:800;padding:14px 24px;border-radius:14px;box-shadow:0 8px 24px rgba(251,191,36,.35)}
 .next-btn:active{transform:scale(.98)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;text-align:left}
-.box{background:rgba(255,255,255,.08);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.55}
-.box b{color:#fde047;display:block;margin-bottom:3px}
-.wish{background:rgba(251,191,36,.18);border:1px solid #fbbf24;border-radius:12px;padding:10px;font-size:13px;font-weight:700;color:#fef08a;margin:10px 0 14px}
-.hint{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:18;background:rgba(8,19,38,.8);border:1px solid rgba(251,191,36,.4);color:#fde68a;padding:6px 14px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;text-align:left}
+.box{background:rgba(255,255,255,.09);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.box b{color:#fde047;display:block;margin-bottom:2px}
+.wish{background:rgba(251,191,36,.18);border:1px solid #fbbf24;border-radius:12px;padding:9px;font-size:12.5px;font-weight:700;color:#fef08a;margin:8px 0 12px}
 @keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:20px 18px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:18px 16px}.logos img{height:30px}}
 </style>
 </head>
 <body>
-<div id="c3d"></div>
+<canvas id="scene"></canvas>
 
-<div class="top-bar">
+<div class="header">
   <div class="logos">
-    <img src="logo2.png" onerror="this.style.display='none'">
+    <img src="logo2.png" alt="Хүнс Комплекс" onerror="this.style.display='none'">
     <div class="line"></div>
-    <img src="logo1.jpg" onerror="this.style.display='none'">
+    <img src="logo1.jpg" alt="Khuns Group" onerror="this.style.display='none'">
   </div>
-  <button type="button" class="snd-btn" id="sndBtn">🔇 Дуу: унтраалттай</button>
+  <div class="sub-bar">
+    <span class="pill" id="stepHint">Алхам 1 / 8 • Цастай ойгоос үйлдвэр рүү</span>
+    <button type="button" class="snd-btn" id="sndBtn">🔇 Дуу: асаах</button>
+  </div>
 </div>
-
-<div class="hint" id="stepHint">Алхам 1 / 8 • Цастай ойгоос үйлдвэр рүү</div>
 
 <div class="stage">
   <div class="card on">
     <div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН АЯЛАЛ ✨</div>
     <h1>Цастай ой дундах үйлдвэр рүү тавтай морил</h1>
     <p>Товч бүр дээр дарахад цастай ойн гүнээс үйлдвэр лүү нэг алхам ойртож, хамт олны маань хөдөлмөр бүтээл болон баярын урилга илчлэгдэнэ.</p>
-    <button type="button" class="next-btn" onclick="stepTo(1)">Аяллаа эхлүүлэх →</button>
+    <button type="button" class="next-btn" onclick="goStep(1)">Аяллаа эхлүүлэх →</button>
   </div>
 
   <div class="card">
     <div class="tag">1-Р АЛХАМ — ҮЙЛДВЭРИЙН ЭХЛЭЛ</div>
     <h1>Бидний бүтээдэг амт, бидний хамтын хөдөлмөр</h1>
     <p>Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү аялал бол үйлдвэрлэлийн хамт олондоо зориулсан талархал юм.</p>
-    <button type="button" class="next-btn" onclick="stepTo(2)">Цааш алхах →</button>
+    <button type="button" class="next-btn" onclick="goStep(2)">Цааш алхах →</button>
   </div>
 
   <div class="card">
     <div class="tag">2-Р АЛХАМ — ҮЙЛДВЭРИЙН ХЭСЭГ</div>
     <h1>Бүтээлийн эхлэл та бүхнээс</h1>
     <p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p>
-    <button type="button" class="next-btn" onclick="stepTo(3)">Үйлдвэр лүү дөхөх →</button>
+    <button type="button" class="next-btn" onclick="goStep(3)">Үйлдвэр лүү дөхөх →</button>
   </div>
 
   <div class="card">
     <div class="tag">3-Р АЛХАМ — БОЛОВСРУУЛАЛТЫН ЦЕХ</div>
     <h1>Амтыг бүтээх ур чадвар</h1>
     <p>Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг ур чадвар, сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог. Мэргэжлийн ур чадвар, тууштай байдлыг тань өндрөөр үнэлж байна.</p>
-    <button type="button" class="next-btn" onclick="stepTo(4)">Цааш алхах →</button>
+    <button type="button" class="next-btn" onclick="goStep(4)">Цааш алхах →</button>
   </div>
 
   <div class="card">
     <div class="tag">4-Р АЛХАМ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН</div>
     <h1>Хэрэглэгчид хүрэх сүүлийн алхам</h1>
     <p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p>
-    <button type="button" class="next-btn" onclick="stepTo(5)">Чанарын алба руу →</button>
+    <button type="button" class="next-btn" onclick="goStep(5)">Чанарын алба руу →</button>
   </div>
 
   <div class="card">
     <div class="tag">5-Р АЛХАМ — ЧАНАР БА ЭРҮҮЛ АХУЙ</div>
     <h1>Чанарын ард байдаг хариуцлага</h1>
     <p>Ариун цэвэр, эрүүл ахуй, хяналт, шалгалтын төлөө өдөр бүр нямбай ажиллаж, үйлдвэрлэлийн найдвартай ажиллагааг хангадаг чанарын хамт олондоо чин сэтгэлийн талархал илэрхийлье.</p>
-    <button type="button" class="next-btn" onclick="stepTo(6)">Үйлдвэрийн төв талбай руу →</button>
+    <button type="button" class="next-btn" onclick="goStep(6)">Үйлдвэрийн төв талбай руу →</button>
   </div>
 
   <div class="card">
     <div class="tag">6-Р АЛХАМ — 2027 ОН • 35 ЖИЛИЙН ОЙ</div>
     <h1>Шинэ жилийн мэнд хүргэе!</h1>
     <p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөрт тань баярлалаа. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b> Та бүхэнд болон гэр бүлд тань эрүүл энх, аз жаргал хүсье!</p>
-    <button type="button" class="next-btn" onclick="stepTo(7)">🎄 Баярын урилга нээх</button>
+    <button type="button" class="next-btn" onclick="goStep(7)">🎄 Баярын урилга нээх</button>
   </div>
 
   <div class="card">
@@ -103,80 +105,103 @@ p{font-size:clamp(13.5px,2.2vw,15px);line-height:1.62;color:#e2e8f0;margin-botto
       <div class="box"><b>👔 Дресс код:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div>
     </div>
     <div class="wish">✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div>
-    <button type="button" class="next-btn" onclick="stepTo(0)">↻ Дахин алхах</button>
+    <button type="button" class="next-btn" onclick="goStep(0)">↻ Дахин алхах</button>
   </div>
 </div>
 
-<script src="https://unpkg.com"></script>
 <script>
-var PATH = [
-  {px:0, py:4.5, pz:34, lx:0, ly:2.5, lz:0},
-  {px:0, py:4.2, pz:28, lx:0, ly:2.5, lz:0},
-  {px:-4.5, py:4.0, pz:22, lx:-4, ly:2.5, lz:2},
-  {px:0, py:4.5, pz:17, lx:0, ly:3.2, lz:-2},
-  {px:4.5, py:4.0, pz:14, lx:4, ly:2.5, lz:1},
-  {px:2.5, py:4.2, pz:11.5, lx:0, ly:3.0, lz:2},
-  {px:0, py:4.5, pz:10.5, lx:0, ly:3.2, lz:4.5},
-  {px:0, py:5.0, pz:11.5, lx:0, ly:3.2, lz:4.5}
+var canvas = document.getElementById('scene');
+var ctx = canvas.getContext('2d');
+var W = 0, H = 0;
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Алхам бүрт үйлдвэр лүү ойртох масштаб ба байрлал
+var STEPS = [
+  { zoom: 0.42, panX: 0 },
+  { zoom: 0.50, panX: -25 },
+  { zoom: 0.60, panX: 35 },
+  { zoom: 0.72, panX: 0 },
+  { zoom: 0.84, panX: -35 },
+  { zoom: 0.96, panX: 25 },
+  { zoom: 1.12, panX: 0 },
+  { zoom: 1.25, panX: 0 }
 ];
+var curZoom = 0.42, targetZoom = 0.42;
+var curPanX = 0, targetPanX = 0;
+var stepIndex = 0;
 
-var camP = new THREE.Vector3(0,4.5,34);
-var camL = new THREE.Vector3(0,2.5,0);
-var curL = new THREE.Vector3(0,2.5,0);
+// Цас, од, утаа, салют
+var snow = [];
+for (var i = 0; i < 160; i++) {
+  snow.push({ x: Math.random() * 2000, y: Math.random() * 1200, r: 1.2 + Math.random() * 3, v: 0.7 + Math.random() * 1.8, gold: Math.random() > 0.78 });
+}
+var stars = [];
+for (var i = 0; i < 70; i++) {
+  stars.push({ x: Math.random(), y: Math.random() * 0.45, r: 0.8 + Math.random() * 1.8, p: Math.random() * 6 });
+}
+var smoke = [];
+for (var i = 0; i < 18; i++) {
+  smoke.push({ stack: i % 2, age: (i / 18) });
+}
+var sparks = [];
 
-var sc = new THREE.Scene();
-sc.fog = new THREE.FogExp2(0x091930, 0.024);
+function drawPine(x, y, s) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.fillStyle = '#3b1d0e';
+  ctx.fillRect(-5, -14, 10, 14);
+  var tiers = [
+    { y: -12, w: 34, h: 36 },
+    { y: -34, w: 27, h: 32 },
+    { y: -54, w: 19, h: 28 }
+  ];
+  for (var i = 0; i < tiers.length; i++) {
+    var t = tiers[i];
+    ctx.fillStyle = '#0b3b2e';
+    ctx.beginPath();
+    ctx.moveTo(0, t.y - t.h);
+    ctx.lineTo(-t.w, t.y);
+    ctx.lineTo(t.w, t.y);
+    ctx.closePath();
+    ctx.fill();
 
-var cam = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 140);
-cam.position.copy(camP);
-
-var ren = new THREE.WebGLRenderer({antialias:true});
-ren.setSize(innerWidth, innerHeight);
-ren.setPixelRatio(Math.min(devicePixelRatio, 2));
-document.getElementById('c3d').appendChild(ren.domElement);
-
-sc.add(new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 1.15));
-var dl = new THREE.DirectionalLight(0xe0f2fe, 1.1);
-dl.position.set(14, 26, 18);
-sc.add(dl);
-var pl = new THREE.PointLight(0xfbbf24, 2.5, 28);
-pl.position.set(0, 5.5, 4.5);
-sc.add(pl);
-
-var gnd = new THREE.Mesh(new THREE.CircleGeometry(65, 48), new THREE.MeshStandardMaterial({color:0xe2e8f0, roughness:0.85}));
-gnd.rotation.x = -Math.PI / 2;
-sc.add(gnd);
-
-var road = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 36), new THREE.MeshStandardMaterial({color:0x334155, roughness:0.9}));
-road.rotation.x = -Math.PI / 2;
-road.position.set(0, 0.02, 16);
-sc.add(road);
-
-function makeBldg(w, h, d, x, z, col, trimCol) {
-  var g = new THREE.Group();
-  g.position.set(x, 0, z);
-  var body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({color:col, roughness:0.55}));
-  body.position.y = h / 2;
-  g.add(body);
-  var roof = new THREE.Mesh(new THREE.BoxGeometry(w+0.4, 0.35, d+0.4), new THREE.MeshStandardMaterial({color:0xf8fafc}));
-  roof.position.y = h + 0.18;
-  g.add(roof);
-  var trim = new THREE.Mesh(new THREE.BoxGeometry(w+0.45, 0.14, d+0.45), new THREE.MeshBasicMaterial({color:trimCol}));
-  trim.position.y = h - 0.05;
-  g.add(trim);
-  var wm = new THREE.MeshBasicMaterial({color:0xfef08a});
-  for (var r=0; r<2; r++) {
-    for (var c=-1; c<=1; c++) {
-      var wn = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 1.05), wm);
-      wn.position.set(c*(w*0.28), 1.4+r*2.0, d/2+0.02);
-      g.add(wn);
-    }
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.moveTo(0, t.y - t.h);
+    ctx.lineTo(-t.w * 0.45, t.y - t.h * 0.52);
+    ctx.lineTo(0, t.y - t.h * 0.62);
+    ctx.lineTo(t.w * 0.45, t.y - t.h * 0.52);
+    ctx.closePath();
+    ctx.fill();
   }
-  sc.add(g);
+  ctx.restore();
 }
 
-makeBldg(8.8, 5.8, 5.8, 0, -2.5, 0x1e3a5f, 0xf59e0b);
-makeBldg(5.8, 4.3, 4.8, -7.2, 1.2, 0x26466d, 0xef4444);
-makeBldg(5.8, 4.3, 4.8, 7.2, 1.2, 0x1f4e5f, 0x10b981);
+function drawFactory(cx, groundY, z, time) {
+  ctx.save();
+  ctx.translate(cx, groundY);
+  ctx.scale(z, z);
 
-var smokes = [];
+  // Яндан ба утаа
+  var stackXs = [-55, 55];
+  for (var s = 0; s < 2; s++) {
+    var sx = stackXs[s];
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(sx - 11, -235, 22, 85);
+    ctx.fillStyle = '#e11d48';
+    ctx.fillRect(sx - 13, -225, 26, 8);
+  }
+  for (var k = 0; k < smoke.length; k++) {
+    var sm = smoke[k];
+    sm.age += 0.0045;
+    if (sm.age > 1) sm.age = 0;
+    var bx = stackXs[sm.stack] + Math.sin(time * 1.5 + sm.age * 5) * 14 * sm.age;
+    var by = -242 - sm.age * 110;
+    ctx.beginPath();
+    ctx.arc(bx, by, 9 + sm.age * 18, 0, Math.PI * 2);
