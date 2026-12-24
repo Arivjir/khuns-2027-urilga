@@ -65,7 +65,7 @@ p{font-size:clamp(13px,2.1vw,15px);line-height:1.58;color:#f1f5f9;margin-bottom:
   <div class="card"><div class="tag">3-Р ЦЭГ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН</div><h1>Хэрэглэгчид хүрэх сүүлийн алхам</h1><p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p></div>
   <div class="card"><div class="tag">II БҮЛЭГ — ЧАНАРЫН АЛБА</div><h1>Чанарын ард байдаг хариуцлага</h1><p>Сайн бүтээгдэхүүн зөвхөн үйлдвэрлэлээр бүтдэггүй. Ариун цэвэр, эрүүл ахуй, хяналт, чанарын төлөө өдөр бүр ажилладаг та бүхэндээ зориулан энэхүү талархлын аяллыг бэлтгэлээ.</p></div>
   <div class="card"><div class="tag">ЧАНАРЫН ХЯНАЛТ • ЭРҮҮЛ АХУЙ • ШАЛГАЛТ</div><h1>Цэвэр орчин, найдвартай үйлдвэрлэл</h1><p>Бүтээгдэхүүний чанар, аюулгүй байдлыг хянаж, орчин тоног төхөөрөмжийн цэвэр байдал, буцаалт шалгалт бүрд нямбай ханддаг хамт олондоо чин сэтгэлээсээ талархъя.</p></div>
-  <div class="card"><div class="tag">2027 ОН • 35 ЖИЛИЙН ОЙ</div><h1>Шинэ жилийн мэнд хүргэе!</h1><p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөр, хичээл зүтгэлд тань чин сэтгэлийн талархал илэрхийлье. <b>2027 онд Хүнс Комплекс ХХК-ийн 35 жилийн ой тохиож байна.</b> Хүндэтгэсэн, ХҮНС КОМПЛЕКС ХХК</p></div>
+  <div class="card"><div class="tag">2027 ОН • 35 ЖИЛИЙН ОЙ</div><h1>Шинэ жилийн мэнд хүргэе!</h1><p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөр, хичээл зүтгэлд тань чин сэтгэлийн талархал илэрхийлье. <b>2027 онд Хүнс Комплекс ХХК-ийн 35 жилийн ой тохиож байна.</b> Хүндэтсэн, ХҮНС КОМПЛЕКС ХХК</p></div>
   <div class="card"><div class="tag">✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨</div><h1>ШИНЭ ОНОО УГТАХ УУЛЗАЛТ</h1><p style="font-size:12.5px">2026 оны дурсамжаа хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p><div class="grid"><div class="box"><b>📅 Хэзээ, хаана:</b>• 2026.12.25 • 14:00 цагт<br>• Шинэ үйлдвэрийн байр, Сургалтын өрөө</div><div class="box"><b>👔 ДРЕСС КОД:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div></div><div class="wish">✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div></div>
 </div>
 
@@ -79,18 +79,22 @@ p{font-size:clamp(13px,2.1vw,15px);line-height:1.58;color:#f1f5f9;margin-bottom:
 <script src="https://cloudflare.com"></script>
 <script>
 var CAMS = [
-  {p:[0,12,24], l:[0,2,0]},
-  {p:[-12,7,13], l:[-7,2.5,1]},
-  {p:[0,8,12], l:[0,3.5,-2]},
-  {p:[12,7,13], l:[7,2.5,1]},
-  {p:[11,8,11], l:[7,3,-1]},
-  {p:[-1,8,11], l:[0,3,-2]},
-  {p:[0,6,15], l:[0,3,6.5]},
-  {p:[0,9,19], l:[0,3,4]}
+  {px:0, py:12, pz:24, lx:0, ly:2, lz:0},
+  {px:-12, py:7, pz:13, lx:-7, ly:2.5, lz:1},
+  {px:0, py:8, pz:12, lx:0, ly:3.5, lz:-2},
+  {px:12, py:7, pz:13, lx:7, ly:2.5, lz:1},
+  {px:11, py:8, pz:11, lx:7, ly:3, lz:-1},
+  {px:-1, py:8, pz:11, lx:0, ly:3, lz:-2},
+  {px:0, py:6, pz:15, lx:0, ly:3, lz:6.5},
+  {px:0, py:9, pz:19, lx:0, ly:3, lz:4}
 ];
-var camP = new THREE.Vector3(0,12,24), camL = new THREE.Vector3(0,2,0), curL = new THREE.Vector3(0,2,0);
+var camP, camL, curL;
 
-try {
+if (window.THREE) {
+  camP = new THREE.Vector3(0,12,24);
+  camL = new THREE.Vector3(0,2,0);
+  curL = new THREE.Vector3(0,2,0);
+
   var sc = new THREE.Scene();
   sc.fog = new THREE.FogExp2(0x091930, 0.022);
   var cam = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 150);
@@ -101,24 +105,36 @@ try {
   document.getElementById('c3d').appendChild(ren.domElement);
 
   sc.add(new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 1.1));
-  var dl = new THREE.DirectionalLight(0xe0f2fe, 1.1); dl.position.set(15,28,18); sc.add(dl);
-  var pl = new THREE.PointLight(0xfbbf24, 2.2, 30); pl.position.set(0,6,6.5); sc.add(pl);
+  var dl = new THREE.DirectionalLight(0xe0f2fe, 1.1);
+  dl.position.set(15,28,18);
+  sc.add(dl);
+  var pl = new THREE.PointLight(0xfbbf24, 2.2, 30);
+  pl.position.set(0,6,6.5);
+  sc.add(pl);
 
-  var gnd = new THREE.Mesh(new THREE.CircleGeometry(60,48), new THREE.MeshStandardMaterial({color:0xe2e8f0,roughness:.85}));
-  gnd.rotation.x = -1.5708; sc.add(gnd);
+  var gnd = new THREE.Mesh(new THREE.CircleGeometry(60,48), new THREE.MeshStandardMaterial({color:0xe2e8f0,roughness:0.85}));
+  gnd.rotation.x = -Math.PI / 2;
+  sc.add(gnd);
 
   function addBldg(w,h,d,x,z,col,trimCol) {
-    var g = new THREE.Group(); g.position.set(x,0,z);
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:col,roughness:.6}));
-    m.position.y = h/2; g.add(m);
-    var rf = new THREE.Mesh(new THREE.BoxGeometry(w+.4,0.4,d+.4), new THREE.MeshStandardMaterial({color:0xf8fafc}));
-    rf.position.y = h+.2; g.add(rf);
-    var tr = new THREE.Mesh(new THREE.BoxGeometry(w+.45,0.15,d+.45), new THREE.MeshBasicMaterial({color:trimCol}));
-    tr.position.y = h-.05; g.add(tr);
+    var g = new THREE.Group();
+    g.position.set(x,0,z);
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:col,roughness:0.6}));
+    m.position.y = h/2;
+    g.add(m);
+    var rf = new THREE.Mesh(new THREE.BoxGeometry(w+0.4,0.4,d+0.4), new THREE.MeshStandardMaterial({color:0xf8fafc}));
+    rf.position.y = h+0.2;
+    g.add(rf);
+    var tr = new THREE.Mesh(new THREE.BoxGeometry(w+0.45,0.15,d+0.45), new THREE.MeshBasicMaterial({color:trimCol}));
+    tr.position.y = h-0.05;
+    g.add(tr);
     var wm = new THREE.MeshBasicMaterial({color:0xfef08a});
-    for(var r=0;r<2;r++) for(var c=-1;c<=1;c++) {
-      var wn = new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.1), wm);
-      wn.position.set(c*(w*0.28), 1.5+r*2.1, d/2+0.02); g.add(wn);
+    for (var r=0; r<2; r++) {
+      for (var c=-1; c<=1; c++) {
+        var wn = new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.1), wm);
+        wn.position.set(c*(w*0.28), 1.5+r*2.1, d/2+0.02);
+        g.add(wn);
+      }
     }
     sc.add(g);
   }
@@ -127,7 +143,4 @@ try {
   addBldg(6.2, 4.5, 5.2, 7.6, 1.5, 0x1f4e5f, 0x10b981);
 
   var smokes = [];
-  [-2.2, 2.2].forEach(function(cx){
-    var st = new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.6,4.2,12), new THREE.MeshStandardMaterial({color:0x475569}));
-    st.position.set(cx, 8, -3.2); sc.add(st);
-    for(var i=0;i<5;i++){
+  var stacks = [-2.2, 2.2];
