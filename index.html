@@ -93,6 +93,7 @@
 
 <div id="webgl"></div>
 <canvas id="fallbackCanvas"></canvas>
+<audio id="bgm" src="bgm.mp3" loop playsinline preload="none"></audio>
 
 <div class="top">
   <div class="logos" id="logoWrap">
@@ -182,7 +183,7 @@
     html += '<div class="card ' + (state.mode === 'finale' ? 'on' : '') + '">'
       + '<div class="tag">🎄 2027 ОН • 35 ЖИЛИЙН ОЙ</div>'
       + '<h1>Шинэ жилийн мэнд хүргэе!</h1>'
-      + '<p>Эрхэм үйлдвэрлэл, чанар, инженер техникийн албаны хамт олон та бүхэндээ чин сэтгэлийн талархал илэрхийлье. <b>2027 онд Хүнс Комплекс ХХК-ийн 35 жилийн ой тохиож байна.</b></p>'
+      + '<p>Эрхэм үйлдвэрлэл, чанар, инженер техникийн албаны хамт олон та бүхэндээ чин сэтгэлийн талархал илэрхийлье. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b></p>'
       + '<div class="grid">'
       + '<div class="box"><b>📅 Уулзалтын мэдээлэл:</b>• Огноо: 2026.12.25<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө</div>'
       + '<div class="box"><b>👔 Дресс код:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div>'
@@ -221,7 +222,11 @@
 
   function bindStageEvents() {
     stage.querySelectorAll('[data-start]').forEach(function (el) {
-      el.addEventListener('click', function () { state.mode = 'tour'; state.track = this.getAttribute('data-start'); state.idx = 0; pushPulse = 1; ensureMusicOnFirstStart(); buildStage(); });
+      el.addEventListener('pointerdown', function () { ensureAudioStarted(); });
+      el.addEventListener('click', function () {
+        state.mode = 'tour'; state.track = this.getAttribute('data-start'); state.idx = 0;
+        pushPulse = 1; ensureAudioStarted(); buildStage();
+      });
     });
     stage.querySelectorAll('[data-next]').forEach(function (el) {
       el.addEventListener('click', function () { var tr = TRACKS[state.track]; pushPulse = 1; if (state.idx + 1 < tr.steps.length) state.idx++; else state.mode = 'finale'; buildStage(); });
@@ -237,29 +242,124 @@
     });
   }
 
-  var audioCtx = null, soundEnabled = false, musicTimer = null, startedOnce = false;
-  var NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00 };
-  var MELODY = [['E4',240],['E4',240],['E4',480],['E4',240],['E4',240],['E4',480],['E4',240],['G4',240],['C4',340],['D4',150],['E4',820],['F4',240],['F4',240],['F4',340],['F4',150],['F4',240],['E4',240],['E4',240],['E4',240],['G4',240],['G4',240],['F4',240],['D4',240],['C4',900]];
-  function startMusic() {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === 'suspended') audioCtx.resume();
-      clearTimeout(musicTimer); var idx = 0;
-      function playNext() {
-        if (!soundEnabled) return;
-        var item = MELODY[idx], freq = NOTES[item[0]], dur = item[1], now = audioCtx.currentTime;
-        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now); gain.gain.linearRampToValueAtTime(0.1, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0008, now + dur / 1000);
-        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur / 1000);
-        idx = (idx + 1) % MELODY.length; musicTimer = setTimeout(playNext, dur + 35);
-      }
-      playNext();
-    } catch (e) {}
-  }
-  function ensureMusicOnFirstStart() { if (!startedOnce && !soundEnabled) { startedOnce = true; soundEnabled = true; document.getElementById('sbtn').textContent = '🔊 Дуу: асаалттай'; startMusic(); } }
-  document.getElementById('sbtn').addEventListener('click', function () { soundEnabled = !soundEnabled; startedOnce = true; this.textContent = soundEnabled ? '🔊 Дуу: асаалттай' : '🔇 Дуу асаах'; if (soundEnabled) startMusic(); else clearTimeout(musicTimer); });
+  // Хөгжим: bgm.mp3 байвал тэрийг, үгүй бол утасны спикерт ээлтэй полифоник Web Audio ая
+  var bgm = document.getElementById('bgm');
+  var sbtn = document.getElementById('sbtn');
+  var audioCtx = null, soundEnabled = false, synthTimer = null, usingMp3 = false, startedOnce = false;
 
+  var FREQ = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25
+  };
+  var SONG = [
+    ['E4', 320, ['C4', 'G4']], ['E4', 320, null], ['E4', 600, ['C4', 'G4']],
+    ['E4', 320, ['C4', 'G4']], ['E4', 320, null], ['E4', 600, ['C4', 'G4']],
+    ['E4', 320, ['C4', 'G4']], ['G4', 320, null], ['C4', 440, ['F4', 'A4']], ['D4', 200, null], ['E4', 920, ['C4', 'G4']],
+    ['F4', 320, ['F4', 'A4']], ['F4', 320, null], ['F4', 440, ['F4', 'A4']], ['F4', 200, null],
+    ['F4', 320, ['C4', 'G4']], ['E4', 320, null], ['E4', 320, ['C4', 'G4']], ['E4', 320, null],
+    ['G4', 320, ['G4', 'B4']], ['G4', 320, null], ['F4', 320, ['D4', 'G4']], ['D4', 320, null], ['C4', 980, ['C4', 'E4', 'G4']]
+  ];
+
+  function playTone(freq, startAt, durSec, peakGain, type) {
+    if (!audioCtx) return;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.linearRampToValueAtTime(peakGain, startAt + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, startAt + durSec);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(startAt);
+    osc.stop(startAt + durSec + 0.03);
+  }
+
+  function startSynthLoop() {
+    clearTimeout(synthTimer);
+    var idx = 0;
+    function step() {
+      if (!soundEnabled || usingMp3 || !audioCtx) return;
+      var item = SONG[idx];
+      var now = audioCtx.currentTime;
+      var durSec = item[1] / 1000;
+      playTone(FREQ[item[0]], now, durSec, 0.16, 'triangle');
+      playTone(FREQ[item[0]] * 2, now, durSec * 0.5, 0.04, 'sine');
+      if (item[2]) {
+        for (var i = 0; i < item[2].length; i++) {
+          playTone(FREQ[item[2][i]], now, durSec * 1.1, 0.055, 'sine');
+        }
+      }
+      idx = (idx + 1) % SONG.length;
+      synthTimer = setTimeout(step, item[1] + 45);
+    }
+    step();
+  }
+
+  function unlockContext() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.resolve();
+    if (!audioCtx) audioCtx = new AC();
+    var p = audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
+    return p.then(function () {
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      g.gain.value = 0.001;
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.02);
+    }).catch(function () {});
+  }
+
+  function enableSound() {
+    soundEnabled = true;
+    sbtn.textContent = '🔊 Дуу: асаалттай';
+    unlockContext().then(function () {
+      if (!soundEnabled) return;
+      var mp = bgm.play();
+      if (mp && mp.then) {
+        mp.then(function () {
+          usingMp3 = true;
+          clearTimeout(synthTimer);
+        }).catch(function () {
+          usingMp3 = false;
+          startSynthLoop();
+        });
+      } else {
+        startSynthLoop();
+      }
+    });
+  }
+
+  function disableSound() {
+    soundEnabled = false;
+    sbtn.textContent = '🔇 Дуу асаах';
+    clearTimeout(synthTimer);
+    if (bgm && !bgm.paused) bgm.pause();
+  }
+
+  function ensureAudioStarted() {
+    if (!startedOnce && !soundEnabled) {
+      startedOnce = true;
+      enableSound();
+    }
+  }
+
+  sbtn.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    startedOnce = true;
+    if (soundEnabled) disableSound();
+    else enableSound();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      clearTimeout(synthTimer);
+      if (bgm && !bgm.paused) bgm.pause();
+    } else if (soundEnabled) {
+      if (usingMp3 && bgm) bgm.play().catch(function () {});
+      else enableSound();
+    }
+  });
+
+  // 3D орчин
   var useWebGL = false, workerSuitMat, workerHatMat, launchFireworkFn = function () {};
   function applyWorkerColor(suit, hat) { if (useWebGL && workerSuitMat && workerHatMat) { workerSuitMat.color.setHex(suit); workerHatMat.color.setHex(hat); } }
 
@@ -293,13 +393,11 @@
       scene.add(new THREE.HemisphereLight(0xffccd5, 0x3b0712, 1.25));
       var dirLight = new THREE.DirectionalLight(0xfef08a, 1.35); dirLight.position.set(10, 20, 14); scene.add(dirLight);
 
-      // Цастай газрын гадаргуу (долгионтой бичил өндөртэй)
       var groundGeo = new THREE.PlaneGeometry(140, 140, 36, 36);
       var gPos = groundGeo.attributes.position;
       for (var gi = 0; gi < gPos.count; gi++) {
         var gx = gPos.getX(gi), gz = gPos.getZ(gi);
-        var distFromRoad = Math.abs(gx);
-        if (distFromRoad > 3.2) gPos.setY(gi, Math.sin(gx * 0.25) * Math.cos(gz * 0.2) * 0.35 + 0.15);
+        if (Math.abs(gx) > 3.2) gPos.setY(gi, Math.sin(gx * 0.25) * Math.cos(gz * 0.2) * 0.35 + 0.15);
       }
       groundGeo.computeVertexNormals();
       var ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.85 }));
@@ -311,25 +409,17 @@
       var goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.4, roughness: 0.28, metalness: 0.78 });
       [-2.2, 2.2].forEach(function (x) { var tr = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 82), goldMat); tr.position.set(x, 0.05, 10); scene.add(tr); });
 
-      // Илүү амьд гацуур моднууд (олон давхар, налуу/мушгирсан, цастай, гэрэлтэй)
       var ornaments = [];
       function addOrganicTree(x, z, scale, seed) {
         var g = new THREE.Group();
         var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.26, 1.1, 7), new THREE.MeshStandardMaterial({ color: 0x3b1d0e, roughness: 0.9 }));
         trunk.position.y = 0.55; g.add(trunk);
-
-        var tiers = [
-          { y: 1.35, r: 1.35, h: 1.5 },
-          { y: 2.15, r: 1.08, h: 1.35 },
-          { y: 2.85, r: 0.8, h: 1.15 },
-          { y: 3.45, r: 0.5, h: 0.9 }
-        ];
+        var tiers = [{ y: 1.35, r: 1.35, h: 1.5 }, { y: 2.15, r: 1.08, h: 1.35 }, { y: 2.85, r: 0.8, h: 1.15 }, { y: 3.45, r: 0.5, h: 0.9 }];
         tiers.forEach(function (t, idx) {
           var leaf = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 8), new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0x064e3b : 0x065f46, roughness: 0.75 }));
           leaf.position.y = t.y; leaf.rotation.z = Math.sin(seed + idx) * 0.04; g.add(leaf);
           var snowCap = new THREE.Mesh(new THREE.ConeGeometry(t.r * 0.62, t.h * 0.35, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }));
           snowCap.position.y = t.y + t.h * 0.25; g.add(snowCap);
-
           for (var b = 0; b < 3; b++) {
             var ang = seed + idx * 1.4 + b * 2.1;
             var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: (idx + b) % 2 === 0 ? 0xfde047 : 0xfb7185 }));
@@ -337,18 +427,13 @@
             g.add(bulb); ornaments.push({ mesh: bulb, phase: seed + b });
           }
         });
-        g.position.set(x, 0, z); g.rotation.y = seed; g.scale.setScalar(scale);
-        scene.add(g);
+        g.position.set(x, 0, z); g.rotation.y = seed; g.scale.setScalar(scale); scene.add(g);
       }
-
       for (var z = -12; z <= 34; z += 4.6) {
-        var sL = 0.85 + ((Math.abs(z * 13) % 7) * 0.08);
-        var sR = 0.82 + ((Math.abs(z * 17) % 7) * 0.08);
-        addOrganicTree(-4.9 - (Math.abs(z) % 2) * 1.4, z + 1.2, sL, z * 0.7);
-        addOrganicTree(4.9 + (Math.abs(z) % 3) * 1.2, z + 1.8, sR, z * 1.1);
+        addOrganicTree(-4.9 - (Math.abs(z) % 2) * 1.4, z + 1.2, 0.85 + ((Math.abs(z * 13) % 7) * 0.08), z * 0.7);
+        addOrganicTree(4.9 + (Math.abs(z) % 3) * 1.2, z + 1.8, 0.82 + ((Math.abs(z * 17) % 7) * 0.08), z * 1.1);
       }
 
-      // Бүтээгдэхүүний тавцангууд (зам дагуу)
       var showcases = [];
       function addProductShowcase(x, z, label, accent, shapeType) {
         var g = new THREE.Group(); g.position.set(x, 0, z);
@@ -356,7 +441,6 @@
         ped.position.y = 0.22; g.add(ped);
         var ring = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.05, 10, 24), goldMat);
         ring.rotation.x = Math.PI / 2; ring.position.y = 0.45; g.add(ring);
-
         var itemGroup = new THREE.Group(); itemGroup.position.y = 0.92;
         if (shapeType === 'sausage') {
           for (var k = -1; k <= 1; k++) {
@@ -367,32 +451,25 @@
           var box = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.56, 0.54), new THREE.MeshStandardMaterial({ map: makeProductTexture(label, accent), roughness: 0.4 }));
           itemGroup.add(box);
         }
-        g.add(itemGroup);
-        scene.add(g);
-        showcases.push(itemGroup);
+        g.add(itemGroup); scene.add(g); showcases.push(itemGroup);
       }
-
       addProductShowcase(-3.35, 22, 'ХИЭМ', '#991b1b', 'sausage');
       addProductShowcase(3.35, 15, 'ЛААЗАН МАХ', '#b45309', 'box');
       addProductShowcase(-3.35, 8, 'ЗАЙДАС', '#881337', 'sausage');
       addProductShowcase(3.35, 2, 'БЭЛГИЙН БАГЦ', '#9f1239', 'box');
 
-      // Үйлдвэрийн барилга + тэмдэг + уур
       var factory = new THREE.Group(); factory.position.set(0, 0, -14);
       var wall = new THREE.Mesh(new THREE.BoxGeometry(8.6, 5.4, 5.4), new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.45 }));
       wall.position.y = 2.7; factory.add(wall);
       var roof = new THREE.Mesh(new THREE.BoxGeometry(9.1, 0.35, 5.9), new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.4 }));
       roof.position.y = 5.55; factory.add(roof);
-
       var signCanvas = document.createElement('canvas'); signCanvas.width = 512; signCanvas.height = 96;
       var sctx = signCanvas.getContext('2d');
-      sctx.fillStyle = '#2b040a'; sctx.fillRect(0, 0, 512, 96);
-      sctx.strokeStyle = '#fbbf24'; sctx.lineWidth = 8; sctx.strokeRect(4, 4, 504, 88);
+      sctx.fillStyle = '#2b040a'; sctx.fillRect(0, 0, 512, 96); sctx.strokeStyle = '#fbbf24'; sctx.lineWidth = 8; sctx.strokeRect(4, 4, 504, 88);
       sctx.fillStyle = '#fde047'; sctx.font = 'bold 34px sans-serif'; sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
       sctx.fillText('ХҮНС КОМПЛЕКС ХХК', 256, 50);
       var sign = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.05, 0.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) }));
       sign.position.set(0, 4.65, 2.8); factory.add(sign);
-
       var steamPuffs = [];
       for (var sp = 0; sp < 12; sp++) {
         var puff = new THREE.Mesh(new THREE.SphereGeometry(0.35 + (sp % 3) * 0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffe4e6, transparent: true, opacity: 0.28 }));
@@ -401,7 +478,6 @@
       }
       scene.add(factory);
 
-      // Угтах ажилтан
       var workerGroup = new THREE.Group();
       workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
       workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 });
@@ -412,11 +488,8 @@
       var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.65, 8), workerSuitMat); arm.position.y = -0.25; armPivot.add(arm);
       workerGroup.add(armPivot); workerGroup.position.set(1.55, 0, 29); scene.add(workerGroup);
 
-      // Цас
       var snowCount = 520, snowPos = new Float32Array(snowCount * 3);
-      for (var i = 0; i < snowCount; i++) {
-        snowPos[i * 3] = (Math.random() - 0.5) * 46; snowPos[i * 3 + 1] = Math.random() * 19; snowPos[i * 3 + 2] = -20 + Math.random() * 62;
-      }
+      for (var i = 0; i < snowCount; i++) { snowPos[i * 3] = (Math.random() - 0.5) * 46; snowPos[i * 3 + 1] = Math.random() * 19; snowPos[i * 3 + 2] = -20 + Math.random() * 62; }
       var snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
       var snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xfff1f2, size: 0.17, transparent: true, opacity: 0.85 }));
       scene.add(snow);
@@ -444,48 +517,26 @@
         camera.position.x += (targetX - camera.position.x) * 0.05;
         camera.position.y = 2.4 + Math.sin(t * 2) * 0.06;
         camera.lookAt(0, 2.2, -14);
-
         workerGroup.position.z += ((targetZ - 4.4) - workerGroup.position.z) * 0.08;
         workerGroup.position.x += (workerSide - workerGroup.position.x) * 0.08;
         workerGroup.position.y = Math.abs(Math.sin(t * 5)) * 0.08;
-        pushPulse *= 0.93;
-        armPivot.rotation.x = -1.1 - pushPulse * 0.9 + Math.sin(t * 6) * 0.25;
-
-        for (var sc = 0; sc < showcases.length; sc++) {
-          showcases[sc].rotation.y = t * 0.7 + sc;
-          showcases[sc].position.y = 0.92 + Math.sin(t * 2.2 + sc) * 0.06;
-        }
-        for (var o = 0; o < ornaments.length; o++) {
-          var pulse = 0.75 + 0.35 * Math.sin(t * 3 + ornaments[o].phase);
-          ornaments[o].mesh.scale.setScalar(pulse);
-        }
+        pushPulse *= 0.93; armPivot.rotation.x = -1.1 - pushPulse * 0.9 + Math.sin(t * 6) * 0.25;
+        for (var sc = 0; sc < showcases.length; sc++) { showcases[sc].rotation.y = t * 0.7 + sc; showcases[sc].position.y = 0.92 + Math.sin(t * 2.2 + sc) * 0.06; }
+        for (var o = 0; o < ornaments.length; o++) { ornaments[o].mesh.scale.setScalar(0.75 + 0.35 * Math.sin(t * 3 + ornaments[o].phase)); }
         for (var sp = 0; sp < steamPuffs.length; sp++) {
           var stp = steamPuffs[sp], prog = (t * 0.22 + stp.phase) % 1;
-          stp.mesh.position.y = stp.baseY + prog * 3.8;
-          stp.mesh.scale.setScalar(0.7 + prog * 1.4);
-          stp.mesh.material.opacity = (1 - prog) * 0.26;
+          stp.mesh.position.y = stp.baseY + prog * 3.8; stp.mesh.scale.setScalar(0.7 + prog * 1.4); stp.mesh.material.opacity = (1 - prog) * 0.26;
         }
-
         var arr = snow.geometry.attributes.position.array;
-        for (var i = 0; i < snowCount; i++) {
-          arr[i * 3 + 1] -= 0.035;
-          arr[i * 3] += Math.sin(t + i) * 0.008;
-          if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 19;
-        }
+        for (var i = 0; i < snowCount; i++) { arr[i * 3 + 1] -= 0.035; arr[i * 3] += Math.sin(t + i) * 0.008; if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 19; }
         snow.geometry.attributes.position.needsUpdate = true;
-
         if (isFinale && Math.random() < 0.07) launchFireworkFn();
         for (var f = fwGroups.length - 1; f >= 0; f--) {
           var fw = fwGroups[f]; fw.userData.life -= 0.016;
-          if (fw.userData.life <= 0) {
-            scene.remove(fw); fw.geometry.dispose(); fw.material.dispose(); fwGroups.splice(f, 1);
-          } else {
-            fw.material.opacity = fw.userData.life;
-            var pa = fw.geometry.attributes.position.array;
-            for (var p = 0; p < fw.userData.vels.length; p++) {
-              pa[p * 3] += fw.userData.vels[p].x; pa[p * 3 + 1] += fw.userData.vels[p].y; pa[p * 3 + 2] += fw.userData.vels[p].z;
-              fw.userData.vels[p].y -= 0.002;
-            }
+          if (fw.userData.life <= 0) { scene.remove(fw); fw.geometry.dispose(); fw.material.dispose(); fwGroups.splice(f, 1); }
+          else {
+            fw.material.opacity = fw.userData.life; var pa = fw.geometry.attributes.position.array;
+            for (var p = 0; p < fw.userData.vels.length; p++) { pa[p * 3] += fw.userData.vels[p].x; pa[p * 3 + 1] += fw.userData.vels[p].y; pa[p * 3 + 2] += fw.userData.vels[p].z; fw.userData.vels[p].y -= 0.002; }
             fw.geometry.attributes.position.needsUpdate = true;
           }
         }
