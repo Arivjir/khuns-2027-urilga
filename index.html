@@ -1,214 +1,148 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ХҮНС КОМПЛЕКС ХХК — Шинэ жилийн урилга 2027</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body, html {
-      width: 100%; height: 100%; overflow: hidden;
-      background: #06101e;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #fff;
-    }
-    #canvas-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-    .header-logos {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 20; display: flex; align-items: center; gap: 14px;
-      background: rgba(255, 255, 255, 0.96);
-      padding: 8px 20px; border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-      border: 2px solid #fbbf24;
-    }
-    .header-logos img { height: 38px; width: auto; object-fit: contain; }
-    .divider-v { width: 1.5px; height: 28px; background: #cbd5e1; }
-    .timeline-bar {
-      position: fixed; top: 0; left: 0; right: 0; height: 5px;
-      background: rgba(255,255,255,0.15); z-index: 30;
-    }
-    .timeline-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #e11d48, #fbbf24, #10b981);
-      transition: width 0.35s ease;
-    }
-    .stage {
-      position: fixed; inset: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: center;
-      padding: 85px 16px 76px;
-    }
-    .slide {
-      display: none; width: 100%; max-width: 680px;
-      background: rgba(9, 20, 38, 0.9);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 26px; padding: 28px 32px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
-      animation: fadeUp 0.5s ease;
-    }
-    .slide.active { display: block; }
-    .tag {
-      display: inline-block;
-      background: rgba(251, 191, 36, 0.18);
-      border: 1px solid #fbbf24;
-      color: #fde68a; font-size: 11px; font-weight: 800;
-      padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .slide h1 {
-      font-size: clamp(20px, 4vw, 29px);
-      font-weight: 800; line-height: 1.25;
-      margin-bottom: 12px; color: #fde047;
-    }
-    .slide p {
-      font-size: clamp(14px, 2.3vw, 16px);
-      line-height: 1.65; color: #e2e8f0; margin-bottom: 10px;
-    }
-    .invite-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      margin: 14px 0; text-align: left;
-    }
-    .info-card {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(251,191,36,0.35);
-      border-radius: 14px; padding: 12px 14px;
-      font-size: 13px; line-height: 1.55;
-    }
-    .info-card strong { color: #fde047; display: block; margin-bottom: 4px; }
-    .wish-banner {
-      background: rgba(251,191,36,0.18);
-      border: 1px solid rgba(251,191,36,0.5);
-      border-radius: 12px; padding: 10px 14px;
-      font-size: 13.5px; font-weight: 700; color: #fef08a; margin-top: 8px;
-    }
-    .controls {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 25; display: flex; align-items: center; gap: 8px;
-      background: rgba(9, 20, 38, 0.9);
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .ctrl-btn {
-      cursor: pointer; border: none; border-radius: 999px;
-      padding: 8px 16px; font-family: inherit;
-      font-size: 12.5px; font-weight: 700;
-    }
-    .btn-play { background: #f59e0b; color: #09111e; }
-    .btn-sub { background: rgba(255,255,255,0.16); color: #fff; }
-    .slide-counter { font-size: 12px; font-weight: 700; color: #fde68a; padding: 0 5px; }
-    #start-overlay {
-      position: fixed; inset: 0; z-index: 40;
-      background: radial-gradient(circle, #0f2240, #050c18);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
-    }
-    .start-logos {
-      display: flex; gap: 18px; align-items: center;
-      background: #fff; padding: 14px 24px; border-radius: 20px;
-      margin-bottom: 20px; border: 2px solid #fbbf24;
-    }
-    .start-logos img { height: 54px; width: auto; }
-    .big-play {
-      margin-top: 20px; cursor: pointer; border: none;
-      background: #fbbf24; color: #071120; font-family: inherit;
-      font-size: 18px; font-weight: 800;
-      padding: 16px 36px; border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(251, 191, 36, 0.45);
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (max-width: 640px) {
-      .invite-grid { grid-template-columns: 1fr; }
-      .slide { padding: 20px 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ХҮНС КОМПЛЕКС ХХК — Шинэ жилийн урилга 2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{width:100%;height:100%;overflow:hidden;background:#071428;font-family:sans-serif;color:#fff}
+#bg{position:fixed;inset:0;z-index:1;pointer-events:none}
+.logos{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;padding:8px 20px;border-radius:16px;border:2px solid #fbbf24}
+.logos img{height:38px;width:auto}
+.line{width:1.5px;height:28px;background:#cbd5e1}
+.bar{position:fixed;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.15);z-index:30}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#e11d48,#fbbf24,#10b981);transition:width .3s}
+.stage{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:80px 16px 75px}
+.card{display:none;width:100%;max-width:680px;background:rgba(9,20,38,.92);border:1px solid rgba(251,191,36,.5);border-radius:24px;padding:28px 30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.card.on{display:block}
+.tag{display:inline-block;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fde68a;font-size:11px;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+h1{font-size:clamp(20px,4vw,28px);line-height:1.25;margin-bottom:12px;color:#fde047}
+p{font-size:clamp(14px,2.3vw,16px);line-height:1.65;color:#e2e8f0;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;text-align:left}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:12px;font-size:13px;line-height:1.55}
+.box b{color:#fde047;display:block;margin-bottom:4px}
+.wish{background:rgba(251,191,36,.18);border:1px solid #fbbf24;border-radius:12px;padding:10px;font-size:13.5px;font-weight:700;color:#fef08a;margin-top:8px}
+.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:8px;background:rgba(9,20,38,.92);padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+.btn{cursor:pointer;border:none;border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:700}
+.btn-y{background:#f59e0b;color:#09111e}
+.btn-g{background:rgba(255,255,255,.16);color:#fff}
+#cnt{font-size:12px;font-weight:700;color:#fde68a;padding:0 6px}
+#cover{position:fixed;inset:0;z-index:50;background:radial-gradient(circle,#0f2240,#050c18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.cover-logos{display:flex;gap:16px;align-items:center;background:#fff;padding:14px 24px;border-radius:20px;margin-bottom:20px;border:2px solid #fbbf24}
+.cover-logos img{height:52px}
+.play{margin-top:20px;cursor:pointer;border:none;background:#fbbf24;color:#071120;font-size:18px;font-weight:800;padding:16px 36px;border-radius:99px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:20px 16px}}
+</style>
 </head>
 <body>
-  <div class="timeline-bar"><div class="timeline-fill" id="timeline-fill"></div></div>
-  <canvas id="canvas-bg"></canvas>
+<div class="bar"><div id="fill"></div></div>
+<canvas id="bg"></canvas>
 
-  <div id="start-overlay">
-    <div class="start-logos">
-      <img src="logo2.png" alt="Хүнс Комплекс" onerror="this.style.display='none'" />
-      <div class="divider-v" style="height:40px;"></div>
-      <img src="logo1.jpg" alt="Khuns Group" onerror="this.style.display='none'" />
-    </div>
-    <div class="tag">✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨</div>
-    <h1 style="font-size:clamp(22px,4vw,36px); max-width:620px; color:#fde047;">
-      ШИНЭ ОНОО УГТАХ УУЛЗАЛТ
-    </h1>
-    <p style="color:#cbd5e1; margin-top:8px;">ХҮНС КОМПЛЕКС ХХК • 2026 — 2027</p>
-    <button type="button" class="big-play" onclick="startApp()">▶ Нээж үзэх</button>
+<div id="cover">
+  <div class="cover-logos">
+    <img src="logo2.png" onerror="this.style.display='none'">
+    <div class="line" style="height:38px"></div>
+    <img src="logo1.jpg" onerror="this.style.display='none'">
   </div>
+  <div class="tag">✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨</div>
+  <h1 style="font-size:clamp(22px,4vw,34px)">ШИНЭ ОНОО УГТАХ УУЛЗАЛТ</h1>
+  <p style="color:#cbd5e1">ХҮНС КОМПЛЕКС ХХК • 2026 — 2027</p>
+  <button type="button" class="play" id="goBtn">▶ Нээж үзэх</button>
+</div>
 
-  <div class="header-logos">
-    <img src="logo2.png" alt="Хүнс Комплекс" onerror="this.style.display='none'" />
-    <div class="divider-v"></div>
-    <img src="logo1.jpg" alt="Khuns Group" onerror="this.style.display='none'" />
-  </div>
+<div class="logos">
+  <img src="logo2.png" onerror="this.style.display='none'">
+  <div class="line"></div>
+  <img src="logo1.jpg" onerror="this.style.display='none'">
+</div>
 
-  <div class="stage" id="stage"></div>
+<div class="stage">
+  <div class="card"><div class="tag">I БҮЛЭГ — ҮЙЛДВЭРЛЭЛ</div><h1>Бидний бүтээдэг амт, бидний хамтын хөдөлмөр</h1><p>Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү аялал бол үйлдвэрлэлийн хамт олондоо зориулсан талархал юм.</p></div>
+  <div class="card"><div class="tag">1-Р ЦЭГ — ҮЙЛДВЭРИЙН ХЭСЭГ</div><h1>Бүтээлийн эхлэл та бүхнээс</h1><p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p></div>
+  <div class="card"><div class="tag">2-Р ЦЭГ — БОЛОВСРУУЛАЛТЫН ЦЕХ</div><h1>Амтыг бүтээх ур чадвар</h1><p>Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг ур чадвар, сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог. Мэргэжлийн ур чадвар, тууштай байдлыг тань өндрөөр үнэлж байна.</p></div>
+  <div class="card"><div class="tag">3-Р ЦЭГ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН</div><h1>Хэрэглэгчид хүрэх сүүлийн алхам</h1><p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p></div>
+  <div class="card"><div class="tag">II БҮЛЭГ — ЧАНАРЫН АЛБА</div><h1>Чанарын ард байдаг хариуцлага</h1><p>Сайн бүтээгдэхүүн зөвхөн үйлдвэрлэлээр бүтдэггүй. Ариун цэвэр, эрүүл ахуй, хяналт, чанарын төлөө өдөр бүр ажилладаг та бүхэндээ зориулан энэхүү талархлын аяллыг бэлтгэлээ.</p></div>
+  <div class="card"><div class="tag">ЧАНАРЫН ХЯНАЛТ • ЭРҮҮЛ АХУЙ • ШАЛГАЛТ</div><h1>Цэвэр орчин, найдвартай үйлдвэрлэл</h1><p>Бүтээгдэхүүний чанар, аюулгүй байдлыг хянаж, орчин тоног төхөөрөмжийн цэвэр байдал, буцаалт шалгалт бүрд нямбай ханддаг хамт олондоо чин сэтгэлээсээ талархъя.</p></div>
+  <div class="card"><div class="tag">2027 ОН • 35 ЖИЛИЙН ОЙ</div><h1>Шинэ жилийн мэнд хүргэе!</h1><p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөр, хичээл зүтгэлд тань чин сэтгэлийн талархал илэрхийлье.</p><p><b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b> Та бүхэнд болон гэр бүлд тань эрүүл энх, аз жаргал, сайн сайхан бүхнийг хүсье!</p><p style="color:#fde047;font-weight:700">Хүндэтгэсэн, ХҮНС КОМПЛЕКС ХХК</p></div>
+  <div class="card"><div class="tag">✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨</div><h1>ШИНЭ ОНОО УГТАХ УУЛЗАЛТ</h1><p style="font-size:13.5px">Эрхэм хүндэт таныг 2026 оны дурсамж дүүрэн мөчүүдээ хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p><div class="grid"><div class="box"><b>📅 Хэзээ, хаана:</b>• Огноо: 2026 оны 12-р сарын 25<br>• Цаг: 14:00 цагаас<br>• Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө</div><div class="box"><b>👔 ДРЕСС КОД:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div></div><div class="wish">✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div></div>
+</div>
 
-  <div class="controls">
-    <button type="button" class="ctrl-btn btn-sub" onclick="prevSlide()">⏮ Өмнөх</button>
-    <span class="slide-counter" id="slide-counter">1 / 8</span>
-    <button type="button" class="ctrl-btn btn-play" id="pause-btn" onclick="togglePlay()">⏸ Зогсоох</button>
-    <button type="button" class="ctrl-btn btn-sub" onclick="nextSlide()">Дараах ⏭</button>
-  </div>
+<div class="nav">
+  <button type="button" class="btn btn-g" id="prevBtn">⏮ Өмнөх</button>
+  <span id="cnt">1 / 8</span>
+  <button type="button" class="btn btn-y" id="playBtn">⏸ Зогсоох</button>
+  <button type="button" class="btn btn-g" id="nextBtn">Дараах ⏭</button>
+</div>
 
-  <script>
-    var SLIDES = [
-      {
-        tag: "I БҮЛЭГ — ҮЙЛДВЭРЛЭЛ",
-        title: "Бидний бүтээдэг амт, бидний хамтын хөдөлмөр",
-        body: "<p>Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү аялал бол үйлдвэрлэлийн хамт олондоо зориулсан талархал юм.</p>"
-      },
-      {
-        tag: "1-Р ЦЭГ — ҮЙЛДВЭРИЙН ХЭСЭГ",
-        title: "Бүтээлийн эхлэл та бүхнээс",
-        body: "<p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p>"
-      },
-      {
-        tag: "2-Р ЦЭГ — БОЛОВСРУУЛАЛТЫН ЦЕХ",
-        title: "Амтыг бүтээх ур чадвар",
-        body: "<p>Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг ур чадвар, сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог. Мэргэжлийн ур чадвар, тууштай байдлыг тань өндрөөр үнэлж байна.</p>"
-      },
-      {
-        tag: "3-Р ЦЭГ — САВЛАЛТ, БЭЛЭН БҮТЭЭГДЭХҮҮН",
-        title: "Хэрэглэгчид хүрэх сүүлийн алхам",
-        body: "<p>Бүтээгдэхүүн бүрийг савлаж, шошголж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.</p>"
-      },
-      {
-        tag: "II БҮЛЭГ — ЧАНАРЫН АЛБА",
-        title: "Чанарын ард байдаг хариуцлага",
-        body: "<p>Сайн бүтээгдэхүүн зөвхөн үйлдвэрлэлээр бүтдэггүй. Ариун цэвэр, эрүүл ахуй, хяналт, чанарын төлөө өдөр бүр ажилладаг та бүхэндээ зориулан энэхүү талархлын аяллыг бэлтгэлээ.</p>"
-      },
-      {
-        tag: "ЧАНАРЫН ХЯНАЛТ • ЭРҮҮЛ АХУЙ • ШАЛГАЛТ",
-        title: "Цэвэр орчин, найдвартай үйлдвэрлэл",
-        body: "<p>Бүтээгдэхүүний чанар, аюулгүй байдлыг хянаж, орчин тоног төхөөрөмжийн цэвэр байдал, буцаалт шалгалт бүрд нямбай ханддаг хамт олондоо чин сэтгэлээсээ талархъя.</p>"
-      },
-      {
-        tag: "2027 ОН • 35 ЖИЛИЙН ОЙ",
-        title: "Шинэ жилийн мэнд хүргэе!",
-        body: "<p>Эрхэм үйлдвэрлэлийн болон чанарын албаны хамт олон та бүхэндээ энэ жилийн хамтын хөдөлмөр, хичээл зүтгэлд тань чин сэтгэлийн талархал илэрхийлье.</p><p><strong>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</strong> Та бүхэнд болон гэр бүлд тань эрүүл энх, аз жаргал, сайн сайхан бүхнийг хүсье!</p><p style='color:#fde047; font-weight:800;'>Хүндэтгэсэн, ХҮНС КОМПЛЕКС ХХК</p>"
-      },
-      {
-        tag: "✨ ХАМТ ОЛНЫ БАЯРЫН УУЛЗАЛТ ✨",
-        title: "ШИНЭ ОНОО УГТАХ УУЛЗАЛТ",
-        body: "<p style='font-size:13.5px;'>Эрхэм хүндэт таныг 2026 оны дурсамж дүүрэн мөчүүдээ хуваалцаж, шинэ оноо халуун дулаан уур амьсгалд хамтдаа угтах баярын уулзалтад хүрэлцэн ирэхийг урьж байна.</p><div class='invite-grid'><div class='info-card'><strong>📅 Хэзээ, хаана:</strong>• Огноо: 2026 оны 12-р сарын 25<br>• Цаг: 14:00 цагаас<br>• Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө</div><div class='info-card'><strong>👔 ДРЕСС КОД:</strong>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div></div><div class='wish-banner'>✨ Ирэх 2027 онд хийж бүтээх хүсэл мөрөөдлөө зүрхэндээ тээн хүрэлцэн ирээрэй! ✨</div>"
-      }
-    ];
+<script>
+var cards = document.querySelectorAll('.card');
+var cur = 0, run = false, tmr = null, ac = null, mt = null;
+var fMap = {C:261.6,D:293.7,E:329.6,F:349.2,G:392.0};
+var song = [['E',260],['E',260],['E',520],['E',260],['E',260],['E',520],['E',260],['G',260],['C',360],['D',160],['E',900],['F',260],['F',260],['F',360],['F',160],['F',260],['E',260],['E',260],['E',260],['G',260],['G',260],['F',260],['D',260],['C',900]];
 
-    var stage = document.getElementById("stage");
-    var html = "";
-    for (var i = 0; i < SLIDES.length; i++) {
-      html += "<div class='slide' id='s" + i + "'><div class='tag'>" + SLIDES[i].tag + "</div><h1>" + SLIDES[i].title + "</h1>" + SLIDES[i].body + "</div>";
+function music() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ac) ac = new AC();
+    if (ac.state === 'suspended') ac.resume();
+    clearTimeout(mt);
+    var i = 0;
+    function step() {
+      if (!run) return;
+      var note = song[i][0], ms = song[i][1];
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.value = fMap[note];
+      g.gain.setValueAtTime(0.08, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + ms/1000);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + ms/1000);
+      i = (i + 1) % song.length;
+      mt = setTimeout(step, ms);
     }
-    stage.innerHTML = html;
+    step();
+  } catch(e) {}
+}
 
-    var idx = 0, playing = false, timer = null;
-    function showSlide(n) {
-      idx = (n + SLIDES.length) % SLIDES.length;
-      for (var i = 0; i < SLIDES.length; i++) {
+function go(n) {
+  cur = (n + cards.length) % cards.length;
+  for (var i = 0; i < cards.length; i++) cards[i].classList.toggle('on', i === cur);
+  document.getElementById('fill').style.width = ((cur + 1) / cards.length * 100) + '%';
+  document.getElementById('cnt').textContent = (cur + 1) + ' / ' + cards.length;
+  clearTimeout(tmr);
+  if (run) tmr = setTimeout(function(){ go(cur + 1); }, 5000);
+}
+
+document.getElementById('goBtn').onclick = function() {
+  document.getElementById('cover').style.display = 'none';
+  run = true;
+  go(0);
+  music();
+};
+document.getElementById('playBtn').onclick = function() {
+  run = !run;
+  this.textContent = run ? '⏸ Зогсоох' : '▶ Үргэлжлүүлэх';
+  if (run) { go(cur); music(); } else { clearTimeout(tmr); clearTimeout(mt); }
+};
+document.getElementById('nextBtn').onclick = function() { go(cur + 1); };
+document.getElementById('prevBtn').onclick = function() { go(cur - 1); };
+
+var c = document.getElementById('bg'), x = c.getContext('2d'), w, h, fl = [];
+function rs() { w = c.width = innerWidth; h = c.height = innerHeight; }
+onresize = rs; rs();
+for (var i = 0; i < 100; i++) fl.push({x:Math.random()*w, y:Math.random()*h, r:1.5+Math.random()*2.5, v:.6+Math.random()*1.4, g:Math.random()>.7});
+setInterval(function(){
+  x.fillStyle = '#071428'; x.fillRect(0,0,w,h);
+  for (var i = 0; i < fl.length; i++) {
+    var f = fl[i];
+    x.beginPath(); x.arc(f.x,f.y,f.r,0,6.28);
+    x.fillStyle = f.g ? 'rgba(251,191,36,.75)' : 'rgba(255,255,255,.75)';
+    x.fill();
+    f.y += f.v; if (f.y > h) { f.y = -5; f.x = Math.random()*w; }
+  }
+}, 30);
+</script>
+</body>
+</html>
