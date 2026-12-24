@@ -8,8 +8,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #040b18;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1a0308;
+    font-family: "Georgia", "Times New Roman", -apple-system, BlinkMacSystemFont, sans-serif;
     color: #fff;
   }
   #scene {
@@ -24,20 +24,23 @@
   .logos {
     pointer-events: auto; display: flex; align-items: center; gap: 12px;
     background: rgba(255, 255, 255, 0.96); padding: 7px 18px; border-radius: 14px;
-    border: 2px solid #fbbf24; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    border: 2px solid #fbbf24; box-shadow: 0 8px 25px rgba(153, 27, 27, 0.55);
   }
   .logos img { height: 34px; width: auto; display: block; }
   .ln { width: 1.5px; height: 24px; background: #cbd5e1; }
   .bar { pointer-events: auto; display: flex; gap: 8px; align-items: center; }
   .pill {
-    background: rgba(8, 19, 38, 0.9); border: 1px solid #fbbf24;
+    background: rgba(69, 10, 18, 0.9); border: 1px solid #fbbf24;
     color: #fde68a; padding: 6px 14px; border-radius: 99px;
     font-size: 12px; font-weight: 700; backdrop-filter: blur(6px);
+    font-family: sans-serif;
   }
   .sbtn {
-    cursor: pointer; background: #fbbf24; border: none; color: #071120;
+    cursor: pointer; background: linear-gradient(135deg, #fde047, #f59e0b);
+    border: none; color: #3b0710;
     padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 800;
-    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.45);
+    font-family: sans-serif;
     transition: transform 0.15s ease;
   }
   .sbtn:active { transform: scale(0.95); }
@@ -48,56 +51,62 @@
   }
   .card {
     display: none; pointer-events: auto; width: 100%; max-width: 560px;
-    background: rgba(8, 19, 38, 0.88);
-    border: 1px solid rgba(251, 191, 36, 0.65);
+    background: linear-gradient(165deg, rgba(69, 10, 18, 0.92), rgba(38, 4, 10, 0.95));
+    border: 1.5px solid rgba(251, 191, 36, 0.75);
     border-radius: 22px; padding: 20px 22px; text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(220, 38, 38, 0.25);
     backdrop-filter: blur(10px);
-    animation: fadeUp 0.4s ease;
+    animation: fadeUp 0.45s ease;
   }
   .card.on { display: block; }
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
   .tag {
-    display: inline-block; background: rgba(251, 191, 36, 0.2);
-    border: 1px solid #fbbf24; color: #fde68a;
+    display: inline-block; background: rgba(220, 38, 38, 0.35);
+    border: 1px solid #fbbf24; color: #fef08a;
     font-size: 10.5px; font-weight: 700; padding: 4px 12px;
-    border-radius: 99px; margin-bottom: 8px; letter-spacing: 0.4px;
+    border-radius: 99px; margin-bottom: 8px; letter-spacing: 0.6px;
+    font-family: sans-serif;
   }
   h1 {
-    font-size: clamp(18px, 3.8vw, 24px); line-height: 1.25;
+    font-size: clamp(19px, 4vw, 25px); line-height: 1.25;
     margin-bottom: 8px; color: #fde047;
+    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
   }
   p {
     font-size: clamp(13px, 2.2vw, 14.5px); line-height: 1.58;
-    color: #e2e8f0; margin-bottom: 14px;
+    color: #fff1f2; margin-bottom: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   .nbtn {
     cursor: pointer; border: none; width: 100%;
-    background: linear-gradient(135deg, #fbbf24, #d97706);
-    color: #071120; font-size: 15px; font-weight: 800;
+    background: linear-gradient(135deg, #fde047, #d97706);
+    color: #2b040a; font-size: 15px; font-weight: 800;
     padding: 13px 20px; border-radius: 13px;
-    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+    font-family: sans-serif;
     transition: transform 0.15s ease;
   }
   .nbtn:active { transform: scale(0.98); }
   .grid {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 8px; margin: 10px 0; text-align: left;
+    font-family: sans-serif;
   }
   .box {
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(251, 191, 36, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.45);
     border-radius: 12px; padding: 9px 11px;
     font-size: 12px; line-height: 1.5;
   }
   .box b { color: #fde047; display: block; margin-bottom: 2px; }
   .wish {
-    background: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24;
+    background: rgba(220, 38, 38, 0.35); border: 1px solid #fbbf24;
     border-radius: 10px; padding: 8px; font-size: 12px;
     font-weight: 700; color: #fef08a; margin: 8px 0 12px;
+    font-family: sans-serif;
   }
   @media (max-width: 600px) {
     .grid { grid-template-columns: 1fr; }
@@ -124,8 +133,8 @@
 <div class="stage">
   <div class="card on">
     <div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН АЯЛАЛ ✨</div>
-    <h1>Цастай ой дундах үйлдвэр рүү тавтай морил</h1>
-    <p>Товч бүр дээр дарахад цастай ойн гүнээс үйлдвэр лүү нэг алхам ойртож, хамт олны маань хөдөлмөр бүтээл болон баярын урилга илчлэгдэнэ.</p>
+    <h1>Баярын гэрэлтсэн үйлдвэр рүү тавтай морил</h1>
+    <p>Товч бүр дээр дарахад манай хамт олны ажилтнууд таныг угтан авч, цааш чиглүүлэн үйлдвэрийн төв талбай болон баярын урилга руу хүргэх болно.</p>
     <button type="button" class="nbtn" data-step="1">Аяллаа эхлүүлэх →</button>
   </div>
 
@@ -137,7 +146,7 @@
   </div>
 
   <div class="card">
-    <div class="tag">2-Р АЛХАМ — ҮЙЛДВЭРИЙН ХЭСЭГ</div>
+    <div class="tag">2-Р АЛХАМ — ТҮҮХИЙ ЭД, БЭЛТГЭЛ ХЭСЭГ</div>
     <h1>Бүтээлийн эхлэл та бүхнээс</h1>
     <p>Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.</p>
     <button type="button" class="nbtn" data-step="3">Үйлдвэр лүү дөхөх →</button>
@@ -179,7 +188,7 @@
       <div class="box">
         <b>📅 Хэзээ, хаана:</b>
         • Огноо: 2026.12.25<br>
-        • Цаг: 14:00 цагаас<br>
+        • Цаг: 14:00, 16:00 цагаас<br>
         • Байршил: Шинэ үйлдвэрийн байр, Сургалтын өрөө
       </div>
       <div class="box">
@@ -194,7 +203,6 @@
 </div>
 
 <script>
-  // Лого зураг байхгүй бол хоосон хайрцгийг нуух
   function checkLogos() {
     var imgs = document.querySelectorAll('#logoWrap img');
     var visible = 0;
@@ -206,7 +214,6 @@
     if (visible === 0) document.getElementById('logoWrap').style.display = 'none';
   }
 
-  // Canvas тохиргоо
   var cv = document.getElementById('scene');
   var ctx = cv.getContext('2d');
   var W = 0, H = 0, dpr = 1;
@@ -222,34 +229,49 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // 3D Камерын байрлалууд (8 алхам)
-  var STEP_Z = [0.38, 0.50, 0.63, 0.77, 0.92, 1.08, 1.25, 1.42];
-  var STEP_X = [0, -35, 40, -25, 35, -20, 0, 0];
-  var curZ = 0.38, tgtZ = 0.38;
+  var STEP_Z = [0.36, 0.48, 0.62, 0.76, 0.92, 1.08, 1.26, 1.44];
+  var STEP_X = [0, -30, 35, -25, 30, -20, 0, 0];
+  var curZ = 0.36, tgtZ = 0.36;
   var curX = 0, tgtX = 0;
   var currentStep = 0;
 
+  // Хэсэг бүрийн ажилтны мэдээлэл ба түлхэх хөдөлгөөн
+  var STAFF_ROLES = [
+    { label: 'ТАВТАЙ МОРИЛ!', suit: '#b91c1c', hat: '#fbbf24', side: 1 },
+    { label: 'ҮЙЛДВЭРЛЭЛ', suit: '#dc2626', hat: '#ffffff', side: -1 },
+    { label: 'ТҮҮХИЙ ЭД', suit: '#0284c7', hat: '#fde047', side: 1 },
+    { label: 'БОЛОВСРУУЛАХ ЦЕХ', suit: '#ea580c', hat: '#ffffff', side: -1 },
+    { label: 'САВЛАЛТ', suit: '#059669', hat: '#fde047', side: 1 },
+    { label: 'ЧАНАРЫН АЛБА', suit: '#f8fafc', hat: '#dc2626', side: -1 },
+    { label: '35 ЖИЛИЙН ОЙ!', suit: '#b91c1c', hat: '#fbbf24', side: 1 },
+    { label: 'БАЯРЫН МЭНД!', suit: '#991b1b', hat: '#fde047', side: -1 }
+  ];
+  var guideAnim = 0; // 1.0 үед ажилтан урагш чиглүүлэн түлхэнэ
+
   // Одод
   var stars = [];
-  for (var s = 0; s < 90; s++) {
+  for (var s = 0; s < 85; s++) {
     stars.push({
       x: Math.random(),
-      y: Math.random() * 0.52,
+      y: Math.random() * 0.50,
       r: 0.8 + Math.random() * 1.8,
       p: Math.random() * Math.PI * 2
     });
   }
 
-  // Цас ба алтан гялтгануур
-  var snow = [];
+  // Цас + Алтлаг гялтгануур + Улаан баярын бөмбөлөгүүд (Red Ornaments)
+  var particles = [];
   for (var i = 0; i < 140; i++) {
-    snow.push({
+    var rnd = Math.random();
+    var kind = rnd > 0.82 ? 'redball' : (rnd > 0.62 ? 'gold' : 'snow');
+    particles.push({
       x: Math.random() * 2000,
       y: Math.random() * 1200,
-      z: 0.4 + Math.random() * 1.2,
-      r: 1.5 + Math.random() * 2.5,
-      v: 0.8 + Math.random() * 1.6,
-      gold: Math.random() > 0.72
+      z: 0.45 + Math.random() * 1.15,
+      r: kind === 'redball' ? (4.5 + Math.random() * 4.5) : (1.5 + Math.random() * 2.5),
+      v: 0.75 + Math.random() * 1.4,
+      kind: kind,
+      phase: Math.random() * Math.PI * 2
     });
   }
 
@@ -259,35 +281,214 @@
     smoke.push({ s: k % 2, a: k / 18 });
   }
 
-  // Салют (Сүүлийн 2 алхам дээр асна)
+  // Салют (Үйлдвэр дээр очиход буудна)
   var fireworks = [];
   function spawnFirework() {
-    var fx = W * (0.2 + Math.random() * 0.6);
-    var fy = H * (0.12 + Math.random() * 0.25);
-    var colors = ['#fde047', '#fb7185', '#38bdf8', '#34d399', '#c084fc'];
+    var fx = W * (0.22 + Math.random() * 0.56);
+    var fy = H * (0.10 + Math.random() * 0.24);
+    var colors = ['#fde047', '#ff2a55', '#fbbf24', '#38bdf8', '#ffffff', '#fb7185'];
     var col = colors[Math.floor(Math.random() * colors.length)];
     var parts = [];
-    for (var p = 0; p < 28; p++) {
-      var ang = (Math.PI * 2 * p) / 28;
-      var spd = 1.5 + Math.random() * 2.5;
+    for (var p = 0; p < 34; p++) {
+      var ang = (Math.PI * 2 * p) / 34;
+      var spd = 1.6 + Math.random() * 2.8;
       parts.push({ x: fx, y: fy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: col });
     }
     fireworks.push(parts);
   }
 
-  // 3D Гацуур мод зурах
-  function drawPine(x, y, scale, lights) {
+  // Улаан бөмбөлөг зурах функц (гэрэлтсэн 3D бөмбөлөг)
+  function drawRedOrnament(x, y, radius) {
+    ctx.save();
+    // Алтан гогцоо
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(x - radius * 0.25, y - radius - 3, radius * 0.5, 3.5);
+
+    // Улаан градиент бөмбөлөг
+    var grad = ctx.createRadialGradient(
+      x - radius * 0.3, y - radius * 0.3, radius * 0.1,
+      x, y, radius
+    );
+    grad.addColorStop(0, '#ff8fa3');
+    grad.addColorStop(0.35, '#e11d48');
+    grad.addColorStop(0.85, '#881337');
+    grad.addColorStop(1, '#4c0519');
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Гялбаа
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+    ctx.beginPath();
+    ctx.arc(x - radius * 0.32, y - radius * 0.32, radius * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Замын хажуугийн Англи маягийн улаан-алтан гэрлийн шон
+  function drawLampPost(x, y, scale, side) {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
 
+    // Шон
+    ctx.fillStyle = '#1e1b18';
+    ctx.fillRect(-3, -95, 6, 95);
+
+    // Алтан чимэглэл ба улаан тууз
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(-5, -65, 10, 14);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(-6, -67, 12, 3);
+    ctx.fillRect(-6, -51, 12, 3);
+
+    // Унжсан улаан бөмбөлөг
+    drawRedOrnament(side * 12, -55, 6);
+
+    // Дэнлүүний гэрэлтэлт
+    var glow = ctx.createRadialGradient(0, -102, 2, 0, -102, 38);
+    glow.addColorStop(0, 'rgba(254, 240, 138, 0.9)');
+    glow.addColorStop(0.5, 'rgba(239, 68, 68, 0.35)');
+    glow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, -102, 38, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Дэнлүүний их бие
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.moveTo(-8, -94);
+    ctx.lineTo(8, -94);
+    ctx.lineTo(11, -110);
+    ctx.lineTo(-11, -110);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#991b1b';
+    ctx.beginPath();
+    ctx.moveTo(-13, -110);
+    ctx.lineTo(13, -110);
+    ctx.lineTo(0, -120);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Хэсэг бүр дээр гарч ирж цааш түлхэх ажилтан зурах
+  function drawGuideWorker(x, y, scale, t, pushAmt, info) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    var dir = -info.side; // Замын төв рүү харна
+    var bounce = Math.abs(Math.sin(t * 5)) * 4;
+    var lean = pushAmt * 0.25 * dir;
+
     // Сүүдэр
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 22, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(0, -bounce);
+    ctx.rotate(lean);
+
+    // Хөл
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(-10, -34, 8, 34);
+    ctx.fillRect(2, -34, 8, 34);
+
+    // Ажлын хувцас (их бие)
+    ctx.fillStyle = info.suit;
+    ctx.beginPath();
+    ctx.roundRect(-15, -76, 30, 44, 8);
+    ctx.fill();
+
+    // Алтан эмжээр / гэрэл ойлгогч
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(-15, -58, 30, 5);
+
+    // Толгой
+    ctx.fillStyle = '#fed7aa';
+    ctx.beginPath();
+    ctx.arc(0, -90, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ажлын малгай / каск
+    ctx.fillStyle = info.hat;
+    ctx.beginPath();
+    ctx.arc(0, -93, 14, Math.PI, 0);
+    ctx.fill();
+    ctx.fillRect(-16, -94, 32, 4);
+
+    // Нүд ба инээмсэглэл
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(dir * 4 - 3, -90, 1.8, 0, Math.PI * 2);
+    ctx.arc(dir * 4 + 4, -90, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#991b1b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(dir * 4, -86, 4.5, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.stroke();
+
+    // Цааш чиглүүлэн түлхэж буй гар (Animation)
+    var armReach = 18 + pushAmt * 22 + Math.sin(t * 7) * 5;
+    ctx.strokeStyle = info.suit;
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(dir * 10, -68);
+    ctx.lineTo(dir * (14 + armReach), -72 - pushAmt * 8);
+    ctx.stroke();
+
+    // Бээлийтэй гар
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.arc(dir * (15 + armReach), -72 - pushAmt * 8, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+
+    // Ажилтны дээрх гэрэлтсэн шошго ("Цааш явцгаая →")
+    var tagY = -126 - bounce;
+    ctx.font = 'bold 11px sans-serif';
+    var txt = info.label + ' →';
+    var tw = ctx.measureText(txt).width + 18;
+
+    ctx.fillStyle = 'rgba(127, 29, 29, 0.92)';
+    ctx.beginPath();
+    ctx.roundRect(-tw / 2, tagY - 14, tw, 22, 11);
+    ctx.fill();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fef08a';
+    ctx.textAlign = 'center';
+    ctx.fillText(txt, 0, tagY + 1);
+
+    ctx.restore();
+  }
+
+  // 3D Гацуур мод (Улаан бөмбөлөг чимэглэлтэй)
+  function drawPine(x, y, scale, decorated) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = 'rgba(20, 5, 10, 0.25)';
     ctx.beginPath();
     ctx.ellipse(0, 2, 28, 6, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Иш
     ctx.fillStyle = '#3b1d0e';
     ctx.fillRect(-4, -14, 8, 14);
 
@@ -307,8 +508,7 @@
       ctx.closePath();
       ctx.fill();
 
-      // Цасан бүрхүүл
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#fff1f2';
       ctx.beginPath();
       ctx.moveTo(0, pt.y - pt.h);
       ctx.lineTo(-pt.w * 0.45, pt.y - pt.h * 0.55);
@@ -317,45 +517,45 @@
       ctx.fill();
     }
 
-    if (lights) {
-      var cols = ['#fde047', '#f43f5e', '#38bdf8'];
-      for (var l = 0; l < 6; l++) {
-        ctx.fillStyle = cols[l % 3];
-        ctx.beginPath();
-        ctx.arc((l % 2 === 0 ? -1 : 1) * (8 + l * 2.5), -18 - l * 9, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
+    if (decorated) {
+      // Улаан бөмбөлгүүд ба алтан гэрэл
+      drawRedOrnament(-14, -18, 4.2);
+      drawRedOrnament(15, -22, 4.2);
+      drawRedOrnament(-10, -40, 3.8);
+      drawRedOrnament(11, -44, 3.8);
+      drawRedOrnament(0, -60, 3.5);
     }
     ctx.restore();
   }
 
-  // 3D Үйлдвэрийн цогцолбор зурах
+  // 3D Үйлдвэрийн цогцолбор (Улаан-Алтлаг баярын гэрэлтүүлэгтэй)
   function drawFactory(cx, gy, z, t) {
     ctx.save();
     ctx.translate(cx, gy);
     ctx.scale(z, z);
 
-    // Үйлдвэрийн арын гэрэлтэлт (Glow)
-    var glow = ctx.createRadialGradient(0, -90, 20, 0, -90, 260);
-    glow.addColorStop(0, 'rgba(251, 191, 36, 0.25)');
-    glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    // Улаан-алтлаг дулаан гэрэлтэлт (Royal Red Glow)
+    var glow = ctx.createRadialGradient(0, -95, 20, 0, -95, 290);
+    glow.addColorStop(0, 'rgba(239, 68, 68, 0.38)');
+    glow.addColorStop(0.55, 'rgba(251, 191, 36, 0.22)');
+    glow.addColorStop(1, 'rgba(220, 38, 38, 0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(0, -90, 260, 0, Math.PI * 2);
+    ctx.arc(0, -95, 290, 0, Math.PI * 2);
     ctx.fill();
 
-    // Хоёр өндөр яндан
+    // Яндангууд
     var sx = [-58, 58];
     for (var s = 0; s < 2; s++) {
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#450a12';
       ctx.fillRect(sx[s] - 11, -235, 22, 95);
-      ctx.fillStyle = '#e11d48';
-      ctx.fillRect(sx[s] - 13, -222, 26, 8);
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(sx[s] - 13, -210, 26, 5);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(sx[s] - 13, -222, 26, 7);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(sx[s] - 13, -210, 26, 6);
     }
 
-    // Яндангийн утаа
+    // Утаа
     for (var k = 0; k < smoke.length; k++) {
       var m = smoke[k];
       m.a += 0.0045;
@@ -368,27 +568,25 @@
         0,
         Math.PI * 2
       );
-      ctx.fillStyle = 'rgba(241, 245, 249, ' + ((1 - m.a) * 0.32) + ')';
+      ctx.fillStyle = 'rgba(255, 228, 230, ' + ((1 - m.a) * 0.32) + ')';
       ctx.fill();
     }
 
-    // 3D Барилгын блокууд (хажуугийн сүүдэртэй)
+    // 3D Барилгын блокууд (English Red & Gold загвар)
     function drawBlock(x, w, h, mainCol, sideCol, trimCol) {
-      // 3D хажуу тал
       ctx.fillStyle = sideCol;
       ctx.fillRect(x - w / 2 - 12, -h + 6, w + 24, h - 6);
 
-      // Нүүрэн тал
       ctx.fillStyle = mainCol;
       ctx.fillRect(x - w / 2, -h, w, h);
 
       // Дээврийн цас
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#fff1f2';
       ctx.fillRect(x - w / 2 - 6, -h - 8, w + 12, 9);
 
-      // Чимэглэлийн тууз
+      // Алтан ба улаан чимэглэл
       ctx.fillStyle = trimCol;
-      ctx.fillRect(x - w / 2 - 6, -h + 1, w + 12, 4);
+      ctx.fillRect(x - w / 2 - 6, -h + 1, w + 12, 5);
 
       // Гэрэлтэй цонхнууд
       for (var r = 0; r < 2; r++) {
@@ -397,25 +595,25 @@
           var wy = -h + 22 + r * 34;
           ctx.fillStyle = '#fef08a';
           ctx.fillRect(wx, wy, 16, 20);
-          ctx.strokeStyle = '#92400e';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = '#7f1d1d';
+          ctx.lineWidth = 1.2;
           ctx.strokeRect(wx, wy, 16, 20);
         }
       }
     }
 
-    drawBlock(-165, 125, 102, '#1e3a5f', '#0f233c', '#ef4444');
-    drawBlock(165, 125, 102, '#1b4958', '#0e2c36', '#10b981');
-    drawBlock(0, 195, 152, '#162e4d', '#0b1b30', '#fbbf24');
+    drawBlock(-165, 125, 102, '#7f1d1d', '#450a12', '#fbbf24');
+    drawBlock(165, 125, 102, '#881337', '#4c0519', '#fbbf24');
+    drawBlock(0, 195, 152, '#991b1b', '#450a12', '#fde047');
 
-    // Төв хаалга
+    // Төв хаалга (Улаан хивстэй)
     ctx.fillStyle = '#fbbf24';
-    ctx.fillRect(-24, -44, 48, 44);
+    ctx.fillRect(-26, -46, 52, 46);
     ctx.fillStyle = '#fef9c3';
-    ctx.fillRect(-20, -40, 40, 40);
+    ctx.fillRect(-21, -41, 42, 41);
 
     // Компанийн гэрэлт хаяг
-    ctx.fillStyle = '#071324';
+    ctx.fillStyle = '#2b040a';
     ctx.fillRect(-94, -142, 188, 25);
     ctx.strokeStyle = '#fbbf24';
     ctx.lineWidth = 2;
@@ -427,47 +625,48 @@
     ctx.fillText('ХҮНС КОМПЛЕКС ХХК', 0, -125);
 
     // Төв талбайн сүлд мод
-    drawPine(0, 4, 1.35, true);
+    drawPine(0, 4, 1.38, true);
 
-    // Сүлд модны оройн од
+    // Оройн од
     ctx.fillStyle = '#fde047';
     ctx.beginPath();
-    ctx.arc(0, -108, 6.5 + Math.sin(t * 6) * 1.8, 0, Math.PI * 2);
+    ctx.arc(0, -108, 7 + Math.sin(t * 6) * 2, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
   }
 
-  // Замын хажуугийн 3D моднууд
-  var pathTrees = [
-    { side: -1, z: 0.15 }, { side: 1, z: 0.15 },
-    { side: -1, z: 0.35 }, { side: 1, z: 0.35 },
-    { side: -1, z: 0.55 }, { side: 1, z: 0.55 },
-    { side: -1, z: 0.75 }, { side: 1, z: 0.75 },
-    { side: -1, z: 0.95 }, { side: 1, z: 0.95 }
+  // Замын хажуугийн 3D объектууд
+  var pathItems = [
+    { side: -1, z: 0.12, type: 'lamp' }, { side: 1, z: 0.12, type: 'lamp' },
+    { side: -1, z: 0.32, type: 'tree' }, { side: 1, z: 0.32, type: 'tree' },
+    { side: -1, z: 0.52, type: 'lamp' }, { side: 1, z: 0.52, type: 'lamp' },
+    { side: -1, z: 0.72, type: 'tree' }, { side: 1, z: 0.72, type: 'tree' },
+    { side: -1, z: 0.90, type: 'lamp' }, { side: 1, z: 0.90, type: 'lamp' }
   ];
 
-  // Гол 3D дүрслэлийн давталт
+  // Гол дүрслэлийн давталт
   function render(ms) {
     var t = ms * 0.001;
     curZ += (tgtZ - curZ) * 0.055;
     curX += (tgtX - curX) * 0.055;
+    guideAnim *= 0.94;
 
-    var hy = H * 0.54;
+    var hy = H * 0.53;
 
-    // Шөнийн тэнгэр
+    // Гэрэлтсэн улаан-хүрэн шөнийн тэнгэр (English Holiday Sky)
     var sky = ctx.createLinearGradient(0, 0, 0, hy);
-    sky.addColorStop(0, '#030814');
-    sky.addColorStop(0.6, '#0d2242');
-    sky.addColorStop(1, '#1e3f6e');
+    sky.addColorStop(0, '#140206');
+    sky.addColorStop(0.55, '#450a14');
+    sky.addColorStop(1, '#881337');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, hy);
 
-    // Гялтганах одод
+    // Одод
     for (var s = 0; s < stars.length; s++) {
       var st = stars[s];
       var alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2 + st.p));
-      ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha + ')';
+      ctx.fillStyle = 'rgba(254, 240, 138, ' + alpha + ')';
       ctx.beginPath();
       ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
       ctx.fill();
@@ -476,11 +675,11 @@
     // Саран авхай
     ctx.fillStyle = '#fef9c3';
     ctx.beginPath();
-    ctx.arc(W * 0.82, H * 0.15, 22, 0, Math.PI * 2);
+    ctx.arc(W * 0.82, H * 0.14, 22, 0, Math.PI * 2);
     ctx.fill();
 
-    // Салют (6, 7-р алхам дээр)
-    if (currentStep >= 6 && Math.random() < 0.045) {
+    // Үйлдвэр дээр очиход (6, 7-р алхам) салют буудуулна
+    if (currentStep >= 6 && Math.random() < 0.075) {
       spawnFirework();
     }
     for (var f = fireworks.length - 1; f >= 0; f--) {
@@ -490,14 +689,14 @@
         var pt = fw[p];
         pt.x += pt.vx;
         pt.y += pt.vy;
-        pt.vy += 0.03;
-        pt.life -= 0.018;
+        pt.vy += 0.035;
+        pt.life -= 0.017;
         if (pt.life > 0) {
           alive = true;
           ctx.globalAlpha = pt.life;
           ctx.fillStyle = pt.col;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 2.4, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -505,42 +704,52 @@
       if (!alive) fireworks.splice(f, 1);
     }
 
-    // Алсын цаст уулс (3D Parallax)
-    ctx.fillStyle = '#0f2544';
+    // Алсын уулс (улаан туяатай)
+    ctx.fillStyle = '#3b0712';
     ctx.beginPath();
     ctx.moveTo(0, hy);
     ctx.lineTo(W * 0.2 + curX * 0.2, hy - 55);
-    ctx.lineTo(W * 0.5 + curX * 0.2, hy - 20);
+    ctx.lineTo(W * 0.5 + curX * 0.2, hy - 22);
     ctx.lineTo(W * 0.8 + curX * 0.2, hy - 65);
     ctx.lineTo(W, hy);
     ctx.closePath();
     ctx.fill();
 
-    // Цаст талбай
+    // Цаст талбай (дулаан ягаан-цагаан туяатай)
     var ground = ctx.createLinearGradient(0, hy, 0, H);
-    ground.addColorStop(0, '#cbd5e1');
-    ground.addColorStop(0.4, '#e2e8f0');
-    ground.addColorStop(1, '#f8fafc');
+    ground.addColorStop(0, '#fecdd3');
+    ground.addColorStop(0.35, '#ffe4e6');
+    ground.addColorStop(1, '#fff1f2');
     ctx.fillStyle = ground;
     ctx.fillRect(0, hy, W, H - hy);
 
-    // 3D Алсын зам
+    // 3D Баярын улаан хивсэн зам (English Red Carpet Road)
     var roadTopX = W * 0.5 + curX;
     var roadBotX = W * 0.5 + curX * 1.6;
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = '#7f1d1d';
     ctx.beginPath();
-    ctx.moveTo(roadTopX - 36 * curZ, hy);
-    ctx.lineTo(roadTopX + 36 * curZ, hy);
-    ctx.lineTo(roadBotX + 180, H);
-    ctx.lineTo(roadBotX - 180, H);
+    ctx.moveTo(roadTopX - 38 * curZ, hy);
+    ctx.lineTo(roadTopX + 38 * curZ, hy);
+    ctx.lineTo(roadBotX + 195, H);
+    ctx.lineTo(roadBotX - 195, H);
     ctx.closePath();
     ctx.fill();
 
-    // Замын гэрэлтүүлгийн шонгууд ба цагаан зураас
-    ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+    // Замын хоёр захын алтан эмжээр
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(roadTopX - 38 * curZ, hy);
+    ctx.lineTo(roadBotX - 195, H);
+    ctx.moveTo(roadTopX + 38 * curZ, hy);
+    ctx.lineTo(roadBotX + 195, H);
+    ctx.stroke();
+
+    // Замын голын гэрэлтсэн тасархай зураас
+    ctx.strokeStyle = 'rgba(254, 240, 138, 0.8)';
     ctx.lineWidth = 3;
     ctx.setLineDash([16, 18]);
-    ctx.lineDashOffset = -curZ * 260;
+    ctx.lineDashOffset = -curZ * 320;
     ctx.beginPath();
     ctx.moveTo(roadTopX, hy);
     ctx.lineTo(roadBotX, H);
@@ -557,34 +766,50 @@
     // Үйлдвэр
     drawFactory(W * 0.5 + curX, hy + 8, curZ, t);
 
-    // 3D гүний моднууд (Урагшлах тусам хажуугаар өнгөрнө)
-    var forwardProgress = (curZ - 0.38) * 1.15;
-    for (var n = 0; n < pathTrees.length; n++) {
-      var item = pathTrees[n];
+    // Замын хажуугийн 3D гэрлийн шон ба гацуур моднууд
+    var forwardProgress = (curZ - 0.36) * 1.25;
+    for (var n = 0; n < pathItems.length; n++) {
+      var item = pathItems[n];
       var depth = (item.z + forwardProgress) % 1.0;
       if (depth < 0.04) continue;
       var persp = depth * depth;
-      var tx = W * 0.5 + curX * (1 + persp * 0.6) + item.side * (55 + persp * 340);
-      var ty = hy + persp * (H - hy + 40);
-      var sc = 0.35 + persp * 1.65;
-      drawPine(tx, ty, sc, depth > 0.65);
+      var px = W * 0.5 + curX * (1 + persp * 0.6) + item.side * (55 + persp * 330);
+      var py = hy + persp * (H - hy + 30);
+      var sc = 0.38 + persp * 1.55;
+
+      if (item.type === 'lamp') {
+        drawLampPost(px, py, sc, item.side);
+      } else {
+        drawPine(px, py, sc, true);
+      }
     }
 
-    // Бударч буй цас
-    for (var i = 0; i < snow.length; i++) {
-      var fl = snow[i];
-      var sx = (fl.x + Math.sin(t + i) * 18) % W;
+    // Хэсэг бүр дээр гарч ирээд цааш түлхэж буй ажилтан
+    var staffInfo = STAFF_ROLES[currentStep];
+    var workerX = W * 0.5 + curX * 0.5 + staffInfo.side * Math.min(W * 0.25, 135);
+    var workerY = hy + (H - hy) * 0.36;
+    var workerScale = Math.min(W / 420, 1.15);
+    drawGuideWorker(workerX, workerY, workerScale, t, guideAnim, staffInfo);
+
+    // Цас, алтан гялтгануур, улаан бөмбөлгүүд
+    for (var i = 0; i < particles.length; i++) {
+      var fl = particles[i];
+      var sx = (fl.x + Math.sin(t * 1.2 + fl.phase) * 20) % W;
       if (sx < 0) sx += W;
       var sy = fl.y % H;
 
-      ctx.beginPath();
-      ctx.arc(sx, sy, fl.r * fl.z, 0, Math.PI * 2);
-      ctx.fillStyle = fl.gold ? 'rgba(251, 191, 36, 0.9)' : 'rgba(255, 255, 255, 0.85)';
-      ctx.fill();
+      if (fl.kind === 'redball') {
+        drawRedOrnament(sx, sy, fl.r * fl.z);
+      } else {
+        ctx.beginPath();
+        ctx.arc(sx, sy, fl.r * fl.z, 0, Math.PI * 2);
+        ctx.fillStyle = fl.kind === 'gold' ? 'rgba(251, 191, 36, 0.9)' : 'rgba(255, 255, 255, 0.85)';
+        ctx.fill();
+      }
 
       fl.y += fl.v * fl.z;
       if (fl.y > H) {
-        fl.y = -5;
+        fl.y = -10;
         fl.x = Math.random() * W;
       }
     }
@@ -593,7 +818,7 @@
   }
   requestAnimationFrame(render);
 
-  // Шинэ жилийн баярын хөгжим (Jingle Bells - гар утсанд бүрэн нийцтэй)
+  // Шинэ жилийн баярын хөгжим
   var audioCtx = null;
   var soundEnabled = false;
   var musicTimer = null;
@@ -624,7 +849,6 @@
     if (audioCtx.state === 'suspended') {
       audioCtx.resume();
     }
-    // iOS Safari дууг нээхийн тулд хоосон дуу тоглуулах
     var buf = audioCtx.createBuffer(1, 1, 22050);
     var src = audioCtx.createBufferSource();
     src.buffer = buf;
@@ -650,7 +874,6 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
 
-      // Хонх мэт зөөлөн өнгө нэмэх
       var osc2 = audioCtx.createOscillator();
       osc2.type = 'triangle';
       osc2.frequency.setValueAtTime(freq * 2, now);
@@ -694,14 +917,19 @@
     btns[b].addEventListener('click', function () {
       var step = parseInt(this.getAttribute('data-step'), 10);
       currentStep = step;
+      guideAnim = 1.0; // Ажилтан урагш чиглүүлэн түлхэх хөдөлгөөнийг идэвхжүүлнэ
 
-      // Эхний товч дээр дарахад дууг автоматаар асаана
       if (!soundEnabled && step === 1) {
         soundEnabled = true;
         sbtn.textContent = '🔊 Дуу: асаалттай';
         startMusic();
       } else if (soundEnabled && audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
+      }
+
+      if (step >= 6) {
+        spawnFirework();
+        spawnFirework();
       }
 
       for (var i = 0; i < cards.length; i++) {
