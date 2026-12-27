@@ -75,13 +75,13 @@
   h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(16px, 3.6vw, 21px); line-height: 1.25; margin-bottom: 6px; color: #fde047; }
   p { font-size: clamp(12.5px, 2.2vw, 13.5px); line-height: 1.5; color: #fff1f2; margin-bottom: 10px; }
   .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 4px; }
-  .actions { display: flex; gap: 8px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .nbtn, .gbtn {
     cursor: pointer; border: none; border-radius: 12px;
     font-size: 13px; font-weight: 800; padding: 11px 13px;
     transition: transform 0.14s ease;
   }
-  .nbtn { flex: 1; width: 100%; background: linear-gradient(135deg, #fde047, #d97706); color: #2b040a; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45); }
+  .nbtn { flex: 1; min-width: 140px; background: linear-gradient(135deg, #fde047, #d97706); color: #2b040a; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45); }
   .gbtn { background: rgba(255, 255, 255, 0.14); color: #fef08a; border: 1px solid rgba(251, 191, 36, 0.65); }
   .nbtn:active, .gbtn:active { transform: scale(0.97); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; text-align: left; }
@@ -91,7 +91,6 @@
   .wish { background: rgba(225, 29, 72, 0.42); border: 1px solid #fbbf24; border-radius: 10px; padding: 9px 11px; font-size: 11.8px; font-weight: 600; color: #fef08a; margin: 7px 0 10px; line-height: 1.5; }
   @media (max-width: 640px) { .choices, .grid { grid-template-columns: 1fr; } .card { padding: 13px; } }
 </style>
-<!-- Load Three.js before the 3D script -->
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
@@ -167,7 +166,7 @@
   };
 
   var state = { mode: 'home', track: 'production', idx: 0 };
-  var targetX = 0, targetZ = 36, workerSide = 1.4, pushPulse = 0, isFinale = false;
+  var targetX = 0, targetZ = 36, workerSide = 1.4, pushPulse = 0, isFinale = false, isCelebration = false;
   var stage = document.getElementById('stage');
 
   function buildStage() {
@@ -209,7 +208,18 @@
       + '<div class="wish">✨ Гучин таван жилийн бахархалт түүхийн шинэ хуудас эргэх энэ торгон мөчид хүн бүр зүрх сэтгэлийнхээ хамгийн гэгээн, нандин хүслийг шивнэн тээж ирээрэй — Угтан золгох 2027 онд тэрхүү хүсэл мөрөөдөл тань биелж, эрүүл энх, амжилт бүтээлийн дээдээр бялхах болтугай! ✨</div>'
       + '<div class="actions">'
       + '<button type="button" class="gbtn" data-home="1">Алба солих</button>'
-      + '<button type="button" class="nbtn" data-replay="1">↻ Дахин аялах</button>'
+      + '<button type="button" class="nbtn" data-celebrate="1">🎆 Салют буудуулах →</button>'
+      + '</div></div>';
+
+    html += '<div class="card ' + (state.mode === 'celebration' ? 'on' : '') + '">'
+      + '<div class="tag">🎆 ХҮНС КОМПЛЕКС ХХК — БҮХ АЛБАДЫН НЭГДСЭН САЛЮТ</div>'
+      + '<h1>35 жилийн ойн хамтын мэндчилгээ!</h1>'
+      + '<p>Үйлдвэрлэл, Чанар, Инженер техник, Санхүүгийн албадын хамт олон нэг дор цугларч, 2027 оныг угтан салют буудуулж байна.</p>'
+      + '<div class="wish">🎇 Баярлалаа, хамт олон! Эрүүл энх, аз жаргал, шинэ амжилтын төлөө урагшаа! 🎇</div>'
+      + '<div class="actions">'
+      + '<button type="button" class="gbtn" data-back-finale="1">← Урилга руу</button>'
+      + '<button type="button" class="nbtn" data-firework-now="1">🎆 Дахин салют буудуулах</button>'
+      + '<button type="button" class="gbtn" data-replay="1">↻ Дахин аялах</button>'
       + '</div></div>';
 
     stage.innerHTML = html;
@@ -222,20 +232,30 @@
     if (state.mode === 'home') {
       hint.textContent = 'Эхлэл'; trackPill.textContent = '4 алба';
       badge.textContent = '👋 Талархлын баярын 3D аяллаа эхлүүлэхийн тулд албаа сонгоорой';
-      targetX = 0; targetZ = 36; workerSide = 1.4; isFinale = false;
+      targetX = 0; targetZ = 36; workerSide = 1.4; isFinale = false; isCelebration = false;
+      setCrewVisibleFn(false);
     } else if (state.mode === 'tour') {
       var tr = TRACKS[state.track], st = tr.steps[state.idx];
       hint.textContent = 'Дамжлага ' + (state.idx + 1) + ' / ' + tr.steps.length;
       trackPill.textContent = tr.label; badge.textContent = st.badge;
-      targetX = st.cam[0]; targetZ = st.cam[1]; workerSide = st.side; isFinale = false;
+      targetX = st.cam[0]; targetZ = st.cam[1]; workerSide = st.side; isFinale = false; isCelebration = false;
+      setCrewVisibleFn(false);
       applyWorkerColor(tr.suit, tr.hat);
       spawnStepBurstFn();
-    } else {
+    } else if (state.mode === 'finale') {
       hint.textContent = 'Талархлын урилга'; trackPill.textContent = TRACKS[state.track].label;
       badge.textContent = '🙏 Хүнс Комплекс ХХК — 2027 · 35 жил';
-      targetX = 0; targetZ = 1.5; workerSide = -1.55; isFinale = true;
+      targetX = 0; targetZ = 1.5; workerSide = -1.55; isFinale = true; isCelebration = false;
+      setCrewVisibleFn(false);
       applyWorkerColor(0x991b1b, 0xfde047);
       launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
+    } else {
+      hint.textContent = 'Хамтын салют'; trackPill.textContent = '4 алба хамтдаа';
+      badge.textContent = '🎆 Үйлдвэрлэл • Чанар • Инженер • Санхүү — Салют буудуулж байна!';
+      targetX = 0; targetZ = 1.2; workerSide = 0; isFinale = true; isCelebration = true;
+      setCrewVisibleFn(true);
+      pushPulse = 1.4;
+      launchFireworkFn(); launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
     }
   }
 
@@ -255,6 +275,18 @@
     });
     stage.querySelectorAll('[data-home]').forEach(function (el) {
       el.addEventListener('click', function () { state.mode = 'home'; state.idx = 0; buildStage(); });
+    });
+    stage.querySelectorAll('[data-celebrate]').forEach(function (el) {
+      el.addEventListener('click', function () { state.mode = 'celebration'; buildStage(); });
+    });
+    stage.querySelectorAll('[data-back-finale]').forEach(function (el) {
+      el.addEventListener('click', function () { state.mode = 'finale'; buildStage(); });
+    });
+    stage.querySelectorAll('[data-firework-now]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        pushPulse = 1.5;
+        launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
+      });
     });
     stage.querySelectorAll('[data-replay]').forEach(function (el) {
       el.addEventListener('click', function () { state.mode = 'tour'; state.idx = 0; pushPulse = 1; buildStage(); });
@@ -397,7 +429,7 @@
   });
 
   var useWebGL = false, workerSuitMat, workerHatMat;
-  var launchFireworkFn = function () {}, spawnStepBurstFn = function () {};
+  var launchFireworkFn = function () {}, spawnStepBurstFn = function () {}, setCrewVisibleFn = function () {};
   function applyWorkerColor(suit, hat) {
     if (useWebGL && workerSuitMat && workerHatMat) {
       workerSuitMat.color.setHex(suit);
@@ -682,72 +714,100 @@
       archGroup.add(star);
       scene.add(archGroup);
 
-      var worker = new THREE.Group();
-      workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.45 });
-      workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 });
       var skinMat = new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.55 });
       var hairMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.6 });
       var eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
 
-      var skirtMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.48, 0.78, 18), workerSuitMat);
-      skirtMesh.position.y = 0.55;
-      worker.add(skirtMesh);
+      function buildWorker(suitColor, hatColor) {
+        var g = new THREE.Group();
+        var sMat = new THREE.MeshStandardMaterial({ color: suitColor, roughness: 0.45 });
+        var hMat = new THREE.MeshStandardMaterial({ color: hatColor, roughness: 0.3 });
 
-      var torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.55, 18), workerSuitMat);
-      torsoMesh.position.y = 1.18;
-      worker.add(torsoMesh);
+        var skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.48, 0.78, 18), sMat);
+        skirt.position.y = 0.55;
+        g.add(skirt);
 
-      var beltMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 18), goldMat);
-      beltMesh.position.y = 0.94;
-      worker.add(beltMesh);
+        var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.55, 18), sMat);
+        torso.position.y = 1.18;
+        g.add(torso);
 
-      var scarfMesh = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 10, 20), redOrbMat);
-      scarfMesh.rotation.x = Math.PI / 2;
-      scarfMesh.position.y = 1.46;
-      worker.add(scarfMesh);
+        var beltM = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 18), goldMat);
+        beltM.position.y = 0.94;
+        g.add(beltM);
 
-      var headGroup = new THREE.Group();
-      headGroup.position.y = 1.74;
-      var headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 20), skinMat);
-      headGroup.add(headMesh);
+        var scarf = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 10, 20), redOrbMat);
+        scarf.rotation.x = Math.PI / 2;
+        scarf.position.y = 1.46;
+        g.add(scarf);
 
-      var hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.29, 18, 18, 0, Math.PI * 2, 0, Math.PI * 0.65), hairMat);
-      hairBack.position.set(0, 0.03, -0.04);
-      hairBack.rotation.x = -0.25;
-      headGroup.add(hairBack);
+        var headG = new THREE.Group();
+        headG.position.y = 1.74;
+        headG.add(new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 20), skinMat));
 
-      [-0.09, 0.09].forEach(function (ex) {
-        var eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), eyeMat);
-        eye.position.set(ex, 0.02, 0.24);
-        headGroup.add(eye);
-      });
+        var hairB = new THREE.Mesh(new THREE.SphereGeometry(0.29, 18, 18, 0, Math.PI * 2, 0, Math.PI * 0.65), hairMat);
+        hairB.position.set(0, 0.03, -0.04);
+        hairB.rotation.x = -0.25;
+        headG.add(hairB);
 
-      var hatMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.31, 0.16, 18), workerHatMat);
-      hatMesh.position.set(0, 0.24, 0);
-      hatMesh.rotation.z = -0.08;
-      headGroup.add(hatMesh);
-      worker.add(headGroup);
+        [-0.09, 0.09].forEach(function (ex) {
+          var eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), eyeMat);
+          eye.position.set(ex, 0.02, 0.24);
+          headG.add(eye);
+        });
 
-      var armGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.58, 10);
-      var leftArm = new THREE.Mesh(armGeo, workerSuitMat);
-      leftArm.position.set(-0.36, 1.18, 0);
-      leftArm.rotation.z = 0.28;
-      worker.add(leftArm);
+        var hatM = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.31, 0.16, 18), hMat);
+        hatM.position.set(0, 0.24, 0);
+        hatM.rotation.z = -0.08;
+        headG.add(hatM);
+        g.add(headG);
 
-      var rightArmGroup = new THREE.Group();
-      rightArmGroup.position.set(0.34, 1.38, 0);
-      var rightArm = new THREE.Mesh(armGeo, workerSuitMat);
-      rightArm.position.set(0.12, -0.22, 0.14);
-      rightArm.rotation.z = -0.55;
-      rightArm.rotation.x = -0.65;
-      rightArmGroup.add(rightArm);
-      var handGlow = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), goldMat);
-      handGlow.position.set(0.24, -0.42, 0.28);
-      rightArmGroup.add(handGlow);
-      worker.add(rightArmGroup);
+        var armG = new THREE.CylinderGeometry(0.065, 0.055, 0.58, 10);
+        var lArm = new THREE.Mesh(armG, sMat);
+        lArm.position.set(-0.36, 1.18, 0);
+        lArm.rotation.z = 0.28;
+        g.add(lArm);
 
+        var rArmG = new THREE.Group();
+        rArmG.position.set(0.34, 1.38, 0);
+        var rArm = new THREE.Mesh(armG, sMat);
+        rArm.position.set(0.12, -0.22, 0.14);
+        rArm.rotation.z = -0.55;
+        rArm.rotation.x = -0.65;
+        rArmG.add(rArm);
+        var glow = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), goldMat);
+        glow.position.set(0.24, -0.42, 0.28);
+        rArmG.add(glow);
+        g.add(rArmG);
+
+        return { group: g, suitMat: sMat, hatMat: hMat, rightArmGroup: rArmG };
+      }
+
+      var mainWorkerObj = buildWorker(0xb91c1c, 0xfde047);
+      var worker = mainWorkerObj.group;
+      workerSuitMat = mainWorkerObj.suitMat;
+      workerHatMat = mainWorkerObj.hatMat;
+      var rightArmGroup = mainWorkerObj.rightArmGroup;
       worker.position.set(1.4, 0, 36);
       scene.add(worker);
+
+      // All 4 departments' workers for the final celebration fireworks
+      var crewWorkers = [];
+      var crewOffsets = [-2.25, -0.75, 0.75, 2.25];
+      TRACK_KEYS.forEach(function (key, idx) {
+        var tr = TRACKS[key];
+        var cw = buildWorker(tr.suit, tr.hat);
+        cw.group.position.set(crewOffsets[idx], 0, 2.2);
+        cw.group.visible = false;
+        scene.add(cw.group);
+        crewWorkers.push({ obj: cw, baseX: crewOffsets[idx], phase: idx * 1.1 });
+      });
+
+      setCrewVisibleFn = function (show) {
+        worker.visible = !show;
+        for (var i = 0; i < crewWorkers.length; i++) {
+          crewWorkers[i].obj.group.visible = show;
+        }
+      };
 
       var snowCount = 950;
       var snowPos = new Float32Array(snowCount * 3);
@@ -794,12 +854,12 @@
 
       launchFireworkFn = function () {
         createBurst(
-          (Math.random() - 0.5) * 9,
-          5.5 + Math.random() * 3.5,
-          -3.0 + (Math.random() - 0.5) * 4,
-          75,
-          5.2,
-          [0xfde047, 0xef4444, 0xfbbf24, 0xffffff]
+          (Math.random() - 0.5) * 11,
+          5.8 + Math.random() * 4.2,
+          -3.0 + (Math.random() - 0.5) * 5,
+          isCelebration ? 110 : 75,
+          isCelebration ? 6.4 : 5.2,
+          [0xfde047, 0xef4444, 0xfbbf24, 0x38bdf8, 0x34d399, 0xffffff]
         );
       };
 
@@ -819,13 +879,22 @@
         var t = clock.elapsedTime;
 
         camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 3.2);
-        camera.position.z += (targetZ + 4.8 - camera.position.z) * Math.min(1, dt * 2.8);
-        camera.lookAt(targetX, 1.85, targetZ - 2.2);
+        camera.position.z += (targetZ + (isCelebration ? 6.4 : 4.8) - camera.position.z) * Math.min(1, dt * 2.8);
+        camera.lookAt(targetX, isCelebration ? 2.5 : 1.85, targetZ - 2.6);
 
         worker.position.x += (workerSide - worker.position.x) * Math.min(1, dt * 4);
         worker.position.z += (targetZ + 0.6 - worker.position.z) * Math.min(1, dt * 3.5);
         worker.position.y = Math.abs(Math.sin(t * 5.5)) * 0.08;
         rightArmGroup.rotation.z = Math.sin(t * 4.5) * 0.25 - pushPulse * 0.5;
+
+        for (var c = 0; c < crewWorkers.length; c++) {
+          var cw = crewWorkers[c];
+          if (!cw.obj.group.visible) continue;
+          cw.obj.group.position.x += (cw.baseX - cw.obj.group.position.x) * Math.min(1, dt * 4);
+          cw.obj.group.position.z += (targetZ + 0.8 - cw.obj.group.position.z) * Math.min(1, dt * 3.5);
+          cw.obj.group.position.y = Math.abs(Math.sin(t * 6.5 + cw.phase)) * 0.16;
+          cw.obj.rightArmGroup.rotation.z = Math.sin(t * 8.0 + cw.phase) * 0.55 - pushPulse * 0.45;
+        }
         if (pushPulse > 0) pushPulse = Math.max(0, pushPulse - dt * 1.8);
 
         for (var i = 0; i < floatingOrbs.length; i++) {
@@ -853,7 +922,12 @@
 
         if (isFinale) {
           fireworkTimer += dt;
-          if (fireworkTimer > 1.2) { fireworkTimer = 0; launchFireworkFn(); }
+          var interval = isCelebration ? 0.42 : 1.2;
+          if (fireworkTimer > interval) {
+            fireworkTimer = 0;
+            launchFireworkFn();
+            if (isCelebration) launchFireworkFn();
+          }
         }
         for (var i = fireworks.length - 1; i >= 0; i--) {
           var fw = fireworks[i];
