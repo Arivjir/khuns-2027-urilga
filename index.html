@@ -52,7 +52,7 @@
   }
   .card {
     display: none; pointer-events: auto; width: 100%; max-width: 580px;
-    background: linear-gradient(165deg, rgba(76, 5, 25, 0.9), rgba(34, 3, 11, 0.95));
+    background: linear-gradient(165deg, rgba(76, 5, 25, 0.92), rgba(34, 3, 11, 0.96));
     border: 1.5px solid rgba(251, 191, 36, 0.85);
     border-radius: 22px; padding: 18px 20px; text-align: center;
     box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(225, 29, 72, 0.28);
@@ -185,7 +185,7 @@
       + '<h1>Шинэ жилийн мэнд хүргэе!</h1>'
       + '<p>Эрхэм үйлдвэрлэл, чанар, инженер техникийн албаны хамт олон та бүхэндээ чин сэтгэлийн талархал илэрхийлье. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b></p>'
       + '<div class="grid">'
-      + '<div class="box"><b>📅 Уулзалтын мэдээлэл:</b>• Огноо: 2026.12.25<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө</div>'
+      + '<div class="box"><b>📅 Уулзалтын мэдээлэл:</b>• Огноо: 2026.12.28<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө</div>'
       + '<div class="box"><b>👔 Дресс код:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div>'
       + '</div>'
       + '<div class="wish">✨ Ирэх 2027 онд хамтдаа илүү ихийг бүтээж, эрүүл энх, аз жаргалтай байцгаая! ✨</div>'
@@ -216,7 +216,7 @@
       badge.textContent = '🎆 Шинэ жилийн мэнд хүргэе!';
       targetX = 0; targetZ = 2.6; workerSide = -1.65; isFinale = true;
       applyWorkerColor(0x991b1b, 0xfde047);
-      launchFireworkFn(); launchFireworkFn();
+      launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
     }
   }
 
@@ -242,36 +242,46 @@
     });
   }
 
-  // Хөгжим: bgm.mp3 байвал тэрийг, үгүй бол утасны спикерт ээлтэй полифоник Web Audio ая
+  // Хөгжим: bgm.mp3 ажиллахгүй эсвэл байхгүй үед утас/компьютер дээр баярын полифоник ая
   var bgm = document.getElementById('bgm');
   var sbtn = document.getElementById('sbtn');
-  var audioCtx = null, soundEnabled = false, synthTimer = null, usingMp3 = false, startedOnce = false;
+  var audioCtx = null, masterGain = null, soundEnabled = false, synthTimer = null, usingMp3 = false, startedOnce = false;
 
   var FREQ = {
-    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25,
+    C3: 130.81, F3: 174.61, G3: 196.00
   };
+  // Jingle Bells баярын ая + зөөлөн басс/аккорд + хонхны чимээ
   var SONG = [
-    ['E4', 320, ['C4', 'G4']], ['E4', 320, null], ['E4', 600, ['C4', 'G4']],
-    ['E4', 320, ['C4', 'G4']], ['E4', 320, null], ['E4', 600, ['C4', 'G4']],
-    ['E4', 320, ['C4', 'G4']], ['G4', 320, null], ['C4', 440, ['F4', 'A4']], ['D4', 200, null], ['E4', 920, ['C4', 'G4']],
-    ['F4', 320, ['F4', 'A4']], ['F4', 320, null], ['F4', 440, ['F4', 'A4']], ['F4', 200, null],
-    ['F4', 320, ['C4', 'G4']], ['E4', 320, null], ['E4', 320, ['C4', 'G4']], ['E4', 320, null],
-    ['G4', 320, ['G4', 'B4']], ['G4', 320, null], ['F4', 320, ['D4', 'G4']], ['D4', 320, null], ['C4', 980, ['C4', 'E4', 'G4']]
+    ['E4', 280, ['C3', 'C4', 'G4'], true], ['E4', 280, null, false], ['E4', 560, ['C4', 'G4'], true],
+    ['E4', 280, ['C3', 'C4', 'G4'], true], ['E4', 280, null, false], ['E4', 560, ['C4', 'G4'], true],
+    ['E4', 280, ['C3', 'C4', 'G4'], true], ['G4', 280, null, false], ['C4', 360, ['F3', 'F4', 'A4'], true], ['D4', 200, null, false], ['E4', 860, ['C3', 'E4', 'G4'], true],
+    ['F4', 280, ['F3', 'F4', 'A4'], true], ['F4', 280, null, false], ['F4', 360, ['F4', 'A4'], false], ['F4', 200, null, false],
+    ['F4', 280, ['C3', 'C4', 'G4'], true], ['E4', 280, null, false], ['E4', 280, ['C4', 'G4'], true], ['E4', 180, null, false], ['E4', 180, null, false],
+    ['E4', 280, ['G3', 'G4', 'B4'], true], ['D4', 280, null, false], ['D4', 280, ['G4', 'B4'], false], ['E4', 280, null, false],
+    ['D4', 540, ['G3', 'D4', 'G4'], true], ['G4', 560, ['C3', 'G4', 'C5'], true]
   ];
 
   function playTone(freq, startAt, durSec, peakGain, type) {
-    if (!audioCtx) return;
+    if (!audioCtx || !masterGain) return;
     var osc = audioCtx.createOscillator();
     var gain = audioCtx.createGain();
     osc.type = type || 'triangle';
     osc.frequency.setValueAtTime(freq, startAt);
     gain.gain.setValueAtTime(0.0001, startAt);
-    gain.gain.linearRampToValueAtTime(peakGain, startAt + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.001, startAt + durSec);
+    gain.gain.linearRampToValueAtTime(peakGain, startAt + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0008, startAt + durSec);
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(masterGain);
     osc.start(startAt);
-    osc.stop(startAt + durSec + 0.03);
+    osc.stop(startAt + durSec + 0.04);
+  }
+
+  function playChime(startAt) {
+    if (!audioCtx || !masterGain) return;
+    [1567.98, 2093.0, 2637.02].forEach(function (f, i) {
+      playTone(f, startAt + i * 0.045, 0.22, 0.022 / (i + 1), 'sine');
+    });
   }
 
   function startSynthLoop() {
@@ -279,18 +289,21 @@
     var idx = 0;
     function step() {
       if (!soundEnabled || usingMp3 || !audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
       var item = SONG[idx];
       var now = audioCtx.currentTime;
       var durSec = item[1] / 1000;
-      playTone(FREQ[item[0]], now, durSec, 0.16, 'triangle');
-      playTone(FREQ[item[0]] * 2, now, durSec * 0.5, 0.04, 'sine');
+      playTone(FREQ[item[0]], now, durSec, 0.15, 'triangle');
+      playTone(FREQ[item[0]] * 2, now, durSec * 0.55, 0.035, 'sine');
       if (item[2]) {
         for (var i = 0; i < item[2].length; i++) {
-          playTone(FREQ[item[2][i]], now, durSec * 1.1, 0.055, 'sine');
+          var isBass = item[2][i].indexOf('3') > -1;
+          playTone(FREQ[item[2][i]], now, durSec * (isBass ? 1.3 : 1.05), isBass ? 0.09 : 0.045, isBass ? 'sine' : 'triangle');
         }
       }
+      if (item[3]) playChime(now);
       idx = (idx + 1) % SONG.length;
-      synthTimer = setTimeout(step, item[1] + 45);
+      synthTimer = setTimeout(step, item[1] + 40);
     }
     step();
   }
@@ -298,7 +311,12 @@
   function unlockContext() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return Promise.resolve();
-    if (!audioCtx) audioCtx = new AC();
+    if (!audioCtx) {
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.85;
+      masterGain.connect(audioCtx.destination);
+    }
     var p = audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
     return p.then(function () {
       var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -381,52 +399,67 @@
   try {
     if (typeof THREE !== 'undefined') {
       var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x1e040b);
-      scene.fog = new THREE.FogExp2(0x2e0512, 0.019);
-      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 130);
+      scene.background = new THREE.Color(0x160208);
+      scene.fog = new THREE.FogExp2(0x2b0410, 0.017);
+      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
       camera.position.set(0, 2.5, 34);
       var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       document.getElementById('webgl').appendChild(renderer.domElement);
 
-      scene.add(new THREE.HemisphereLight(0xffccd5, 0x3b0712, 1.25));
-      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.35); dirLight.position.set(10, 20, 14); scene.add(dirLight);
+      scene.add(new THREE.HemisphereLight(0xffccd5, 0x3b0712, 1.35));
+      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.45); dirLight.position.set(12, 22, 16); scene.add(dirLight);
+      var warmFill = new THREE.PointLight(0xf59e0b, 1.6, 26); warmFill.position.set(0, 4.5, -10); scene.add(warmFill);
 
-      var groundGeo = new THREE.PlaneGeometry(140, 140, 36, 36);
+      var groundGeo = new THREE.PlaneGeometry(150, 150, 40, 40);
       var gPos = groundGeo.attributes.position;
       for (var gi = 0; gi < gPos.count; gi++) {
         var gx = gPos.getX(gi), gz = gPos.getZ(gi);
-        if (Math.abs(gx) > 3.2) gPos.setY(gi, Math.sin(gx * 0.25) * Math.cos(gz * 0.2) * 0.35 + 0.15);
+        if (Math.abs(gx) > 3.2) gPos.setY(gi, Math.sin(gx * 0.25) * Math.cos(gz * 0.2) * 0.42 + 0.18);
       }
       groundGeo.computeVertexNormals();
-      var ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.85 }));
+      var ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.82 }));
       ground.rotation.x = -Math.PI / 2; scene.add(ground);
 
-      var road = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 82), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.55 }));
+      var road = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 86), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.48 }));
       road.rotation.x = -Math.PI / 2; road.position.set(0, 0.03, 10); scene.add(road);
 
-      var goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.4, roughness: 0.28, metalness: 0.78 });
-      [-2.2, 2.2].forEach(function (x) { var tr = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 82), goldMat); tr.position.set(x, 0.05, 10); scene.add(tr); });
+      var goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.48, roughness: 0.25, metalness: 0.82 });
+      [-2.2, 2.2].forEach(function (x) { var tr = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 86), goldMat); tr.position.set(x, 0.05, 10); scene.add(tr); });
 
+      // Замын дагуух баярын гэрэлт багана ба гирлянд
       var ornaments = [];
+      var garlandBulbs = [];
+      for (var lz = -10; lz <= 32; lz += 6.5) {
+        [-2.75, 2.75].forEach(function (lx, sideIdx) {
+          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 3.6, 8), new THREE.MeshStandardMaterial({ color: 0x2b040a, metalness: 0.7, roughness: 0.3 }));
+          pole.position.set(lx, 1.8, lz); scene.add(pole);
+          var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          lamp.position.set(lx, 3.65, lz); scene.add(lamp);
+          garlandBulbs.push({ mesh: lamp, phase: lz * 0.5 + sideIdx });
+        });
+      }
+
       function addOrganicTree(x, z, scale, seed) {
         var g = new THREE.Group();
         var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.26, 1.1, 7), new THREE.MeshStandardMaterial({ color: 0x3b1d0e, roughness: 0.9 }));
         trunk.position.y = 0.55; g.add(trunk);
         var tiers = [{ y: 1.35, r: 1.35, h: 1.5 }, { y: 2.15, r: 1.08, h: 1.35 }, { y: 2.85, r: 0.8, h: 1.15 }, { y: 3.45, r: 0.5, h: 0.9 }];
         tiers.forEach(function (t, idx) {
-          var leaf = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 8), new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0x064e3b : 0x065f46, roughness: 0.75 }));
+          var leaf = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 8), new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0x064e3b : 0x065f46, roughness: 0.72 }));
           leaf.position.y = t.y; leaf.rotation.z = Math.sin(seed + idx) * 0.04; g.add(leaf);
-          var snowCap = new THREE.Mesh(new THREE.ConeGeometry(t.r * 0.62, t.h * 0.35, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }));
+          var snowCap = new THREE.Mesh(new THREE.ConeGeometry(t.r * 0.62, t.h * 0.35, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 }));
           snowCap.position.y = t.y + t.h * 0.25; g.add(snowCap);
           for (var b = 0; b < 3; b++) {
             var ang = seed + idx * 1.4 + b * 2.1;
-            var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: (idx + b) % 2 === 0 ? 0xfde047 : 0xfb7185 }));
+            var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 8, 8), new THREE.MeshBasicMaterial({ color: (idx + b) % 2 === 0 ? 0xfde047 : 0xfb7185 }));
             bulb.position.set(Math.cos(ang) * t.r * 0.72, t.y - 0.2, Math.sin(ang) * t.r * 0.72);
             g.add(bulb); ornaments.push({ mesh: bulb, phase: seed + b });
           }
         });
+        var star = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+        star.position.y = 4.08; g.add(star);
         g.position.set(x, 0, z); g.rotation.y = seed; g.scale.setScalar(scale); scene.add(g);
       }
       for (var z = -12; z <= 34; z += 4.6) {
@@ -437,18 +470,18 @@
       var showcases = [];
       function addProductShowcase(x, z, label, accent, shapeType) {
         var g = new THREE.Group(); g.position.set(x, 0, z);
-        var ped = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.45, 18), new THREE.MeshStandardMaterial({ color: 0x4c0519, roughness: 0.4 }));
+        var ped = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.45, 18), new THREE.MeshStandardMaterial({ color: 0x4c0519, roughness: 0.38 }));
         ped.position.y = 0.22; g.add(ped);
-        var ring = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.05, 10, 24), goldMat);
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.055, 10, 24), goldMat);
         ring.rotation.x = Math.PI / 2; ring.position.y = 0.45; g.add(ring);
         var itemGroup = new THREE.Group(); itemGroup.position.y = 0.92;
         if (shapeType === 'sausage') {
           for (var k = -1; k <= 1; k++) {
-            var link = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.92, 12), new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.35 }));
+            var link = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.92, 12), new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.32 }));
             link.rotation.z = Math.PI / 2; link.position.set(0, k * 0.24, 0); itemGroup.add(link);
           }
         } else {
-          var box = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.56, 0.54), new THREE.MeshStandardMaterial({ map: makeProductTexture(label, accent), roughness: 0.4 }));
+          var box = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.56, 0.54), new THREE.MeshStandardMaterial({ map: makeProductTexture(label, accent), roughness: 0.38 }));
           itemGroup.add(box);
         }
         g.add(itemGroup); scene.add(g); showcases.push(itemGroup);
@@ -459,10 +492,15 @@
       addProductShowcase(3.35, 2, 'БЭЛГИЙН БАГЦ', '#9f1239', 'box');
 
       var factory = new THREE.Group(); factory.position.set(0, 0, -14);
-      var wall = new THREE.Mesh(new THREE.BoxGeometry(8.6, 5.4, 5.4), new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.45 }));
+      var wall = new THREE.Mesh(new THREE.BoxGeometry(8.6, 5.4, 5.4), new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.42 }));
       wall.position.y = 2.7; factory.add(wall);
-      var roof = new THREE.Mesh(new THREE.BoxGeometry(9.1, 0.35, 5.9), new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.4 }));
+      var roof = new THREE.Mesh(new THREE.BoxGeometry(9.1, 0.35, 5.9), new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.38 }));
       roof.position.y = 5.55; factory.add(roof);
+      // Үйлдвэрийн гэрэлт цонхнууд
+      [-2.7, -0.9, 0.9, 2.7].forEach(function (wx) {
+        var win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.15), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+        win.position.set(wx, 2.35, 2.72); factory.add(win);
+      });
       var signCanvas = document.createElement('canvas'); signCanvas.width = 512; signCanvas.height = 96;
       var sctx = signCanvas.getContext('2d');
       sctx.fillStyle = '#2b040a'; sctx.fillRect(0, 0, 512, 96); sctx.strokeStyle = '#fbbf24'; sctx.lineWidth = 8; sctx.strokeRect(4, 4, 504, 88);
@@ -471,16 +509,16 @@
       var sign = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.05, 0.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) }));
       sign.position.set(0, 4.65, 2.8); factory.add(sign);
       var steamPuffs = [];
-      for (var sp = 0; sp < 12; sp++) {
-        var puff = new THREE.Mesh(new THREE.SphereGeometry(0.35 + (sp % 3) * 0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffe4e6, transparent: true, opacity: 0.28 }));
+      for (var sp = 0; sp < 14; sp++) {
+        var puff = new THREE.Mesh(new THREE.SphereGeometry(0.36 + (sp % 3) * 0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffe4e6, transparent: true, opacity: 0.3 }));
         puff.position.set((sp % 2 === 0 ? -2.2 : 2.2), 6.2 + sp * 0.45, -0.8);
         factory.add(puff); steamPuffs.push({ mesh: puff, baseY: 6.2, phase: sp * 0.7 });
       }
       scene.add(factory);
 
       var workerGroup = new THREE.Group();
-      workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
-      workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 });
+      workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.38 });
+      workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.28 });
       var body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.32, 0.95, 12), workerSuitMat); body.position.y = 0.95; workerGroup.add(body);
       var head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfed7aa })); head.position.y = 1.65; workerGroup.add(head);
       var hat = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), workerHatMat); hat.position.y = 1.72; workerGroup.add(hat);
@@ -488,24 +526,24 @@
       var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.65, 8), workerSuitMat); arm.position.y = -0.25; armPivot.add(arm);
       workerGroup.add(armPivot); workerGroup.position.set(1.55, 0, 29); scene.add(workerGroup);
 
-      var snowCount = 520, snowPos = new Float32Array(snowCount * 3);
-      for (var i = 0; i < snowCount; i++) { snowPos[i * 3] = (Math.random() - 0.5) * 46; snowPos[i * 3 + 1] = Math.random() * 19; snowPos[i * 3 + 2] = -20 + Math.random() * 62; }
+      var snowCount = 720, snowPos = new Float32Array(snowCount * 3);
+      for (var i = 0; i < snowCount; i++) { snowPos[i * 3] = (Math.random() - 0.5) * 52; snowPos[i * 3 + 1] = Math.random() * 21; snowPos[i * 3 + 2] = -22 + Math.random() * 64; }
       var snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-      var snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xfff1f2, size: 0.17, transparent: true, opacity: 0.85 }));
+      var snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xfff1f2, size: 0.19, transparent: true, opacity: 0.88 }));
       scene.add(snow);
 
       var fwGroups = [];
       launchFireworkFn = function () {
-        var fx = (Math.random() - 0.5) * 14, fy = 7.5 + Math.random() * 4.5, fz = -13 + (Math.random() - 0.5) * 4;
-        var cols = [0xfde047, 0xff2a55, 0x38bdf8, 0xffffff], col = cols[Math.floor(Math.random() * cols.length)];
-        var count = 42, pos = new Float32Array(count * 3), vels = [];
+        var fx = (Math.random() - 0.5) * 16, fy = 7.2 + Math.random() * 5.2, fz = -14 + (Math.random() - 0.5) * 5;
+        var cols = [0xfde047, 0xff2a55, 0x38bdf8, 0x34d399, 0xffffff], col = cols[Math.floor(Math.random() * cols.length)];
+        var count = 56, pos = new Float32Array(count * 3), vels = [];
         for (var p = 0; p < count; p++) {
           pos[p * 3] = fx; pos[p * 3 + 1] = fy; pos[p * 3 + 2] = fz;
-          var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 0.08 + Math.random() * 0.12;
+          var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 0.08 + Math.random() * 0.14;
           vels.push({ x: Math.sin(ph) * Math.cos(th) * sp, y: Math.cos(ph) * sp, z: Math.sin(ph) * Math.sin(th) * sp });
         }
         var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        var pts = new THREE.Points(g, new THREE.PointsMaterial({ color: col, size: 0.35, transparent: true, opacity: 1 }));
+        var pts = new THREE.Points(g, new THREE.PointsMaterial({ color: col, size: 0.38, transparent: true, opacity: 1 }));
         pts.userData = { vels: vels, life: 1 }; scene.add(pts); fwGroups.push(pts);
       };
 
@@ -523,16 +561,17 @@
         pushPulse *= 0.93; armPivot.rotation.x = -1.1 - pushPulse * 0.9 + Math.sin(t * 6) * 0.25;
         for (var sc = 0; sc < showcases.length; sc++) { showcases[sc].rotation.y = t * 0.7 + sc; showcases[sc].position.y = 0.92 + Math.sin(t * 2.2 + sc) * 0.06; }
         for (var o = 0; o < ornaments.length; o++) { ornaments[o].mesh.scale.setScalar(0.75 + 0.35 * Math.sin(t * 3 + ornaments[o].phase)); }
+        for (var gb = 0; gb < garlandBulbs.length; gb++) { garlandBulbs[gb].mesh.scale.setScalar(0.82 + 0.28 * Math.sin(t * 4.2 + garlandBulbs[gb].phase)); }
         for (var sp = 0; sp < steamPuffs.length; sp++) {
           var stp = steamPuffs[sp], prog = (t * 0.22 + stp.phase) % 1;
-          stp.mesh.position.y = stp.baseY + prog * 3.8; stp.mesh.scale.setScalar(0.7 + prog * 1.4); stp.mesh.material.opacity = (1 - prog) * 0.26;
+          stp.mesh.position.y = stp.baseY + prog * 4.0; stp.mesh.scale.setScalar(0.7 + prog * 1.45); stp.mesh.material.opacity = (1 - prog) * 0.28;
         }
         var arr = snow.geometry.attributes.position.array;
-        for (var i = 0; i < snowCount; i++) { arr[i * 3 + 1] -= 0.035; arr[i * 3] += Math.sin(t + i) * 0.008; if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 19; }
+        for (var i = 0; i < snowCount; i++) { arr[i * 3 + 1] -= 0.036; arr[i * 3] += Math.sin(t + i) * 0.009; if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 21; }
         snow.geometry.attributes.position.needsUpdate = true;
-        if (isFinale && Math.random() < 0.07) launchFireworkFn();
+        if (isFinale && Math.random() < 0.09) launchFireworkFn();
         for (var f = fwGroups.length - 1; f >= 0; f--) {
-          var fw = fwGroups[f]; fw.userData.life -= 0.016;
+          var fw = fwGroups[f]; fw.userData.life -= 0.015;
           if (fw.userData.life <= 0) { scene.remove(fw); fw.geometry.dispose(); fw.material.dispose(); fwGroups.splice(f, 1); }
           else {
             fw.material.opacity = fw.userData.life; var pa = fw.geometry.attributes.position.array;
@@ -552,15 +591,24 @@
     document.getElementById('webgl').style.display = 'none';
     var fb = document.getElementById('fallbackCanvas'); fb.style.display = 'block';
     var ctx = fb.getContext('2d');
+    var flakes = [];
+    for (var k = 0; k < 70; k++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, s: 0.002 + Math.random() * 0.004 });
     function rs() { fb.width = window.innerWidth; fb.height = window.innerHeight; }
     window.addEventListener('resize', rs); rs();
     function drawFB() {
-      var hy = fb.height * 0.53;
+      var hy = fb.height * 0.56;
       var sky = ctx.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, '#140206'); sky.addColorStop(1, '#881337');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, fb.width, hy);
       ctx.fillStyle = '#ffe4e6'; ctx.fillRect(0, hy, fb.width, fb.height - hy);
+      ctx.fillStyle = '#7f1d1d';
+      ctx.beginPath(); ctx.moveTo(fb.width * 0.42, hy); ctx.lineTo(fb.width * 0.58, hy); ctx.lineTo(fb.width * 0.52, hy * 0.72); ctx.lineTo(fb.width * 0.48, hy * 0.72); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('ХҮНС КОМПЛЕКС ХХК — 2027', fb.width / 2, hy - 24);
+      ctx.fillText('ХҮНС КОМПЛЕКС ХХК — 2027', fb.width / 2, hy - 28);
+      ctx.fillStyle = '#fff';
+      for (var i = 0; i < flakes.length; i++) {
+        flakes[i].y += flakes[i].s; if (flakes[i].y > 1) { flakes[i].y = 0; flakes[i].x = Math.random(); }
+        ctx.beginPath(); ctx.arc(flakes[i].x * fb.width, flakes[i].y * fb.height, flakes[i].r, 0, Math.PI * 2); ctx.fill();
+      }
       requestAnimationFrame(drawFB);
     }
     drawFB();
