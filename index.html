@@ -91,6 +91,8 @@
   .wish { background: rgba(225, 29, 72, 0.42); border: 1px solid #fbbf24; border-radius: 10px; padding: 9px 11px; font-size: 11.8px; font-weight: 600; color: #fef08a; margin: 7px 0 10px; line-height: 1.5; }
   @media (max-width: 640px) { .choices, .grid { grid-template-columns: 1fr; } .card { padding: 13px; } }
 </style>
+<!-- Load Three.js before the 3D script -->
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
 
@@ -259,7 +261,6 @@
     });
   }
 
-  // Show UI buttons immediately even before 3D script finishes loading
   buildStage();
 
   var bgm = document.getElementById('bgm');
@@ -446,6 +447,34 @@
     return new THREE.CanvasTexture(c);
   }
 
+  function initFallback2D() {
+    var canvas = document.getElementById('fallbackCanvas');
+    var webgl = document.getElementById('webgl');
+    if (!canvas) return;
+    webgl.style.display = 'none';
+    canvas.style.display = 'block';
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width = window.innerWidth;
+    var h = canvas.height = window.innerHeight;
+    var flakes = [];
+    for (var i = 0; i < 120; i++) {
+      flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1.5 + Math.random() * 3, v: 0.8 + Math.random() * 1.8 });
+    }
+    function draw() {
+      ctx.fillStyle = '#160208';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v;
+        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
   function init3D() {
     if (typeof THREE === 'undefined') return false;
     try {
@@ -464,7 +493,6 @@
       var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 150);
       camera.position.set(0, 3.3, 41);
 
-      // Festive Red & Gold Lighting
       scene.add(new THREE.HemisphereLight(0xffe4e6, 0x3b0710, 0.95));
       var dirLight = new THREE.DirectionalLight(0xfef08a, 1.4);
       dirLight.position.set(8, 18, 14);
@@ -476,7 +504,6 @@
         scene.add(rLight);
       });
 
-      // Snowy Floor & Royal Red-Gold Pathway
       var ground = new THREE.Mesh(
         new THREE.PlaneGeometry(140, 140),
         new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 })
@@ -503,7 +530,6 @@
         scene.add(trim);
       });
 
-      // Decorative Red Ornaments & Gold Pillars along the Path
       var orbGeo = new THREE.SphereGeometry(0.25, 18, 18);
       var miniOrbGeo = new THREE.SphereGeometry(0.14, 14, 14);
       var floatingOrbs = [];
@@ -521,7 +547,6 @@
         });
       }
 
-      // Snowy Pine Trees with Red Ornament Baubles
       var trunkMat = new THREE.MeshStandardMaterial({ color: 0x451a03 });
       var leafMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.72 });
       var snowCapMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 });
@@ -558,11 +583,9 @@
         createDecoratedTree(4.8 + Math.random() * 4.2, tz + (Math.random() - 0.5), 0.85 + Math.random() * 0.45);
       }
 
-      // 3D Production Stages (Animated Conveyors, Gears, Mixers, Packaging)
       var movingBoxes = [];
       var spinningGears = [];
 
-      // Stage 0 (z = 31): Welcome Archway with Red Ornaments
       var welcomeArch = new THREE.Group();
       welcomeArch.position.set(0, 0, 31);
       var wTorus = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.14, 12, 32, Math.PI), goldMat);
@@ -575,7 +598,6 @@
       }
       scene.add(welcomeArch);
 
-      // Stage 1 (z = 23.5): Raw Material Preparation Conveyor Line
       var stage1 = new THREE.Group();
       stage1.position.set(-2.6, 0, 23.5);
       var convBase = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.85, 3.8), steelMat);
@@ -603,7 +625,6 @@
       stage1.add(sign1);
       scene.add(stage1);
 
-      // Stage 2 (z = 15.5): Processing Tank & Rotating Gears
       var stage2 = new THREE.Group();
       stage2.position.set(2.6, 0, 15.5);
       var tank = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.9, 20), steelMat);
@@ -625,7 +646,6 @@
       stage2.add(sign2);
       scene.add(stage2);
 
-      // Stage 3 (z = 7.5): Packaging & Quality Dispatch Station
       var stage3 = new THREE.Group();
       stage3.position.set(-2.6, 0, 7.5);
       var packPed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 2.4), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, metalness: 0.4, roughness: 0.3 }));
@@ -644,7 +664,6 @@
       stage3.add(sign3);
       scene.add(stage3);
 
-      // Finale Monument (z = -3.0): 35th Anniversary Grand Arch & Star
       var archGroup = new THREE.Group();
       archGroup.position.set(0, 0, -3.0);
       var arch = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.24, 14, 40, Math.PI), goldMat);
@@ -663,7 +682,6 @@
       archGroup.add(star);
       scene.add(archGroup);
 
-      // Elegant 3D Companion Character (Guide who walks & ushers each step forward)
       var worker = new THREE.Group();
       workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.45 });
       workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 });
@@ -731,7 +749,6 @@
       worker.position.set(1.4, 0, 36);
       scene.add(worker);
 
-      // Snowfall Particles
       var snowCount = 950;
       var snowPos = new Float32Array(snowCount * 3);
       for (var i = 0; i < snowCount; i++) {
@@ -747,6 +764,132 @@
       var snowPoints = new THREE.Points(snowGeo, snowMat);
       scene.add(snowPoints);
 
-      // Step Transition Sparkles & Fireworks System
       var fireworks = [];
-      function createBurst(ox
+      function createBurst(ox, oy, oz, count, speed, colors) {
+        var geo = new THREE.BufferGeometry();
+        var pos = new Float32Array(count * 3);
+        var vel = [];
+        for (var i = 0; i < count; i++) {
+          pos[i * 3] = ox; pos[i * 3 + 1] = oy; pos[i * 3 + 2] = oz;
+          var theta = Math.random() * Math.PI * 2;
+          var phi = Math.acos(2 * Math.random() - 1);
+          var sp = speed * (0.5 + Math.random() * 0.7);
+          vel.push(
+            Math.sin(phi) * Math.cos(theta) * sp,
+            Math.cos(phi) * sp + 1.2,
+            Math.sin(phi) * Math.sin(theta) * sp
+          );
+        }
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        var col = colors[Math.floor(Math.random() * colors.length)];
+        var mat = new THREE.PointsMaterial({ size: 0.35, color: col, transparent: true, opacity: 1, depthWrite: false });
+        var pts = new THREE.Points(geo, mat);
+        scene.add(pts);
+        fireworks.push({ pts: pts, vel: vel, life: 1.0 });
+      }
+
+      spawnStepBurstFn = function () {
+        createBurst(targetX, 2.4, targetZ - 2.5, 45, 3.6, [0xfde047, 0xf43f5e, 0xffffff]);
+      };
+
+      launchFireworkFn = function () {
+        createBurst(
+          (Math.random() - 0.5) * 9,
+          5.5 + Math.random() * 3.5,
+          -3.0 + (Math.random() - 0.5) * 4,
+          75,
+          5.2,
+          [0xfde047, 0xef4444, 0xfbbf24, 0xffffff]
+        );
+      };
+
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      useWebGL = true;
+      var clock = new THREE.Clock();
+      var fireworkTimer = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        var dt = Math.min(clock.getDelta(), 0.05);
+        var t = clock.elapsedTime;
+
+        camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 3.2);
+        camera.position.z += (targetZ + 4.8 - camera.position.z) * Math.min(1, dt * 2.8);
+        camera.lookAt(targetX, 1.85, targetZ - 2.2);
+
+        worker.position.x += (workerSide - worker.position.x) * Math.min(1, dt * 4);
+        worker.position.z += (targetZ + 0.6 - worker.position.z) * Math.min(1, dt * 3.5);
+        worker.position.y = Math.abs(Math.sin(t * 5.5)) * 0.08;
+        rightArmGroup.rotation.z = Math.sin(t * 4.5) * 0.25 - pushPulse * 0.5;
+        if (pushPulse > 0) pushPulse = Math.max(0, pushPulse - dt * 1.8);
+
+        for (var i = 0; i < floatingOrbs.length; i++) {
+          var o = floatingOrbs[i];
+          o.mesh.position.y = o.baseY + Math.sin(t * 2.2 + o.phase) * 0.12;
+        }
+        for (var i = 0; i < movingBoxes.length; i++) {
+          movingBoxes[i].position.z += dt * 1.1;
+          if (movingBoxes[i].position.z > 1.8) movingBoxes[i].position.z = -1.8;
+        }
+        for (var i = 0; i < spinningGears.length; i++) {
+          var g = spinningGears[i];
+          g.mesh.rotation[g.axis] += dt * g.dir;
+        }
+        star.rotation.y += dt * 0.8;
+
+        var posAttr = snowGeo.getAttribute('position');
+        for (var i = 0; i < snowCount; i++) {
+          var y = posAttr.getY(i) - dt * (1.8 + (i % 5) * 0.35);
+          var x = posAttr.getX(i) + Math.sin(t + i) * dt * 0.4;
+          if (y < 0) { y = 22; x = (Math.random() - 0.5) * 48; }
+          posAttr.setXY(i, x, y);
+        }
+        posAttr.needsUpdate = true;
+
+        if (isFinale) {
+          fireworkTimer += dt;
+          if (fireworkTimer > 1.2) { fireworkTimer = 0; launchFireworkFn(); }
+        }
+        for (var i = fireworks.length - 1; i >= 0; i--) {
+          var fw = fireworks[i];
+          fw.life -= dt * 0.75;
+          if (fw.life <= 0) {
+            scene.remove(fw.pts);
+            fw.pts.geometry.dispose();
+            fw.pts.material.dispose();
+            fireworks.splice(i, 1);
+            continue;
+          }
+          var pa = fw.pts.geometry.getAttribute('position');
+          for (var k = 0; k < fw.vel.length / 3; k++) {
+            fw.vel[k * 3 + 1] -= dt * 3.8;
+            pa.setXYZ(
+              k,
+              pa.getX(k) + fw.vel[k * 3] * dt,
+              pa.getY(k) + fw.vel[k * 3 + 1] * dt,
+              pa.getZ(k) + fw.vel[k * 3 + 2] * dt
+            );
+          }
+          pa.needsUpdate = true;
+          fw.pts.material.opacity = Math.max(0, fw.life);
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  if (!init3D()) initFallback2D();
+</script>
+</body>
+</html>
