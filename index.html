@@ -74,7 +74,7 @@
   }
   h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(17px, 3.8vw, 23px); line-height: 1.25; margin-bottom: 7px; color: #fde047; }
   p { font-size: clamp(13px, 2.3vw, 14px); line-height: 1.55; color: #fff1f2; margin-bottom: 12px; }
-  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 6px; }
   .actions { display: flex; gap: 8px; }
   .nbtn, .gbtn {
     cursor: pointer; border: none; border-radius: 13px;
@@ -105,7 +105,7 @@
   </div>
   <div class="bar">
     <span class="pill" id="hint">Эхлэл</span>
-    <span class="pill" id="trackPill">3 алба</span>
+    <span class="pill" id="trackPill">4 алба</span>
     <button type="button" class="sbtn" id="sbtn">🔇 Дуу асаах</button>
   </div>
   <div class="worker-badge" id="wbadge">👋 Талархлын баярын аяллаа эхлүүлэхийн тулд албаа сонгоорой</div>
@@ -122,6 +122,8 @@
     if (line) line.style.display = visible < 2 ? 'none' : 'block';
     if (visible === 0) document.getElementById('logoWrap').style.display = 'none';
   }
+
+  var TRACK_KEYS = ['production', 'quality', 'engineering', 'finance'];
 
   var TRACKS = {
     production: {
@@ -150,6 +152,15 @@
         { tag: '2-Р ЦЭГ — ЭРЧИМ ХҮЧ, ДУЛААН', title: 'Хүчдэлийн ард байдаг ухаан', text: 'Хүйтэн жавар, ачааллын үед ч дулаан, хөргөлт, цахилгааны тэнцвэрийг хангаж ажилладаг мэргэжлийн ур чадварыг тань үнэлж байна.', btn: '3-р цэг рүү →', badge: '⚡ Эрчим хүч, дулааны хэсэг', cam: [-1.0, 14.5], side: -1.55 },
         { tag: '3-Р ЦЭГ — ТЕХНИК ШИНЭЧЛЭЛ', title: 'Ирээдүйн 35 жилийн хурд', text: 'Шинэ технологи, аюулгүй ажиллагааны соёлыг нэвтрүүлж, Хүнс Комплексийн хөгжлийг урагшлуулдаг та бүхэнд баярлалаа.', btn: 'Талархлын талбай руу →', badge: '📐 Техник хяналт төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
       ]
+    },
+    finance: {
+      label: 'Санхүүгийн алба', suit: 0x047857, hat: 0xfde047,
+      steps: [
+        { tag: 'ТАЛАРХЛЫН БАЯР — САНХҮҮГИЙН АЛБА', title: 'Тогтвортой өсөлтийн тооцоолол', text: 'Үйлдвэрлэлийн төлөвлөлт, төсөв, санхүүгийн сахилга батыг өдөр бүр нягтлан хадгалдаг санхүүгийн албаныхандаа чин сэтгэлийн талархал хүргэе.', btn: '1-р цэг рүү →', badge: '💼 Санхүүгийн баг угтаж байна', cam: [0, 29], side: -1.55 },
+        { tag: '1-Р ЦЭГ — ӨРТӨГ, ТӨСӨВЛӨЛТ', title: 'Үнэ цэнийг бодитоор хэмжих нь', text: 'Түүхий эд, урсгал зардлын нарийн тооцоо нь бүтээгдэхүүн бүрийн чанар, өрсөлдөх чадварыг хамгаалдаг.', btn: '2-р цэг рүү →', badge: '📊 Өртөг, төсөвлөлтийн хэсэг', cam: [1.1, 22], side: 1.55 },
+        { tag: '2-Р ЦЭГ — НЯГТЛАН БОДОХ БҮРТГЭЛ', title: 'Итгэлцэл, ил тод байдал', text: 'Түншүүд, татвар, хууль эрх зүйн зохицуулалтын бүх тайлан бүртгэлийг цаг алдалгүй цэгцэлдэг та бүхний нямбай хөдөлмөр үнэтэй.', btn: '3-р цэг рүү →', badge: '🧾 Бүртгэл, тайлангийн хэсэг', cam: [-1.0, 14.5], side: -1.55 },
+        { tag: '3-Р ЦЭГ — САНХҮҮГИЙН УДИРДЛАГА', title: '35 жилийн суурь, шинэ эрин', text: 'Хүнс Комплекс ХХК-ийн урт хугацааны хөрөнгө оруулалт, хөгжлийн бодлогыг найдвартай түшиглэж яваа та бүхэнд баярлалаа.', btn: 'Талархлын талбай руу →', badge: '📈 Санхүүгийн хяналт төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
+      ]
     }
   };
 
@@ -166,9 +177,10 @@
       + '<button type="button" class="nbtn" data-start="production">🏭 Үйлдвэрлэл</button>'
       + '<button type="button" class="nbtn" data-start="quality">🔬 Чанар</button>'
       + '<button type="button" class="nbtn" data-start="engineering">🛠️ Инженер техник</button>'
+      + '<button type="button" class="nbtn" data-start="finance">💼 Санхүү</button>'
       + '</div></div>';
 
-    ['production', 'quality', 'engineering'].forEach(function (key) {
+    TRACK_KEYS.forEach(function (key) {
       TRACKS[key].steps.forEach(function (st, i) {
         var active = state.mode === 'tour' && state.track === key && state.idx === i;
         html += '<div class="card ' + (active ? 'on' : '') + '">'
@@ -183,11 +195,11 @@
     });
 
     html += '<div class="card ' + (state.mode === 'finale' ? 'on' : '') + '">'
-      + '<div class="tag">🙏 ТАЛАРХЛЫН БАЯР • 2027 • 35 ЖИЛ</div>'
+      + '<div class="tag">🙏 ХҮНС КОМПЛЕКС ХХК-ИЙН АЖИЛЧИД • 2027 • 35 ЖИЛ</div>'
       + '<h1>Чин сэтгэлийн талархал хүргэе!</h1>'
-      + '<p>Эрхэм хамт олон, малчид, хоршоод болон хууль, татварын зөвлөх түншүүд та бүхэндээ чин сэтгэлийн талархлын баярын урилга илэрхийлье. <b>2027 онд Хүнс Комплекс ХХК-ийн маань 35 жилийн ой тохиож байна.</b></p>'
+      + '<p>Хүнс Комплекс ХХК-ийн эрхэм ажилчид, хамт олон (үйлдвэрлэл, чанар, инженер техник, <b>санхүүгийн алба</b>), малчид, хоршоод болон зөвлөх түншүүд та бүхэндээ чин сэтгэлийн талархлын баярын урилга илэрхийлье. <b>2027 онд компанийн маань 35 жилийн ой тохиож байна.</b></p>'
       + '<div class="grid">'
-      + '<div class="box"><b>📅 Талархлын баярын уулзалт:</b>• Огноо: 2026.12.28<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө</div>'
+      + '<div class="box"><b>📅 Талархлын баярын уулзалт:</b>• Огноо: 2026.12.28<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө<br>• Оролцох баг: Үйлдвэрлэл, Чанар, Инженер техник, Санхүүгийн алба</div>'
       + '<div class="box"><b>👔 Дресс код:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div>'
       + '</div>'
       + '<div class="wish">✨ Хамтын хөдөлмөр, итгэлцэлд тань баярлалаа — 2027 онд эрүүл энх, амжилт бүтээлээр дүүрэн байцгаая! ✨</div>'
@@ -204,7 +216,7 @@
   function updateHud() {
     var hint = document.getElementById('hint'), trackPill = document.getElementById('trackPill'), badge = document.getElementById('wbadge');
     if (state.mode === 'home') {
-      hint.textContent = 'Эхлэл'; trackPill.textContent = '3 алба';
+      hint.textContent = 'Эхлэл'; trackPill.textContent = '4 алба';
       badge.textContent = '👋 Талархлын баярын аяллаа эхлүүлэхийн тулд албаа сонгоорой';
       targetX = 0; targetZ = 34; workerSide = 1.55; isFinale = false;
     } else if (state.mode === 'tour') {
@@ -215,7 +227,7 @@
       applyWorkerColor(tr.suit, tr.hat);
     } else {
       hint.textContent = 'Талархлын баяр'; trackPill.textContent = '2027 · 35 жил';
-      badge.textContent = '🙏 Талархлын баяр — 2027';
+      badge.textContent = '🙏 Хүнс Комплекс ХХК-ийн ажилчид — 2027';
       targetX = 0; targetZ = 2.6; workerSide = -1.65; isFinale = true;
       applyWorkerColor(0x991b1b, 0xfde047);
       launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
