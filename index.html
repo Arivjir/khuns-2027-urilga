@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ХҮНС КОМПЛЕКС ХХК — Талархлын баяр 2027</title>
 <meta property="og:title" content="ХҮНС КОМПЛЕКС ХХК — Талархлын баяр 2027">
-<meta property="og:description" content="Хамт олон, түншүүд, нийлүүлэгчдэд зориулсан талархлын баярын урилга ба 35 жилийн ойн мэндчилгээ.">
+<meta property="og:description" content="Хүнс Комплекс ХХК-ийн ажилчид, хамт олонд зориулсан талархлын баярын урилга ба 35 жилийн ойн мэндчилгээ.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -87,7 +87,8 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; text-align: left; }
   .box { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.5; }
   .box b { color: #fde047; display: block; margin-bottom: 2px; }
-  .wish { background: rgba(225, 29, 72, 0.42); border: 1px solid #fbbf24; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 700; color: #fef08a; margin: 8px 0 12px; }
+  .box-greeting { color: #fde68a; font-style: italic; margin-top: 5px; display: block; }
+  .wish { background: rgba(225, 29, 72, 0.42); border: 1px solid #fbbf24; border-radius: 10px; padding: 10px 12px; font-size: 12.2px; font-weight: 600; color: #fef08a; margin: 8px 0 12px; line-height: 1.55; }
   @media (max-width: 640px) { .choices, .grid { grid-template-columns: 1fr; } .card { padding: 15px; } }
 </style>
 </head>
@@ -113,7 +114,7 @@
 
 <div class="stage" id="stage"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cloudflare.com"></script>
 <script>
   function checkLogos() {
     var imgs = document.querySelectorAll('#logoWrap img'), visible = 0;
@@ -132,7 +133,7 @@
         { tag: 'ТАЛАРХЛЫН БАЯР — ҮЙЛДВЭРЛЭЛ', title: 'Бидний бүтээдэг амт, бидний хамтын хөдөлмөр', text: 'Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү талархлын баярын урилга бол үйлдвэрлэлийн хамт олондоо зориулсан чин сэтгэлийн хүндэтгэл юм.', btn: '1-р цэг рүү →', badge: '🏭 Үйлдвэрлэлийн баг угтаж байна', cam: [0, 29], side: -1.55 },
         { tag: '1-Р ЦЭГ — ҮЙЛДВЭРИЙН ХЭСЭГ', title: 'Бүтээлийн эхлэл та бүхнээс', text: 'Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.', btn: '2-р цэг рүү →', badge: '📦 Түүхий эд, бэлтгэлийн хэсэг', cam: [1.1, 22], side: 1.55 },
         { tag: '2-Р ЦЭГ — БОЛОВСРУУЛАЛТЫН ЦЕХ', title: 'Амтыг бүтээх ур чадвар', text: 'Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог.', btn: '3-р цэг рүү →', badge: '⚙️ Боловсруулах цех урагш урьж байна', cam: [-1.0, 14.5], side: -1.55 },
-        { tag: '3-Р ЦЭГ — САВЛАХ ХЭСЭГ', title: 'Хэрэглэгчид хүрэх сүүлийн алхам', text: 'Бүтээгдэхүүн бүрийг савлаж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.', btn: 'Талархлын талбай руу →', badge: '🎁 Савлах хэсэг төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
+        { tag: '3-Р ЦЭГ — САВЛАХ ХЭСЭГ', title: 'Хэрэглэгчид хүрэх сүүлийн алхам', text: 'Бүтээгдэхүүн бүрийг савлаж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '🎁 Савлах хэсэг төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
       ]
     },
     quality: {
@@ -141,7 +142,7 @@
         { tag: 'ТАЛАРХЛЫН БАЯР — ЧАНАРЫН АЛБА', title: 'Чанарын ард байдаг хариуцлага', text: 'Сайн бүтээгдэхүүн зөвхөн үйлдвэрлэлээр бүтдэггүй. Ариун цэвэр, эрүүл ахуй, хяналтын төлөө өдөр бүр ажилладаг та бүхэндээ зориулан энэхүү талархлын баярын аяллыг бэлтгэлээ.', btn: '1-р цэг рүү →', badge: '🔬 Чанарын баг угтаж байна', cam: [0, 29], side: -1.55 },
         { tag: '1-Р ЦЭГ — ХЯНАЛТЫН ПОСТ', title: 'Чанарыг баталгаажуулах нүд', text: 'Бүтээгдэхүүн бүрийн аюулгүй байдлыг анхааралтай хянаж, стандарт шаардлагыг мөрдүүлэх нь та бүхний чухал үүрэг.', btn: '2-р цэг рүү →', badge: '🛡️ Хяналтын пост дараагийн цэг рүү', cam: [1.1, 22], side: 1.55 },
         { tag: '2-Р ЦЭГ — ЭРҮҮЛ АХУЙН ХЭСЭГ', title: 'Цэвэр орчин, найдвартай үйлдвэрлэл', text: 'Үйлдвэрлэлийн орчин, тоног төхөөрөмжийн цэвэр байдлыг хангах өдөр тутмын хөдөлмөр тань үйлдвэрлэлийн найдвартай ажиллагааны үндэс юм.', btn: '3-р цэг рүү →', badge: '🧼 Эрүүл ахуйн хэсэг урагш урьж байна', cam: [-1.0, 14.5], side: -1.55 },
-        { tag: '3-Р ЦЭГ — ШАЛГАЛТЫН ХЭСЭГ', title: 'Жижиг зүйл бүрт анхаарах нь', text: 'Бүтээгдэхүүний буцаалт, шалгалт бүрд нямбай хандаж, чанарыг сайжруулахад хувь нэмрээ оруулдаг та бүхний хөдөлмөр үнэтэй.', btn: 'Талархлын талбай руу →', badge: '✅ Шалгалтын хэсэг төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
+        { tag: '3-Р ЦЭГ — ШАЛГАЛТЫН ХЭСЭГ', title: 'Жижиг зүйл бүрт анхаарах нь', text: 'Бүтээгдэхүүний буцаалт, шалгалт бүрд нямбай хандаж, чанарыг сайжруулахад хувь нэмрээ оруулдаг та бүхний хөдөлмөр үнэтэй.', btn: 'Талархлын урилга руу →', badge: '✅ Шалгалтын хэсэг төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
       ]
     },
     engineering: {
@@ -150,7 +151,7 @@
         { tag: 'ТАЛАРХЛЫН БАЯР — ИНЖЕНЕР ТЕХНИК', title: 'Тасралтгүй ажиллагааны тулгуур', text: 'Тоног төхөөрөмж, эрчим хүч, дулаан, автоматжуулалтын найдвартай байдлыг өдөр бүр хадгалдаг инженер техникийн багтаа талархъя.', btn: '1-р цэг рүү →', badge: '🛠️ Инженер техникийн баг угтаж байна', cam: [0, 29], side: -1.55 },
         { tag: '1-Р ЦЭГ — ТОНОГ ТӨХӨӨРӨМЖ', title: 'Нарийвчлал ба урьдчилан сэргийлэлт', text: 'Шугамын зогсолтгүй ажиллагаа, засвар үйлчилгээний цаг алдалгүй гүйцэтгэл нь үйлдвэрлэлийн хэмнэлийг тогтвортой байлгадаг.', btn: '2-р цэг рүү →', badge: '⚙️ Засвар, үйлчилгээний хэсэг', cam: [1.1, 22], side: 1.55 },
         { tag: '2-Р ЦЭГ — ЭРЧИМ ХҮЧ, ДУЛААН', title: 'Хүчдэлийн ард байдаг ухаан', text: 'Хүйтэн жавар, ачааллын үед ч дулаан, хөргөлт, цахилгааны тэнцвэрийг хангаж ажилладаг мэргэжлийн ур чадварыг тань үнэлж байна.', btn: '3-р цэг рүү →', badge: '⚡ Эрчим хүч, дулааны хэсэг', cam: [-1.0, 14.5], side: -1.55 },
-        { tag: '3-Р ЦЭГ — ТЕХНИК ШИНЭЧЛЭЛ', title: 'Ирээдүйн 35 жилийн хурд', text: 'Шинэ технологи, аюулгүй ажиллагааны соёлыг нэвтрүүлж, Хүнс Комплексийн хөгжлийг урагшлуулдаг та бүхэнд баярлалаа.', btn: 'Талархлын талбай руу →', badge: '📐 Техник хяналт төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
+        { tag: '3-Р ЦЭГ — ТЕХНИК ШИНЭЧЛЭЛ', title: 'Ирээдүйн 35 жилийн хурд', text: 'Шинэ технологи, аюулгүй ажиллагааны соёлыг нэвтрүүлж, Хүнс Комплексийн хөгжлийг урагшлуулдаг та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '📐 Техник хяналт төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
       ]
     },
     finance: {
@@ -158,8 +159,8 @@
       steps: [
         { tag: 'ТАЛАРХЛЫН БАЯР — САНХҮҮГИЙН АЛБА', title: 'Тогтвортой өсөлтийн тооцоолол', text: 'Үйлдвэрлэлийн төлөвлөлт, төсөв, санхүүгийн сахилга батыг өдөр бүр нягтлан хадгалдаг санхүүгийн албаныхандаа чин сэтгэлийн талархал хүргэе.', btn: '1-р цэг рүү →', badge: '💼 Санхүүгийн баг угтаж байна', cam: [0, 29], side: -1.55 },
         { tag: '1-Р ЦЭГ — ӨРТӨГ, ТӨСӨВЛӨЛТ', title: 'Үнэ цэнийг бодитоор хэмжих нь', text: 'Түүхий эд, урсгал зардлын нарийн тооцоо нь бүтээгдэхүүн бүрийн чанар, өрсөлдөх чадварыг хамгаалдаг.', btn: '2-р цэг рүү →', badge: '📊 Өртөг, төсөвлөлтийн хэсэг', cam: [1.1, 22], side: 1.55 },
-        { tag: '2-Р ЦЭГ — НЯГТЛАН БОДОХ БҮРТГЭЛ', title: 'Итгэлцэл, ил тод байдал', text: 'Түншүүд, татвар, хууль эрх зүйн зохицуулалтын бүх тайлан бүртгэлийг цаг алдалгүй цэгцэлдэг та бүхний нямбай хөдөлмөр үнэтэй.', btn: '3-р цэг рүү →', badge: '🧾 Бүртгэл, тайлангийн хэсэг', cam: [-1.0, 14.5], side: -1.55 },
-        { tag: '3-Р ЦЭГ — САНХҮҮГИЙН УДИРДЛАГА', title: '35 жилийн суурь, шинэ эрин', text: 'Хүнс Комплекс ХХК-ийн урт хугацааны хөрөнгө оруулалт, хөгжлийн бодлогыг найдвартай түшиглэж яваа та бүхэнд баярлалаа.', btn: 'Талархлын талбай руу →', badge: '📈 Санхүүгийн хяналт төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
+        { tag: '2-Р ЦЭГ — НЯГТЛАН БОДОХ БҮРТГЭЛ', title: 'Итгэлцэл, ил тод байдал', text: 'Татвар, хууль эрх зүйн зохицуулалтын бүх тайлан бүртгэлийг цаг алдалгүй цэгцэлдэг та бүхний нямбай хөдөлмөр үнэтэй.', btn: '3-р цэг рүү →', badge: '🧾 Бүртгэл, тайлангийн хэсэг', cam: [-1.0, 14.5], side: -1.55 },
+        { tag: '3-Р ЦЭГ — САНХҮҮГИЙН УДИРДЛАГА', title: '35 жилийн суурь, шинэ эрин', text: 'Хүнс Комплекс ХХК-ийн урт хугацааны хөрөнгө оруулалт, хөгжлийн бодлогыг найдвартай түшиглэж яваа та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '📈 Санхүүгийн хяналт төгсгөл рүү хүргэлээ', cam: [0.6, 7.5], side: 1.55 }
       ]
     }
   };
@@ -172,7 +173,7 @@
     var html = '<div class="card ' + (state.mode === 'home' ? 'on' : '') + '">'
       + '<div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН БАЯР 2027 ✨</div>'
       + '<h1>Талархлын баярын аяллаа аль албаар эхлүүлэх вэ?</h1>'
-      + '<p>Цастай ой, бүтээгдэхүүний тавцан бүхий замд хамт олон, түншүүддээ зориулсан талархлын баярын урилгаар аялаарай.</p>'
+      + '<p>Цастай ой, бүтээгдэхүүний тавцан бүхий замд Хүнс Комплекс ХХК-ийн ажилчид, хамт олондоо зориулсан талархлын баярын урилгаар аялаарай.</p>'
       + '<div class="choices">'
       + '<button type="button" class="nbtn" data-start="production">🏭 Үйлдвэрлэл</button>'
       + '<button type="button" class="nbtn" data-start="quality">🔬 Чанар</button>'
@@ -194,17 +195,19 @@
       });
     });
 
+    var currentDept = TRACKS[state.track] ? TRACKS[state.track].label : 'Хамт олон';
+
     html += '<div class="card ' + (state.mode === 'finale' ? 'on' : '') + '">'
-      + '<div class="tag">🙏 ХҮНС КОМПЛЕКС ХХК-ИЙН АЖИЛЧИД • 2027 • 35 ЖИЛ</div>'
+      + '<div class="tag">🙏 ХҮНС КОМПЛЕКС ХХК • 2027 • 35 ЖИЛИЙН ОЙ</div>'
       + '<h1>Чин сэтгэлийн талархал хүргэе!</h1>'
-      + '<p>Хүнс Комплекс ХХК-ийн эрхэм ажилчид, хамт олон (үйлдвэрлэл, чанар, инженер техник, <b>санхүүгийн алба</b>), малчид, хоршоод болон зөвлөх түншүүд та бүхэндээ чин сэтгэлийн талархлын баярын урилга илэрхийлье. <b>2027 онд компанийн маань 35 жилийн ой тохиож байна.</b></p>'
+      + '<p><b>' + currentDept + '</b>-ийн эрхэм хүндэт таныг Хүнс Комплекс ХХК-ийн хамт олны Талархлын баярын хүндэтгэлийн уулзалтад хүрэлцэн ирэхийг урьж байна. <b>2027 онд компанийн маань түүхт 35 жилийн ой тохиож байна.</b></p>'
       + '<div class="grid">'
-      + '<div class="box"><b>📅 Талархлын баярын уулзалт:</b>• Огноо: 2026.12.28<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө<br>• Оролцох баг: Үйлдвэрлэл, Чанар, Инженер техник, Санхүүгийн алба</div>'
+      + '<div class="box"><b>📅 Талархлын баярын уулзалт:</b>• Огноо: 2026.12.28<br>• Цаг: 14:00 (I), 16:00 (II)<br>• Байршил: Шинэ үйлдвэр, Сургалтын өрөө<span class="box-greeting">“Хамтын хөдөлмөрийн гэрэл гэгээг хуваалцах тэр үдэш таны инээмсэглэл хамгийн том чимэг байх болно.”</span></div>'
       + '<div class="box"><b>👔 Дресс код:</b>• Эрэгтэй: Gentleman<br>• Эмэгтэй: Хамгийн үзэсгэлэнтэй төрх</div>'
       + '</div>'
-      + '<div class="wish">✨ Хамтын хөдөлмөр, итгэлцэлд тань баярлалаа — 2027 онд эрүүл энх, амжилт бүтээлээр дүүрэн байцгаая! ✨</div>'
+      + '<div class="wish">✨ Гучин таван жилийн бахархалт түүхийн шинэ хуудас эргэх энэ торгон мөчид хүн бүр зүрх сэтгэлийнхээ хамгийн гэгээн, нандин хүслийг шивнэн тээж ирээрэй — Угтан золгох 2027 онд тэрхүү хүсэл мөрөөдөл тань биелж, эрүүл энх, амжилт бүтээлийн дээдээр бялхах болтугай! ✨</div>'
       + '<div class="actions">'
-      + '<button type="button" class="gbtn" data-home="1">Алба сонгох</button>'
+      + '<button type="button" class="gbtn" data-home="1">Алба солих</button>'
       + '<button type="button" class="nbtn" data-replay="1">↻ Дахин аялах</button>'
       + '</div></div>';
 
@@ -226,8 +229,8 @@
       targetX = st.cam[0]; targetZ = st.cam[1]; workerSide = st.side; isFinale = false;
       applyWorkerColor(tr.suit, tr.hat);
     } else {
-      hint.textContent = 'Талархлын баяр'; trackPill.textContent = '2027 · 35 жил';
-      badge.textContent = '🙏 Хүнс Комплекс ХХК-ийн ажилчид — 2027';
+      hint.textContent = 'Талархлын урилга'; trackPill.textContent = TRACKS[state.track].label;
+      badge.textContent = '🙏 Хүнс Комплекс ХХК — 2027 · 35 жил';
       targetX = 0; targetZ = 2.6; workerSide = -1.65; isFinale = true;
       applyWorkerColor(0x991b1b, 0xfde047);
       launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
@@ -417,317 +420,315 @@
     grad.addColorStop(1, 'rgba(255,241,242,0)');
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(64, 64, 60, 0, Math.PI * 2); ctx.fill();
-
-    ctx.save();
-    ctx.translate(64, 64);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-    ctx.lineWidth = 3.2;
-    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3;
     for (var i = 0; i < 6; i++) {
-      ctx.rotate(Math.PI / 3);
+      var a = (i * Math.PI) / 3;
       ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(0, -48);
-      ctx.moveTo(0, -18); ctx.lineTo(-11, -29);
-      ctx.moveTo(0, -18); ctx.lineTo(11, -29);
-      ctx.moveTo(0, -33); ctx.lineTo(-8, -41);
-      ctx.moveTo(0, -33); ctx.lineTo(8, -41);
+      ctx.moveTo(64, 64);
+      ctx.lineTo(64 + Math.cos(a) * 42, 64 + Math.sin(a) * 42);
       ctx.stroke();
     }
-    ctx.restore();
-    var tex = new THREE.CanvasTexture(c);
-    tex.needsUpdate = true;
-    return tex;
+    return new THREE.CanvasTexture(c);
   }
 
-  try {
-    if (typeof THREE !== 'undefined') {
-      var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x160208);
-      scene.fog = new THREE.FogExp2(0x2b0410, 0.016);
-      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
-      camera.position.set(0, 2.5, 34);
+  function init3D() {
+    if (typeof THREE === 'undefined') return false;
+    try {
+      var container = document.getElementById('webgl');
       var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      document.getElementById('webgl').appendChild(renderer.domElement);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      container.appendChild(renderer.domElement);
 
-      scene.add(new THREE.HemisphereLight(0xffe4e6, 0x3b0712, 1.45));
-      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.55); dirLight.position.set(12, 22, 16); scene.add(dirLight);
-      var redRimLight = new THREE.PointLight(0xf43f5e, 2.4, 24); redRimLight.position.set(-4, 5.5, 6); scene.add(redRimLight);
-      var warmFill = new THREE.PointLight(0xf59e0b, 1.8, 28); warmFill.position.set(0, 4.5, -10); scene.add(warmFill);
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1b030a);
+      scene.fog = new THREE.FogExp2(0x260510, 0.024);
 
-      var groundGeo = new THREE.PlaneGeometry(150, 150, 40, 40);
-      var gPos = groundGeo.attributes.position;
-      for (var gi = 0; gi < gPos.count; gi++) {
-        var gx = gPos.getX(gi), gz = gPos.getZ(gi);
-        if (Math.abs(gx) > 3.2) gPos.setY(gi, Math.sin(gx * 0.25) * Math.cos(gz * 0.2) * 0.42 + 0.18);
-      }
-      groundGeo.computeVertexNormals();
-      var ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.78 }));
-      ground.rotation.x = -Math.PI / 2; scene.add(ground);
+      var camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(0, 3.2, 39);
 
-      var road = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 86), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.45 }));
-      road.rotation.x = -Math.PI / 2; road.position.set(0, 0.03, 10); scene.add(road);
+      // Lights
+      scene.add(new THREE.HemisphereLight(0xffedd5, 0x3b0710, 0.95));
+      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.3);
+      dirLight.position.set(8, 16, 12);
+      scene.add(dirLight);
+      var rimLight = new THREE.PointLight(0xf43f5e, 1.8, 45);
+      rimLight.position.set(-6, 7, 15);
+      scene.add(rimLight);
 
-      var goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.52, roughness: 0.22, metalness: 0.86 });
-      var crimsonGlossMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x881337, emissiveIntensity: 0.35, roughness: 0.16, metalness: 0.72 });
-      var rubyGlossMat = new THREE.MeshStandardMaterial({ color: 0xbe123c, emissive: 0x4c0519, emissiveIntensity: 0.3, roughness: 0.18, metalness: 0.78 });
-      [-2.2, 2.2].forEach(function (x) { var tr = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 86), goldMat); tr.position.set(x, 0.05, 10); scene.add(tr); });
+      // Snowy ground & Golden Path
+      var ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(120, 120),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      scene.add(ground);
 
-      function createBauble(radius, mat) {
-        var bGroup = new THREE.Group();
-        var sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 18, 18), mat || crimsonGlossMat);
-        bGroup.add(sphere);
-        var cap = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.28, radius * 0.34, radius * 0.32, 10), goldMat);
-        cap.position.y = radius * 0.96;
-        bGroup.add(cap);
-        var ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.14, radius * 0.04, 6, 12), goldMat);
-        ring.position.y = radius * 1.18;
-        bGroup.add(ring);
-        return bGroup;
-      }
+      var pathMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.8, 52),
+        new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.45, metalness: 0.2 })
+      );
+      pathMesh.rotation.x = -Math.PI / 2;
+      pathMesh.position.set(0, 0.02, 16);
+      scene.add(pathMesh);
 
-      var ornaments = [], garlandBulbs = [], hangingBaubles = [];
-      for (var lz = -10; lz <= 32; lz += 6.5) {
-        [-2.75, 2.75].forEach(function (lx, sideIdx) {
-          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 3.6, 8), new THREE.MeshStandardMaterial({ color: 0x2b040a, metalness: 0.7, roughness: 0.3 }));
-          pole.position.set(lx, 1.8, lz); scene.add(pole);
-          var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-          lamp.position.set(lx, 3.65, lz); scene.add(lamp);
-          garlandBulbs.push({ mesh: lamp, phase: lz * 0.5 + sideIdx });
-
-          var bauble = createBauble(0.24, (Math.abs(lz) + sideIdx) % 2 === 0 ? crimsonGlossMat : rubyGlossMat);
-          bauble.position.set(lx + (sideIdx === 0 ? 0.26 : -0.26), 3.05, lz);
-          scene.add(bauble);
-          hangingBaubles.push({ mesh: bauble, phase: lz * 0.4 + sideIdx });
-        });
-      }
-
-      function addOrganicTree(x, z, scale, seed) {
-        var g = new THREE.Group();
-        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.26, 1.1, 7), new THREE.MeshStandardMaterial({ color: 0x3b1d0e, roughness: 0.9 }));
-        trunk.position.y = 0.55; g.add(trunk);
-        var tiers = [{ y: 1.35, r: 1.35, h: 1.5 }, { y: 2.15, r: 1.08, h: 1.35 }, { y: 2.85, r: 0.8, h: 1.15 }, { y: 3.45, r: 0.5, h: 0.9 }];
-        tiers.forEach(function (t, idx) {
-          var leaf = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 9), new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0x064e3b : 0x065f46, roughness: 0.72 }));
-          leaf.position.y = t.y; leaf.rotation.z = Math.sin(seed + idx) * 0.04; g.add(leaf);
-          var snowCap = new THREE.Mesh(new THREE.ConeGeometry(t.r * 0.62, t.h * 0.35, 9), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 }));
-          snowCap.position.y = t.y + t.h * 0.25; g.add(snowCap);
-          for (var b = 0; b < 4; b++) {
-            var ang = seed + idx * 1.4 + b * 1.57;
-            var isRedBauble = (idx + b) % 2 === 0;
-            var bulb = isRedBauble
-              ? createBauble(0.145, b % 2 === 0 ? crimsonGlossMat : rubyGlossMat)
-              : new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-            bulb.position.set(Math.cos(ang) * t.r * 0.76, t.y - 0.22, Math.sin(ang) * t.r * 0.76);
-            g.add(bulb); ornaments.push({ mesh: bulb, phase: seed + b, isRed: isRedBauble });
-          }
-        });
-        var star = new THREE.Mesh(new THREE.OctahedronGeometry(0.25, 0), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-        star.position.y = 4.08; g.add(star);
-        g.position.set(x, 0, z); g.rotation.y = seed; g.scale.setScalar(scale); scene.add(g);
-      }
-      for (var z = -12; z <= 34; z += 4.6) {
-        addOrganicTree(-4.9 - (Math.abs(z) % 2) * 1.4, z + 1.2, 0.85 + ((Math.abs(z * 13) % 7) * 0.08), z * 0.7);
-        addOrganicTree(4.9 + (Math.abs(z) % 3) * 1.2, z + 1.8, 0.82 + ((Math.abs(z * 17) % 7) * 0.08), z * 1.1);
-      }
-
-      var showcases = [];
-      function addProductShowcase(x, z, label, accent, shapeType) {
-        var g = new THREE.Group(); g.position.set(x, 0, z);
-        var ped = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.45, 18), new THREE.MeshStandardMaterial({ color: 0x4c0519, roughness: 0.38 }));
-        ped.position.y = 0.22; g.add(ped);
-        var ring = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.055, 10, 24), goldMat);
-        ring.rotation.x = Math.PI / 2; ring.position.y = 0.45; g.add(ring);
-        var itemGroup = new THREE.Group(); itemGroup.position.y = 0.92;
-        if (shapeType === 'sausage') {
-          for (var k = -1; k <= 1; k++) {
-            var link = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.92, 12), new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.32 }));
-            link.rotation.z = Math.PI / 2; link.position.set(0, k * 0.24, 0); itemGroup.add(link);
-          }
-        } else {
-          var box = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.56, 0.54), new THREE.MeshStandardMaterial({ map: makeProductTexture(label, accent), roughness: 0.38 }));
-          itemGroup.add(box);
-        }
-        g.add(itemGroup); scene.add(g); showcases.push(itemGroup);
-      }
-      addProductShowcase(-3.35, 22, 'ХИЭМ', '#991b1b', 'sausage');
-      addProductShowcase(3.35, 15, 'ЛААЗАН МАХ', '#b45309', 'box');
-      addProductShowcase(-3.35, 8, 'ЗАЙДАС', '#881337', 'sausage');
-      addProductShowcase(3.35, 2, 'БЭЛГИЙН БАГЦ', '#9f1239', 'box');
-
-      var factory = new THREE.Group(); factory.position.set(0, 0, -14);
-      var wall = new THREE.Mesh(new THREE.BoxGeometry(8.6, 5.4, 5.4), new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.42 }));
-      wall.position.y = 2.7; factory.add(wall);
-      var roof = new THREE.Mesh(new THREE.BoxGeometry(9.1, 0.35, 5.9), new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.38 }));
-      roof.position.y = 5.55; factory.add(roof);
-      [-2.7, -0.9, 0.9, 2.7].forEach(function (wx) {
-        var win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.15), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
-        win.position.set(wx, 2.35, 2.72); factory.add(win);
+      var trimGeo = new THREE.BoxGeometry(0.14, 0.08, 52);
+      var trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.4, metalness: 0.8, roughness: 0.2 });
+      [-1.95, 1.95].forEach(function (xPos) {
+        var trim = new THREE.Mesh(trimGeo, trimMat);
+        trim.position.set(xPos, 0.04, 16);
+        scene.add(trim);
       });
-      var signCanvas = document.createElement('canvas'); signCanvas.width = 512; signCanvas.height = 96;
-      var sctx = signCanvas.getContext('2d');
-      sctx.fillStyle = '#2b040a'; sctx.fillRect(0, 0, 512, 96); sctx.strokeStyle = '#fbbf24'; sctx.lineWidth = 8; sctx.strokeRect(4, 4, 504, 88);
-      sctx.fillStyle = '#fde047'; sctx.font = 'bold 34px sans-serif'; sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
-      sctx.fillText('ХҮНС КОМПЛЕКС ХХК', 256, 50);
-      var sign = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.05, 0.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) }));
-      sign.position.set(0, 4.65, 2.8); factory.add(sign);
-      var steamPuffs = [];
-      for (var sp = 0; sp < 14; sp++) {
-        var puff = new THREE.Mesh(new THREE.SphereGeometry(0.36 + (sp % 3) * 0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffe4e6, transparent: true, opacity: 0.3 }));
-        puff.position.set((sp % 2 === 0 ? -2.2 : 2.2), 6.2 + sp * 0.45, -0.8);
-        factory.add(puff); steamPuffs.push({ mesh: puff, baseY: 6.2, phase: sp * 0.7 });
-      }
-      scene.add(factory);
 
-      var workerGroup = new THREE.Group();
-      workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.38 });
-      workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.28 });
-      var body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.32, 0.95, 12), workerSuitMat); body.position.y = 0.95; workerGroup.add(body);
-      var head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfed7aa })); head.position.y = 1.65; workerGroup.add(head);
-      var hat = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), workerHatMat); hat.position.y = 1.72; workerGroup.add(hat);
-      var armPivot = new THREE.Group(); armPivot.position.set(0, 1.32, 0);
-      var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.65, 8), workerSuitMat); arm.position.y = -0.25; armPivot.add(arm);
-      workerGroup.add(armPivot); workerGroup.position.set(1.55, 0, 29); scene.add(workerGroup);
+      // Pine trees along the road
+      var trunkMat = new THREE.MeshStandardMaterial({ color: 0x451a03 });
+      var leafMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.7 });
+      var snowCapMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
 
-      var snowTex = makeSnowflakeTexture();
-      var snowCount = 680, snowPos = new Float32Array(snowCount * 3), snowMeta = [];
-      for (var i = 0; i < snowCount; i++) {
-        snowPos[i * 3] = (Math.random() - 0.5) * 52;
-        snowPos[i * 3 + 1] = Math.random() * 21;
-        snowPos[i * 3 + 2] = -22 + Math.random() * 64;
-        snowMeta.push({ speed: 0.022 + Math.random() * 0.032, drift: 0.4 + Math.random() * 0.9, phase: Math.random() * Math.PI * 2 });
-      }
-      var snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-      var snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({
-        map: snowTex, color: 0xffffff, size: 0.42, transparent: true, opacity: 0.94,
-        depthWrite: false, alphaTest: 0.02, blending: THREE.AdditiveBlending
-      }));
-      scene.add(snow);
-
-      var nearSnowCount = 160, nearSnowPos = new Float32Array(nearSnowCount * 3), nearSnowMeta = [];
-      for (var ni = 0; ni < nearSnowCount; ni++) {
-        nearSnowPos[ni * 3] = (Math.random() - 0.5) * 24;
-        nearSnowPos[ni * 3 + 1] = Math.random() * 11;
-        nearSnowPos[ni * 3 + 2] = -6 + Math.random() * 44;
-        nearSnowMeta.push({ speed: 0.035 + Math.random() * 0.04, drift: 0.7 + Math.random() * 1.1, phase: Math.random() * Math.PI * 2 });
-      }
-      var nearSnowGeo = new THREE.BufferGeometry(); nearSnowGeo.setAttribute('position', new THREE.BufferAttribute(nearSnowPos, 3));
-      var nearSnow = new THREE.Points(nearSnowGeo, new THREE.PointsMaterial({
-        map: snowTex, color: 0xfff1f2, size: 0.68, transparent: true, opacity: 0.78,
-        depthWrite: false, alphaTest: 0.02
-      }));
-      scene.add(nearSnow);
-
-      var fwGroups = [];
-      launchFireworkFn = function () {
-        var fx = (Math.random() - 0.5) * 16, fy = 7.2 + Math.random() * 5.2, fz = -14 + (Math.random() - 0.5) * 5;
-        var cols = [0xfde047, 0xff2a55, 0x38bdf8, 0x34d399, 0xffffff], col = cols[Math.floor(Math.random() * cols.length)];
-        var count = 56, pos = new Float32Array(count * 3), vels = [];
-        for (var p = 0; p < count; p++) {
-          pos[p * 3] = fx; pos[p * 3 + 1] = fy; pos[p * 3 + 2] = fz;
-          var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 0.08 + Math.random() * 0.14;
-          vels.push({ x: Math.sin(ph) * Math.cos(th) * sp, y: Math.cos(ph) * sp, z: Math.sin(ph) * Math.sin(th) * sp });
+      function createTree(x, z, scale) {
+        var g = new THREE.Group();
+        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 1.2, 8), trunkMat);
+        trunk.position.y = 0.6;
+        g.add(trunk);
+        for (var i = 0; i < 3; i++) {
+          var r = 1.35 - i * 0.32;
+          var cone = new THREE.Mesh(new THREE.ConeGeometry(r, 1.8, 10), leafMat);
+          cone.position.y = 1.6 + i * 1.05;
+          g.add(cone);
+          var cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.72, 0.65, 10), snowCapMat);
+          cap.position.y = 2.15 + i * 1.05;
+          g.add(cap);
         }
-        var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        var pts = new THREE.Points(g, new THREE.PointsMaterial({ color: col, size: 0.38, transparent: true, opacity: 1 }));
-        pts.userData = { vels: vels, life: 1 }; scene.add(pts); fwGroups.push(pts);
+        g.position.set(x, 0, z);
+        g.scale.setScalar(scale);
+        scene.add(g);
+      }
+
+      for (var z = -6; z <= 38; z += 4.5) {
+        createTree(-4.6 - Math.random() * 4.5, z + (Math.random() - 0.5), 0.85 + Math.random() * 0.5);
+        createTree(4.6 + Math.random() * 4.5, z + (Math.random() - 0.5), 0.85 + Math.random() * 0.5);
+      }
+
+      // Product pedestals along the route
+      var stations = [
+        { z: 29, x: -2.5, label: 'ДЭЭД ЧАНАР', accent: '#991b1b' },
+        { z: 22, x: 2.5, label: 'ШИНЭ ТЕХНОЛОГИ', accent: '#b45309' },
+        { z: 14.5, x: -2.5, label: 'ХАМТЫН ХҮЧ', accent: '#065f46' },
+        { z: 7.5, x: 2.5, label: '35 ЖИЛИЙН ОЙ', accent: '#881337' }
+      ];
+      stations.forEach(function (s) {
+        var ped = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.65, 0.8, 1.3, 16),
+          new THREE.MeshStandardMaterial({ color: 0x991b1b, metalness: 0.4, roughness: 0.3 })
+        );
+        ped.position.set(s.x, 0.65, s.z);
+        scene.add(ped);
+
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.06, 8, 24), trimMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(s.x, 1.3, s.z);
+        scene.add(ring);
+
+        var board = new THREE.Mesh(
+          new THREE.BoxGeometry(1.7, 1.05, 0.12),
+          new THREE.MeshBasicMaterial({ map: makeProductTexture(s.label, s.accent) })
+        );
+        board.position.set(s.x, 2.15, s.z);
+        board.lookAt(0, 2.0, s.z + 5);
+        scene.add(board);
+      });
+
+      // Finale Monument (35 Years Golden Star & Arch)
+      var archGroup = new THREE.Group();
+      archGroup.position.set(0, 0, -2.5);
+      var arch = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.22, 12, 36, Math.PI), trimMat);
+      archGroup.add(arch);
+      var star = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.85, 0),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.85, metalness: 0.9, roughness: 0.1 })
+      );
+      star.position.y = 4.3;
+      archGroup.add(star);
+      scene.add(archGroup);
+
+      // 3D Companion Character (Employee Mascot)
+      var worker = new THREE.Group();
+      workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.5 });
+      workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 });
+      var skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.6 });
+
+      var bodyMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.1, 14), workerSuitMat);
+      bodyMesh.position.y = 0.85;
+      worker.add(bodyMesh);
+
+      var headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), skinMat);
+      headMesh.position.y = 1.72;
+      worker.add(headMesh);
+
+      var hatMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.22, 16), workerHatMat);
+      hatMesh.position.y = 2.0;
+      worker.add(hatMesh);
+
+      var armGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.65, 8);
+      var leftArm = new THREE.Mesh(armGeo, workerSuitMat);
+      leftArm.position.set(-0.48, 1.05, 0);
+      leftArm.rotation.z = 0.35;
+      worker.add(leftArm);
+
+      var rightArm = new THREE.Mesh(armGeo, workerSuitMat);
+      rightArm.position.set(0.48, 1.15, 0);
+      rightArm.rotation.z = -0.65;
+      worker.add(rightArm);
+
+      worker.position.set(1.55, 0, 34);
+      scene.add(worker);
+
+      // Snowfall Particles
+      var snowCount = 750;
+      var snowPos = new Float32Array(snowCount * 3);
+      for (var i = 0; i < snowCount; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * 45;
+        snowPos[i * 3 + 1] = Math.random() * 22;
+        snowPos[i * 3 + 2] = Math.random() * 52 - 8;
+      }
+      var snowGeo = new THREE.BufferGeometry();
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      var snowMat = new THREE.PointsMaterial({
+        size: 0.38, map: makeSnowflakeTexture(), transparent: true, opacity: 0.9, depthWrite: false
+      });
+      var snowPoints = new THREE.Points(snowGeo, snowMat);
+      scene.add(snowPoints);
+
+      // Fireworks System
+      var fireworks = [];
+      launchFireworkFn = function () {
+        var count = 55;
+        var pos = new Float32Array(count * 3);
+        var vel = [];
+        var originX = (Math.random() - 0.5) * 8;
+        var originY = 4.5 + Math.random() * 3.5;
+        var originZ = -3 - Math.random() * 4;
+        for (var i = 0; i < count; i++) {
+          pos[i * 3] = originX; pos[i * 3 + 1] = originY; pos[i * 3 + 2] = originZ;
+          var theta = Math.random() * Math.PI * 2;
+          var phi = Math.acos(2 * Math.random() - 1);
+          var spd = 2.5 + Math.random() * 3.5;
+          vel.push(Math.sin(phi) * Math.cos(theta) * spd, Math.cos(phi) * spd, Math.sin(phi) * Math.sin(theta) * spd);
+        }
+        var geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        var colors = [0xfde047, 0xf43f5e, 0x38bdf8, 0x34d399];
+        var mat = new THREE.PointsMaterial({ color: colors[Math.floor(Math.random() * colors.length)], size: 0.25, transparent: true, opacity: 1 });
+        var pts = new THREE.Points(geo, mat);
+        scene.add(pts);
+        fireworks.push({ pts: pts, vel: vel, life: 1.0 });
       };
 
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
       var clock = new THREE.Clock();
+      var camX = 0, camZ = 39;
+
       function animate() {
         requestAnimationFrame(animate);
-        var t = clock.getElapsedTime();
-        camera.position.z += (targetZ - camera.position.z) * 0.05;
-        camera.position.x += (targetX - camera.position.x) * 0.05;
-        camera.position.y = 2.4 + Math.sin(t * 2) * 0.06;
-        camera.lookAt(0, 2.2, -14);
-        workerGroup.position.z += ((targetZ - 4.4) - workerGroup.position.z) * 0.08;
-        workerGroup.position.x += (workerSide - workerGroup.position.x) * 0.08;
-        workerGroup.position.y = Math.abs(Math.sin(t * 5)) * 0.08;
-        pushPulse *= 0.93; armPivot.rotation.x = -1.1 - pushPulse * 0.9 + Math.sin(t * 6) * 0.25;
-        for (var sc = 0; sc < showcases.length; sc++) { showcases[sc].rotation.y = t * 0.7 + sc; showcases[sc].position.y = 0.92 + Math.sin(t * 2.2 + sc) * 0.06; }
-        for (var o = 0; o < ornaments.length; o++) {
-          var om = ornaments[o];
-          if (om.isRed) {
-            om.mesh.rotation.z = Math.sin(t * 2.2 + om.phase) * 0.14;
-            om.mesh.scale.setScalar(0.95 + 0.08 * Math.sin(t * 2.8 + om.phase));
-          } else {
-            om.mesh.scale.setScalar(0.75 + 0.35 * Math.sin(t * 3 + om.phase));
-          }
-        }
-        for (var hb = 0; hb < hangingBaubles.length; hb++) {
-          hangingBaubles[hb].mesh.rotation.z = Math.sin(t * 2.5 + hangingBaubles[hb].phase) * 0.18;
-        }
-        for (var gb = 0; gb < garlandBulbs.length; gb++) { garlandBulbs[gb].mesh.scale.setScalar(0.82 + 0.28 * Math.sin(t * 4.2 + garlandBulbs[gb].phase)); }
-        for (var sp = 0; sp < steamPuffs.length; sp++) {
-          var stp = steamPuffs[sp], prog = (t * 0.22 + stp.phase) % 1;
-          stp.mesh.position.y = stp.baseY + prog * 4.0; stp.mesh.scale.setScalar(0.7 + prog * 1.45); stp.mesh.material.opacity = (1 - prog) * 0.28;
-        }
-        var arr = snow.geometry.attributes.position.array;
-        for (var i = 0; i < snowCount; i++) {
-          var sm = snowMeta[i];
-          arr[i * 3 + 1] -= sm.speed;
-          arr[i * 3] += Math.sin(t * sm.drift + sm.phase) * 0.018;
-          arr[i * 3 + 2] += Math.cos(t * 0.7 + sm.phase) * 0.008;
-          if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 21;
-        }
-        snow.geometry.attributes.position.needsUpdate = true;
+        var dt = Math.min(clock.getDelta(), 0.05);
+        var t = clock.elapsedTime;
 
-        var narr = nearSnow.geometry.attributes.position.array;
-        for (var ni = 0; ni < nearSnowCount; ni++) {
-          var nm = nearSnowMeta[ni];
-          narr[ni * 3 + 1] -= nm.speed;
-          narr[ni * 3] += Math.sin(t * nm.drift + nm.phase) * 0.026;
-          if (narr[ni * 3 + 1] < 0) narr[ni * 3 + 1] = 11;
+        // Smooth camera movement
+        camX += (targetX - camX) * 0.06;
+        camZ += ((targetZ + 5.2) - camZ) * 0.06;
+        camera.position.set(camX + Math.sin(t * 0.5) * 0.18, 3.05 + Math.sin(t * 0.9) * 0.08, camZ);
+        camera.lookAt(targetX * 0.5, 1.55, targetZ - 3.5);
+
+        // Worker animation
+        worker.position.x += (workerSide - worker.position.x) * 0.08;
+        worker.position.z += (targetZ - worker.position.z) * 0.08;
+        worker.position.y = Math.abs(Math.sin(t * 4.5)) * 0.14 + pushPulse * 0.35;
+        pushPulse *= 0.88;
+        worker.rotation.y = Math.sin(t * 1.5) * 0.25;
+        rightArm.rotation.z = -0.65 + Math.sin(t * 6) * 0.35;
+
+        // Star spin
+        star.rotation.y = t * 1.4;
+        star.rotation.x = Math.sin(t) * 0.2;
+
+        // Snow update
+        var sp = snowGeo.attributes.position.array;
+        for (var i = 0; i < snowCount; i++) {
+          sp[i * 3 + 1] -= dt * 1.65;
+          sp[i * 3] += Math.sin(t + i) * dt * 0.25;
+          if (sp[i * 3 + 1] < 0) sp[i * 3 + 1] = 22;
         }
-        nearSnow.geometry.attributes.position.needsUpdate = true;
-        if (isFinale && Math.random() < 0.09) launchFireworkFn();
-        for (var f = fwGroups.length - 1; f >= 0; f--) {
-          var fw = fwGroups[f]; fw.userData.life -= 0.015;
-          if (fw.userData.life <= 0) { scene.remove(fw); fw.geometry.dispose(); fw.material.dispose(); fwGroups.splice(f, 1); }
-          else {
-            fw.material.opacity = fw.userData.life; var pa = fw.geometry.attributes.position.array;
-            for (var p = 0; p < fw.userData.vels.length; p++) { pa[p * 3] += fw.userData.vels[p].x; pa[p * 3 + 1] += fw.userData.vels[p].y; pa[p * 3 + 2] += fw.userData.vels[p].z; fw.userData.vels[p].y -= 0.002; }
-            fw.geometry.attributes.position.needsUpdate = true;
+        snowGeo.attributes.position.needsUpdate = true;
+
+        // Fireworks update
+        if (isFinale && Math.random() < 0.035) launchFireworkFn();
+        for (var f = fireworks.length - 1; f >= 0; f--) {
+          var fw = fireworks[f];
+          fw.life -= dt * 0.75;
+          if (fw.life <= 0) {
+            scene.remove(fw.pts);
+            fw.pts.geometry.dispose();
+            fw.pts.material.dispose();
+            fireworks.splice(f, 1);
+            continue;
           }
+          fw.pts.material.opacity = fw.life;
+          var arr = fw.pts.geometry.attributes.position.array;
+          for (var j = 0; j < fw.vel.length / 3; j++) {
+            arr[j * 3] += fw.vel[j * 3] * dt;
+            arr[j * 3 + 1] += fw.vel[j * 3 + 1] * dt;
+            arr[j * 3 + 2] += fw.vel[j * 3 + 2] * dt;
+            fw.vel[j * 3 + 1] -= 3.2 * dt;
+          }
+          fw.pts.geometry.attributes.position.needsUpdate = true;
         }
+
         renderer.render(scene, camera);
       }
-      animate();
-      window.addEventListener('resize', function () { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
-      useWebGL = true;
-    }
-  } catch (e) { useWebGL = false; }
 
-  if (!useWebGL) {
-    document.getElementById('webgl').style.display = 'none';
-    var fb = document.getElementById('fallbackCanvas'); fb.style.display = 'block';
-    var ctx = fb.getContext('2d');
-    var flakes = [];
-    for (var k = 0; k < 70; k++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, s: 0.002 + Math.random() * 0.004 });
-    function rs() { fb.width = window.innerWidth; fb.height = window.innerHeight; }
-    window.addEventListener('resize', rs); rs();
-    function drawFB() {
-      var hy = fb.height * 0.56;
-      var sky = ctx.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, '#140206'); sky.addColorStop(1, '#881337');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, fb.width, hy);
-      ctx.fillStyle = '#ffe4e6'; ctx.fillRect(0, hy, fb.width, fb.height - hy);
-      ctx.fillStyle = '#7f1d1d';
-      ctx.beginPath(); ctx.moveTo(fb.width * 0.42, hy); ctx.lineTo(fb.width * 0.58, hy); ctx.lineTo(fb.width * 0.52, hy * 0.72); ctx.lineTo(fb.width * 0.48, hy * 0.72); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН БАЯР 2027', fb.width / 2, hy - 28);
-      ctx.fillStyle = '#fff';
-      for (var i = 0; i < flakes.length; i++) {
-        flakes[i].y += flakes[i].s; if (flakes[i].y > 1) { flakes[i].y = 0; flakes[i].x = Math.random(); }
-        ctx.beginPath(); ctx.arc(flakes[i].x * fb.width, flakes[i].y * fb.height, flakes[i].r, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(drawFB);
+      useWebGL = true;
+      animate();
+      return true;
+    } catch (e) {
+      return false;
     }
-    drawFB();
+  }
+
+  function initFallback2D() {
+    var canvas = document.getElementById('fallbackCanvas');
+    canvas.style.display = 'block';
+    var ctx = canvas.getContext('2d');
+    var flakes = [];
+    for (var i = 0; i < 90; i++) {
+      flakes.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: 1.5 + Math.random() * 3, s: 0.6 + Math.random() * 1.4 });
+    }
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+    function loop() {
+      ctx.fillStyle = '#1b030a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.s;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
   }
 
   buildStage();
+  if (!init3D()) initFallback2D();
 </script>
 </body>
 </html>
