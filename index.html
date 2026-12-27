@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ХҮНС КОМПЛЕКС ХХК — Талархлын баяр 2027</title>
+<title>ХҮНС КОМПЛЕКС ХХК — 3D Талархлын баяр 2027</title>
 <meta property="og:title" content="ХҮНС КОМПЛЕКС ХХК — Талархлын баяр 2027">
-<meta property="og:description" content="Хүнс Комплекс ХХК-ийн ажилчид, хамт олонд зориулсан талархлын баярын урилга ба 35 жилийн ойн мэндчилгээ.">
+<meta property="og:description" content="Хүнс Комплекс ХХК-ийн ажилчид, хамт олонд зориулсан 3D талархлын баярын урилга ба 35 жилийн ойн мэндчилгээ.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -19,46 +19,46 @@
 
   .top {
     position: fixed; top: max(10px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 20;
-    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
     padding: 0 12px; pointer-events: none;
   }
   .logos {
     pointer-events: auto; display: flex; align-items: center; gap: 10px;
-    background: rgba(255, 255, 255, 0.96); padding: 6px 14px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96); padding: 5px 14px; border-radius: 14px;
     border: 2px solid #fbbf24; box-shadow: 0 8px 25px rgba(153, 27, 27, 0.65);
   }
-  .logos img { height: 30px; width: auto; display: block; }
-  .ln { width: 1.5px; height: 22px; background: #cbd5e1; }
+  .logos img { height: 28px; width: auto; display: block; }
+  .ln { width: 1.5px; height: 20px; background: #cbd5e1; }
   .bar { pointer-events: auto; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: center; }
   .pill {
-    background: rgba(69, 10, 18, 0.88); border: 1px solid #fbbf24;
-    color: #fde68a; padding: 5px 12px; border-radius: 99px;
-    font-size: 11.5px; font-weight: 700; backdrop-filter: blur(8px);
+    background: rgba(69, 10, 18, 0.85); border: 1px solid #fbbf24;
+    color: #fde68a; padding: 4px 11px; border-radius: 99px;
+    font-size: 11px; font-weight: 700; backdrop-filter: blur(8px);
   }
   .sbtn {
     cursor: pointer; background: linear-gradient(135deg, #fde047, #f59e0b);
     border: none; color: #3b0710;
-    padding: 5px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
+    padding: 4px 11px; border-radius: 99px; font-size: 11px; font-weight: 800;
   }
   .worker-badge {
     pointer-events: auto; max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background: rgba(153, 27, 27, 0.92); border: 1px solid #fbbf24;
-    color: #fef08a; padding: 5px 14px; border-radius: 99px;
+    background: rgba(153, 27, 27, 0.88); border: 1px solid #fbbf24;
+    color: #fef08a; padding: 4px 13px; border-radius: 99px;
     font-size: 11.5px; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
   }
 
   .stage {
     position: fixed; inset: 0; z-index: 15;
     display: flex; align-items: flex-end; justify-content: center;
-    padding: 14px 14px max(16px, env(safe-area-inset-bottom)); pointer-events: none;
+    padding: 12px 12px max(14px, env(safe-area-inset-bottom)); pointer-events: none;
   }
   .card {
-    display: none; pointer-events: auto; width: 100%; max-width: 580px;
-    background: linear-gradient(165deg, rgba(76, 5, 25, 0.86), rgba(34, 3, 11, 0.92));
+    display: none; pointer-events: auto; width: 100%; max-width: 560px;
+    background: linear-gradient(165deg, rgba(76, 5, 25, 0.78), rgba(34, 3, 11, 0.86));
     border: 1.5px solid rgba(251, 191, 36, 0.85);
-    border-radius: 22px; padding: 17px 20px; text-align: center;
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(225, 29, 72, 0.3);
-    backdrop-filter: blur(12px);
+    border-radius: 20px; padding: 15px 18px; text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(225, 29, 72, 0.25);
+    backdrop-filter: blur(10px);
     animation: cardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .card.on { display: block; }
@@ -69,27 +69,27 @@
   .tag {
     display: inline-block; background: rgba(225, 29, 72, 0.45);
     border: 1px solid #fbbf24; color: #fef08a;
-    font-size: 10.5px; font-weight: 700; padding: 4px 12px;
-    border-radius: 99px; margin-bottom: 7px; letter-spacing: 0.4px;
+    font-size: 10px; font-weight: 700; padding: 3px 11px;
+    border-radius: 99px; margin-bottom: 6px; letter-spacing: 0.4px;
   }
-  h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(17px, 3.8vw, 23px); line-height: 1.25; margin-bottom: 7px; color: #fde047; }
-  p { font-size: clamp(13px, 2.3vw, 14px); line-height: 1.55; color: #fff1f2; margin-bottom: 12px; }
-  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 6px; }
+  h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(16px, 3.6vw, 21px); line-height: 1.25; margin-bottom: 6px; color: #fde047; }
+  p { font-size: clamp(12.5px, 2.2vw, 13.5px); line-height: 1.5; color: #fff1f2; margin-bottom: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 4px; }
   .actions { display: flex; gap: 8px; }
   .nbtn, .gbtn {
-    cursor: pointer; border: none; border-radius: 13px;
-    font-size: 13.5px; font-weight: 800; padding: 12px 14px;
+    cursor: pointer; border: none; border-radius: 12px;
+    font-size: 13px; font-weight: 800; padding: 11px 13px;
     transition: transform 0.14s ease;
   }
   .nbtn { flex: 1; width: 100%; background: linear-gradient(135deg, #fde047, #d97706); color: #2b040a; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45); }
-  .gbtn { background: rgba(255, 255, 255, 0.12); color: #fef08a; border: 1px solid rgba(251, 191, 36, 0.65); }
+  .gbtn { background: rgba(255, 255, 255, 0.14); color: #fef08a; border: 1px solid rgba(251, 191, 36, 0.65); }
   .nbtn:active, .gbtn:active { transform: scale(0.97); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; text-align: left; }
-  .box { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; text-align: left; }
+  .box { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 11px; padding: 8px 10px; font-size: 11.5px; line-height: 1.45; }
   .box b { color: #fde047; display: block; margin-bottom: 2px; }
-  .box-greeting { color: #fde68a; font-style: italic; margin-top: 5px; display: block; }
-  .wish { background: rgba(225, 29, 72, 0.42); border: 1px solid #fbbf24; border-radius: 10px; padding: 10px 12px; font-size: 12.2px; font-weight: 600; color: #fef08a; margin: 8px 0 12px; line-height: 1.55; }
-  @media (max-width: 640px) { .choices, .grid { grid-template-columns: 1fr; } .card { padding: 15px; } }
+  .box-greeting { color: #fde68a; font-style: italic; margin-top: 4px; display: block; }
+  .wish { background: rgba(225, 29, 72, 0.42); border: 1px solid #fbbf24; border-radius: 10px; padding: 9px 11px; font-size: 11.8px; font-weight: 600; color: #fef08a; margin: 7px 0 10px; line-height: 1.5; }
+  @media (max-width: 640px) { .choices, .grid { grid-template-columns: 1fr; } .card { padding: 13px; } }
 </style>
 </head>
 <body>
@@ -109,7 +109,7 @@
     <span class="pill" id="trackPill">4 алба</span>
     <button type="button" class="sbtn" id="sbtn">🔇 Дуу асаах</button>
   </div>
-  <div class="worker-badge" id="wbadge">👋 Талархлын баярын аяллаа эхлүүлэхийн тулд албаа сонгоорой</div>
+  <div class="worker-badge" id="wbadge">👋 Талархлын баярын 3D аяллаа эхлүүлэхийн тулд албаа сонгоорой</div>
 </div>
 
 <div class="stage" id="stage"></div>
@@ -130,50 +130,50 @@
     production: {
       label: 'Үйлдвэрлэлийн алба', suit: 0xb91c1c, hat: 0xfde047,
       steps: [
-        { tag: 'ТАЛАРХЛЫН БАЯР — ҮЙЛДВЭРЛЭЛ', title: 'Бидний бүтээдэг амт, бидний хамтын хөдөлмөр', text: 'Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү талархлын баярын урилга бол үйлдвэрлэлийн хамт олондоо зориулсан чин сэтгэлийн хүндэтгэл юм.', btn: '1-р дамжлага руу →', badge: '🏭 Үйлдвэрлэлийн хөтөч угтаж байна', cam: [0, 31], side: -1.45 },
-        { tag: '1-Р ДАМЖЛАГА — ТҮҮХИЙ ЭД, БЭЛТГЭЛ', title: 'Бүтээлийн эхлэл та бүхнээс', text: 'Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.', btn: '2-р дамжлага руу →', badge: '📦 Бэлтгэлийн шугамаас цааш дамжууллаа', cam: [0.9, 23.5], side: 1.45 },
-        { tag: '2-Р ДАМЖЛАГА — БОЛОВСРУУЛАЛТЫН ЦЕХ', title: 'Амтыг бүтээх ур чадвар', text: 'Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог.', btn: '3-р дамжлага руу →', badge: '⚙️ Боловсруулах цехээс цааш урьж байна', cam: [-0.9, 15.5], side: -1.45 },
-        { tag: '3-Р ДАМЖЛАГА — САВЛАХ, БЭЛЭН БОЛГОХ', title: 'Хэрэглэгчид хүрэх сүүлийн алхам', text: 'Бүтээгдэхүүн бүрийг савлаж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '🎁 Савлах хэсгээс баярын талбай руу хүргэлээ', cam: [0.6, 7.5], side: 1.45 }
+        { tag: 'ТАЛАРХЛЫН БАЯР — ҮЙЛДВЭРЛЭЛ', title: 'Бидний бүтээдэг амт, бидний хамтын хөдөлмөр', text: 'Өдөр бүр олон хүний хөдөлмөр нэг дор нэгдэж, Хүнс Комплексийн бүтээгдэхүүн хэрэглэгчдэд хүрдэг. Энэхүү талархлын баярын урилга бол үйлдвэрлэлийн хамт олондоо зориулсан чин сэтгэлийн хүндэтгэл юм.', btn: '1-р дамжлага руу →', badge: '🏭 Үйлдвэрлэлийн хөтөч угтаж байна', cam: [0, 31], side: -1.4 },
+        { tag: '1-Р ДАМЖЛАГА — ТҮҮХИЙ ЭД, БЭЛТГЭЛ', title: 'Бүтээлийн эхлэл та бүхнээс', text: 'Түүхий эдийг хүлээн авч, бэлтгэн, бүтээгдэхүүн үйлдвэрлэх эхний алхмыг та бүхэн эхлүүлдэг. Өдөр бүрийн хичээл зүтгэл, хариуцлагатай хөдөлмөрт тань баярлалаа.', btn: '2-р дамжлага руу →', badge: '📦 Бэлтгэлийн шугамаас цааш дамжууллаа', cam: [0.85, 23.5], side: 1.4 },
+        { tag: '2-Р ДАМЖЛАГА — БОЛОВСРУУЛАЛТЫН ЦЕХ', title: 'Амтыг бүтээх ур чадвар', text: 'Найрлага, жор, технологийн дагуу бүтээгдэхүүн бүрийг сэтгэл гарган бүтээдэг та бүхний хөдөлмөр компанийн үнэ цэнийг бий болгодог.', btn: '3-р дамжлага руу →', badge: '⚙️ Боловсруулах цехээс цааш урьж байна', cam: [-0.85, 15.5], side: -1.4 },
+        { tag: '3-Р ДАМЖЛАГА — САВЛАХ, БЭЛЭН БОЛГОХ', title: 'Хэрэглэгчид хүрэх сүүлийн алхам', text: 'Бүтээгдэхүүн бүрийг савлаж, бэлэн болгон хүргэх хүртэл та бүхний хөдөлмөр шингэдэг. Хэрэглэгчдийн ширээнд хүрэх амт бүрийн ард байдаг та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '🎁 Савлах хэсгээс баярын талбай руу хүргэлээ', cam: [0.55, 7.5], side: 1.4 }
       ]
     },
     quality: {
       label: 'Чанарын алба', suit: 0xf8fafc, hat: 0xdc2626,
       steps: [
-        { tag: 'ТАЛАРХЛЫН БАЯР — ЧАНАРЫН АЛБА', title: 'Чанарын ард байдаг хариуцлага', text: 'Сайн бүтээгдэхүүн зөвхөн үйлдвэрлэлээр бүтдэггүй. Ариун цэвэр, эрүүл ахуй, хяналтын төлөө өдөр бүр ажилладаг та бүхэндээ зориулан энэхүү талархлын баярын аяллыг бэлтгэлээ.', btn: '1-р дамжлага руу →', badge: '🔬 Чанарын албаны хөтөч угтаж байна', cam: [0, 31], side: -1.45 },
-        { tag: '1-Р ДАМЖЛАГА — ОРЦНЫ ХЯНАЛТЫН ПОСТ', title: 'Чанарыг баталгаажуулах нүд', text: 'Бүтээгдэхүүн бүрийн аюулгүй байдлыг анхааралтай хянаж, стандарт шаардлагыг мөрдүүлэх нь та бүхний чухал үүрэг.', btn: '2-р дамжлага руу →', badge: '🛡️ Хяналтын постоос дараагийн шат руу', cam: [0.9, 23.5], side: 1.45 },
-        { tag: '2-Р ДАМЖЛАГА — ЭРҮҮЛ АХУЙН ХЯНАЛТ', title: 'Цэвэр орчин, найдвартай үйлдвэрлэл', text: 'Үйлдвэрлэлийн орчин, тоног төхөөрөмжийн цэвэр байдлыг хангах өдөр тутмын хөдөлмөр тань үйлдвэрлэлийн найдвартай ажиллагааны үндэс юм.', btn: '3-р дамжлага руу →', badge: '🧼 Эрүүл ахуйн хэсгээс цааш урьж байна', cam: [-0.9, 15.5], side: -1.45 },
-        { tag: '3-Р ДАМЖЛАГА — ЭЦСИЙН БАТАЛГААЖУУЛАЛТ', title: 'Жижиг зүйл бүрт анхаарах нь', text: 'Бүтээгдэхүүний шалгалт бүрд нямбай хандаж, чанарыг сайжруулахад хувь нэмрээ оруулдаг та бүхний хөдөлмөр үнэтэй.', btn: 'Талархлын урилга руу →', badge: '✅ Чанарын хяналт баярын талбай руу хүргэлээ', cam: [0.6, 7.5], side: 1.45 }
+        { tag: 'ТАЛАРХЛЫН БАЯР — ЧАНАРЫН АЛБА', title: 'Чанарын ард байдаг хариуцлага', text: 'Сайн бүтээгдэхүүн зөвхөн үйлдвэрлэлээр бүтдэггүй. Ариун цэвэр, эрүүл ахуй, хяналтын төлөө өдөр бүр ажилладаг та бүхэндээ зориулан энэхүү талархлын баярын аяллыг бэлтгэлээ.', btn: '1-р дамжлага руу →', badge: '🔬 Чанарын албаны хөтөч угтаж байна', cam: [0, 31], side: -1.4 },
+        { tag: '1-Р ДАМЖЛАГА — ОРЦНЫ ХЯНАЛТЫН ПОСТ', title: 'Чанарыг баталгаажуулах нүд', text: 'Бүтээгдэхүүн бүрийн аюулгүй байдлыг анхааралтай хянаж, стандарт шаардлагыг мөрдүүлэх нь та бүхний чухал үүрэг.', btn: '2-р дамжлага руу →', badge: '🛡️ Хяналтын постоос дараагийн шат руу', cam: [0.85, 23.5], side: 1.4 },
+        { tag: '2-Р ДАМЖЛАГА — ЭРҮҮЛ АХУЙН ХЯНАЛТ', title: 'Цэвэр орчин, найдвартай үйлдвэрлэл', text: 'Үйлдвэрлэлийн орчин, тоног төхөөрөмжийн цэвэр байдлыг хангах өдөр тутмын хөдөлмөр тань үйлдвэрлэлийн найдвартай ажиллагааны үндэс юм.', btn: '3-р дамжлага руу →', badge: '🧼 Эрүүл ахуйн хэсгээс цааш урьж байна', cam: [-0.85, 15.5], side: -1.4 },
+        { tag: '3-Р ДАМЖЛАГА — ЭЦСИЙН БАТАЛГААЖУУЛАЛТ', title: 'Жижиг зүйл бүрт анхаарах нь', text: 'Бүтээгдэхүүний шалгалт бүрд нямбай хандаж, чанарыг сайжруулахад хувь нэмрээ оруулдаг та бүхний хөдөлмөр үнэтэй.', btn: 'Талархлын урилга руу →', badge: '✅ Чанарын хяналт баярын талбай руу хүргэлээ', cam: [0.55, 7.5], side: 1.4 }
       ]
     },
     engineering: {
       label: 'Инженер техникийн алба', suit: 0x0284c7, hat: 0xfbbf24,
       steps: [
-        { tag: 'ТАЛАРХЛЫН БАЯР — ИНЖЕНЕР ТЕХНИК', title: 'Тасралтгүй ажиллагааны тулгуур', text: 'Тоног төхөөрөмж, эрчим хүч, дулаан, автоматжуулалтын найдвартай байдлыг өдөр бүр хадгалдаг инженер техникийн багтаа талархъя.', btn: '1-р дамжлага руу →', badge: '🛠️ Инженерийн хөтөч угтаж байна', cam: [0, 31], side: -1.45 },
-        { tag: '1-Р ДАМЖЛАГА — ШУГАМЫН БЭЛЭН БАЙДАЛ', title: 'Нарийвчлал ба урьдчилан сэргийлэлт', text: 'Шугамын зогсолтгүй ажиллагаа, засвар үйлчилгээний цаг алдалгүй гүйцэтгэл нь үйлдвэрлэлийн хэмнэлийг тогтвортой байлгадаг.', btn: '2-р дамжлага руу →', badge: '⚙️ Тоног төхөөрөмжийн хэсгээс цааш дамжууллаа', cam: [0.9, 23.5], side: 1.45 },
-        { tag: '2-Р ДАМЖЛАГА — ЭРЧИМ ХҮЧ, ДУЛААН', title: 'Хүчдэлийн ард байдаг ухаан', text: 'Хүйтэн жавар, ачааллын үед ч дулаан, хөргөлт, цахилгааны тэнцвэрийг хангаж ажилладаг мэргэжлийн ур чадварыг тань үнэлж байна.', btn: '3-р дамжлага руу →', badge: '⚡ Эрчим хүч, дулааны хэсгээс цааш урьж байна', cam: [-0.9, 15.5], side: -1.45 },
-        { tag: '3-Р ДАМЖЛАГА — ТЕХНИК ШИНЭЧЛЭЛ', title: 'Ирээдүйн 35 жилийн хурд', text: 'Шинэ технологи, аюулгүй ажиллагааны соёлыг нэвтрүүлж, Хүнс Комплексийн хөгжлийг урагшлуулдаг та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '📐 Техник хяналт баярын талбай руу хүргэлээ', cam: [0.6, 7.5], side: 1.45 }
+        { tag: 'ТАЛАРХЛЫН БАЯР — ИНЖЕНЕР ТЕХНИК', title: 'Тасралтгүй ажиллагааны тулгуур', text: 'Тоног төхөөрөмж, эрчим хүч, дулаан, автоматжуулалтын найдвартай байдлыг өдөр бүр хадгалдаг инженер техникийн багтаа талархъя.', btn: '1-р дамжлага руу →', badge: '🛠️ Инженерийн хөтөч угтаж байна', cam: [0, 31], side: -1.4 },
+        { tag: '1-Р ДАМЖЛАГА — ШУГАМЫН БЭЛЭН БАЙДАЛ', title: 'Нарийвчлал ба урьдчилан сэргийлэлт', text: 'Шугамын зогсолтгүй ажиллагаа, засвар үйлчилгээний цаг алдалгүй гүйцэтгэл нь үйлдвэрлэлийн хэмнэлийг тогтвортой байлгадаг.', btn: '2-р дамжлага руу →', badge: '⚙️ Тоног төхөөрөмжийн хэсгээс цааш дамжууллаа', cam: [0.85, 23.5], side: 1.4 },
+        { tag: '2-Р ДАМЖЛАГА — ЭРЧИМ ХҮЧ, ДУЛААН', title: 'Хүчдэлийн ард байдаг ухаан', text: 'Хүйтэн жавар, ачааллын үед ч дулаан, хөргөлт, цахилгааны тэнцвэрийг хангаж ажилладаг мэргэжлийн ур чадварыг тань үнэлж байна.', btn: '3-р дамжлага руу →', badge: '⚡ Эрчим хүч, дулааны хэсгээс цааш урьж байна', cam: [-0.85, 15.5], side: -1.4 },
+        { tag: '3-Р ДАМЖЛАГА — ТЕХНИК ШИНЭЧЛЭЛ', title: 'Ирээдүйн 35 жилийн хурд', text: 'Шинэ технологи, аюулгүй ажиллагааны соёлыг нэвтрүүлж, Хүнс Комплексийн хөгжлийг урагшлуулдаг та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '📐 Техник хяналт баярын талбай руу хүргэлээ', cam: [0.55, 7.5], side: 1.4 }
       ]
     },
     finance: {
       label: 'Санхүүгийн алба', suit: 0x047857, hat: 0xfde047,
       steps: [
-        { tag: 'ТАЛАРХЛЫН БАЯР — САНХҮҮГИЙН АЛБА', title: 'Тогтвортой өсөлтийн тооцоолол', text: 'Үйлдвэрлэлийн төлөвлөлт, төсөв, санхүүгийн сахилга батыг өдөр бүр нягтлан хадгалдаг санхүүгийн албаныхандаа чин сэтгэлийн талархал хүргэе.', btn: '1-р дамжлага руу →', badge: '💼 Санхүүгийн хөтөч угтаж байна', cam: [0, 31], side: -1.45 },
-        { tag: '1-Р ДАМЖЛАГА — ӨРТӨГ, ТӨСӨВЛӨЛТ', title: 'Үнэ цэнийг бодитоор хэмжих нь', text: 'Түүхий эд, урсгал зардлын нарийн тооцоо нь бүтээгдэхүүн бүрийн чанар, өрсөлдөх чадварыг хамгаалдаг.', btn: '2-р дамжлага руу →', badge: '📊 Өртөг, төсөвлөлтөөс дараагийн шат руу', cam: [0.9, 23.5], side: 1.45 },
-        { tag: '2-Р ДАМЖЛАГА — НЯГТЛАН БОДОХ БҮРТГЭЛ', title: 'Итгэлцэл, ил тод байдал', text: 'Татвар, хууль эрх зүйн зохицуулалтын бүх тайлан бүртгэлийг цаг алдалгүй цэгцэлдэг та бүхний нямбай хөдөлмөр үнэтэй.', btn: '3-р дамжлага руу →', badge: '🧾 Бүртгэл, тайлангийн хэсгээс цааш урьж байна', cam: [-0.9, 15.5], side: -1.45 },
-        { tag: '3-Р ДАМЖЛАГА — САНХҮҮГИЙН УДИРДЛАГА', title: '35 жилийн суурь, шинэ эрин', text: 'Хүнс Комплекс ХХК-ийн урт хугацааны хөрөнгө оруулалт, хөгжлийн бодлогыг найдвартай түшиглэж яваа та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '📈 Санхүүгийн хяналт баярын талбай руу хүргэлээ', cam: [0.6, 7.5], side: 1.45 }
+        { tag: 'ТАЛАРХЛЫН БАЯР — САНХҮҮГИЙН АЛБА', title: 'Тогтвортой өсөлтийн тооцоолол', text: 'Үйлдвэрлэлийн төлөвлөлт, төсөв, санхүүгийн сахилга батыг өдөр бүр нягтлан хадгалдаг санхүүгийн албаныхандаа чин сэтгэлийн талархал хүргэе.', btn: '1-р дамжлага руу →', badge: '💼 Санхүүгийн хөтөч угтаж байна', cam: [0, 31], side: -1.4 },
+        { tag: '1-Р ДАМЖЛАГА — ӨРТӨГ, ТӨСӨВЛӨЛТ', title: 'Үнэ цэнийг бодитоор хэмжих нь', text: 'Түүхий эд, урсгал зардлын нарийн тооцоо нь бүтээгдэхүүн бүрийн чанар, өрсөлдөх чадварыг хамгаалдаг.', btn: '2-р дамжлага руу →', badge: '📊 Өртөг, төсөвлөлтөөс дараагийн шат руу', cam: [0.85, 23.5], side: 1.4 },
+        { tag: '2-Р ДАМЖЛАГА — НЯГТЛАН БОДОХ БҮРТГЭЛ', title: 'Итгэлцэл, ил тод байдал', text: 'Татвар, хууль эрх зүйн зохицуулалтын бүх тайлан бүртгэлийг цаг алдалгүй цэгцэлдэг та бүхний нямбай хөдөлмөр үнэтэй.', btn: '3-р дамжлага руу →', badge: '🧾 Бүртгэл, тайлангийн хэсгээс цааш урьж байна', cam: [-0.85, 15.5], side: -1.4 },
+        { tag: '3-Р ДАМЖЛАГА — САНХҮҮГИЙН УДИРДЛАГА', title: '35 жилийн суурь, шинэ эрин', text: 'Хүнс Комплекс ХХК-ийн урт хугацааны хөрөнгө оруулалт, хөгжлийн бодлогыг найдвартай түшиглэж яваа та бүхэнд баярлалаа.', btn: 'Талархлын урилга руу →', badge: '📈 Санхүүгийн хяналт баярын талбай руу хүргэлээ', cam: [0.55, 7.5], side: 1.4 }
       ]
     }
   };
 
   var state = { mode: 'home', track: 'production', idx: 0 };
-  var targetX = 0, targetZ = 36, workerSide = 1.45, pushPulse = 0, isFinale = false;
+  var targetX = 0, targetZ = 36, workerSide = 1.4, pushPulse = 0, isFinale = false;
   var stage = document.getElementById('stage');
 
   function buildStage() {
     var html = '<div class="card ' + (state.mode === 'home' ? 'on' : '') + '">'
       + '<div class="tag">✨ ХҮНС КОМПЛЕКС ХХК — ТАЛАРХЛЫН БАЯР 2027 ✨</div>'
       + '<h1>Талархлын баярын аяллаа аль албаар эхлүүлэх вэ?</h1>'
-      + '<p>Цасан ширхэг бударч, улаан бөмбөлөгөөр чимэглэсэн үйлдвэрлэлийн шат дамжлага бүхий 3D замаар Хүнс Комплекс ХХК-ийн хамт олны баярын урилгаар аялаарай.</p>'
+      + '<p>Цасан ширхэг бударч, улаан бөмбөлөгөөр чимэглэсэн үйлдвэрлэлийн 3D дамжлага бүхий замаар Хүнс Комплекс ХХК-ийн хамт олны баярын урилгаар аялаарай.</p>'
       + '<div class="choices">'
       + '<button type="button" class="nbtn" data-start="production">🏭 Үйлдвэрлэл</button>'
       + '<button type="button" class="nbtn" data-start="quality">🔬 Чанар</button>'
@@ -220,8 +220,8 @@
     var hint = document.getElementById('hint'), trackPill = document.getElementById('trackPill'), badge = document.getElementById('wbadge');
     if (state.mode === 'home') {
       hint.textContent = 'Эхлэл'; trackPill.textContent = '4 алба';
-      badge.textContent = '👋 Талархлын баярын аяллаа эхлүүлэхийн тулд албаа сонгоорой';
-      targetX = 0; targetZ = 36; workerSide = 1.45; isFinale = false;
+      badge.textContent = '👋 Талархлын баярын 3D аяллаа эхлүүлэхийн тулд албаа сонгоорой';
+      targetX = 0; targetZ = 36; workerSide = 1.4; isFinale = false;
     } else if (state.mode === 'tour') {
       var tr = TRACKS[state.track], st = tr.steps[state.idx];
       hint.textContent = 'Дамжлага ' + (state.idx + 1) + ' / ' + tr.steps.length;
@@ -232,7 +232,7 @@
     } else {
       hint.textContent = 'Талархлын урилга'; trackPill.textContent = TRACKS[state.track].label;
       badge.textContent = '🙏 Хүнс Комплекс ХХК — 2027 · 35 жил';
-      targetX = 0; targetZ = 1.5; workerSide = -1.6; isFinale = true;
+      targetX = 0; targetZ = 1.5; workerSide = -1.55; isFinale = true;
       applyWorkerColor(0x991b1b, 0xfde047);
       launchFireworkFn(); launchFireworkFn(); launchFireworkFn();
     }
@@ -410,7 +410,7 @@
     ctx.strokeStyle = '#d97706'; ctx.lineWidth = 7; ctx.strokeRect(3.5, 3.5, 313, 173);
     ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('ХҮНС КОМПЛЕКС ХХК', 160, 30);
-    ctx.fillStyle = '#4c0519'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillStyle = '#4c0519'; ctx.font = 'bold 25px sans-serif';
     ctx.fillText(label, 160, 102);
     ctx.fillStyle = '#9f1239'; ctx.font = '600 15px sans-serif';
     ctx.fillText(subLabel, 160, 142);
@@ -428,7 +428,6 @@
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(64, 64, 60, 0, Math.PI * 2); ctx.fill();
 
-    // Detailed 6-branch crystal snowflake
     ctx.strokeStyle = 'rgba(255,255,255,0.95)';
     ctx.lineCap = 'round';
     for (var i = 0; i < 6; i++) {
@@ -453,29 +452,29 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.18;
       container.appendChild(renderer.domElement);
 
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0x160208);
-      scene.fog = new THREE.FogExp2(0x22040d, 0.022);
+      scene.fog = new THREE.FogExp2(0x22040d, 0.021);
 
       var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 150);
       camera.position.set(0, 3.3, 41);
 
-      // Rich Festive Red & Gold Lighting
-      scene.add(new THREE.HemisphereLight(0xffe4e6, 0x3b0710, 0.9));
-      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.35);
+      // Festive Red & Gold Lighting
+      scene.add(new THREE.HemisphereLight(0xffe4e6, 0x3b0710, 0.95));
+      var dirLight = new THREE.DirectionalLight(0xfef08a, 1.4);
       dirLight.position.set(8, 18, 14);
       scene.add(dirLight);
 
-      [32, 23, 15, 7, -1].forEach(function (zPos) {
-        var rLight = new THREE.PointLight(0xe11d48, 1.4, 16);
+      [32, 23.5, 15.5, 7.5, -1].forEach(function (zPos) {
+        var rLight = new THREE.PointLight(0xe11d48, 1.5, 17);
         rLight.position.set(0, 4.2, zPos);
         scene.add(rLight);
       });
 
-      // Snowy Floor & Royal Red-Gold Production Pathway
+      // Snowy Floor & Royal Red-Gold Pathway
       var ground = new THREE.Mesh(
         new THREE.PlaneGeometry(140, 140),
         new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 })
@@ -492,7 +491,7 @@
       scene.add(pathMesh);
 
       var goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.18 });
-      var redOrbMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.5, metalness: 0.75, roughness: 0.15 });
+      var redOrbMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.55, metalness: 0.75, roughness: 0.15 });
       var steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.25 });
 
       var trimGeo = new THREE.BoxGeometry(0.15, 0.09, 56);
@@ -503,11 +502,11 @@
       });
 
       // Decorative Red Ornaments & Gold Pillars along the Path
-      var orbGeo = new THREE.SphereGeometry(0.24, 18, 18);
+      var orbGeo = new THREE.SphereGeometry(0.25, 18, 18);
       var miniOrbGeo = new THREE.SphereGeometry(0.14, 14, 14);
       var floatingOrbs = [];
 
-      for (var z = 2; z <= 36; z += 4.2) {
+      for (var z = 2; z <= 36; z += 4.0) {
         [-2.25, 2.25].forEach(function (xSide) {
           var post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.35, 10), goldMat);
           post.position.set(xSide, 0.68, z);
@@ -540,7 +539,6 @@
           cap.position.y = 2.18 + i * 1.05;
           g.add(cap);
 
-          // Red ornaments around each tier
           for (var b = 0; b < 4; b++) {
             var ang = (b * Math.PI) / 2 + i * 0.6;
             var bauble = new THREE.Mesh(miniOrbGeo, b % 2 === 0 ? redOrbMat : goldMat);
@@ -553,12 +551,12 @@
         scene.add(g);
       }
 
-      for (var tz = -5; tz <= 39; tz += 4.6) {
+      for (var tz = -5; tz <= 39; tz += 4.5) {
         createDecoratedTree(-4.8 - Math.random() * 4.2, tz + (Math.random() - 0.5), 0.85 + Math.random() * 0.45);
         createDecoratedTree(4.8 + Math.random() * 4.2, tz + (Math.random() - 0.5), 0.85 + Math.random() * 0.45);
       }
 
-      // 3D Production Stages (Conveyors, Gears, Mixers, Packaging)
+      // 3D Production Stages (Animated Conveyors, Gears, Mixers, Packaging)
       var movingBoxes = [];
       var spinningGears = [];
 
@@ -567,37 +565,45 @@
       welcomeArch.position.set(0, 0, 31);
       var wTorus = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.14, 12, 32, Math.PI), goldMat);
       welcomeArch.add(wTorus);
-      for (var a = 0.25; a <= Math.PI - 0.25; a += 0.44) {
+      for (var a = 0.25; a <= Math.PI - 0.25; a += 0.42) {
         var hangOrb = new THREE.Mesh(orbGeo, redOrbMat);
         hangOrb.position.set(Math.cos(a) * 2.55, Math.sin(a) * 2.55 - 0.2, 0);
         welcomeArch.add(hangOrb);
+        floatingOrbs.push({ mesh: hangOrb, baseY: Math.sin(a) * 2.55 - 0.2, phase: a * 2 });
       }
       scene.add(welcomeArch);
 
       // Stage 1 (z = 23.5): Raw Material Preparation Conveyor Line
       var stage1 = new THREE.Group();
-      stage1.position.set(-2.65, 0, 23.5);
-      var convBase = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.85, 3.6), steelMat);
+      stage1.position.set(-2.6, 0, 23.5);
+      var convBase = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.85, 3.8), steelMat);
       convBase.position.y = 0.42;
       stage1.add(convBase);
-      var belt = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 3.7), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      var belt = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 3.9), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
       belt.position.y = 0.9;
       stage1.add(belt);
+      for (var rl = -1.6; rl <= 1.6; rl += 0.8) {
+        var roller = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.48, 12), goldMat);
+        roller.rotation.z = Math.PI / 2;
+        roller.position.set(0, 0.78, rl);
+        stage1.add(roller);
+        spinningGears.push({ mesh: roller, dir: 2.2, axis: 'x' });
+      }
       for (var bx = 0; bx < 3; bx++) {
         var box = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 0.55), bx === 1 ? redOrbMat : goldMat);
         box.position.set(0, 1.18, -1.2 + bx * 1.2);
         stage1.add(box);
         movingBoxes.push(box);
       }
-      var sign1 = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.1, 0.1), new THREE.MeshBasicMaterial({ map: makeProductTexture('1. БЭЛТГЭЛ ШАТ', 'Түүхий эд • Чанарын эхлэл', '#991b1b') }));
-      sign1.position.set(0, 2.35, 0);
+      var sign1 = new THREE.Mesh(new THREE.BoxGeometry(1.95, 1.1, 0.1), new THREE.MeshBasicMaterial({ map: makeProductTexture('1. БЭЛТГЭЛ ШАТ', 'Түүхий эд • Чанарын эхлэл', '#991b1b') }));
+      sign1.position.set(0, 2.4, 0);
       sign1.rotation.y = 0.35;
       stage1.add(sign1);
       scene.add(stage1);
 
       // Stage 2 (z = 15.5): Processing Tank & Rotating Gears
       var stage2 = new THREE.Group();
-      stage2.position.set(2.65, 0, 15.5);
+      stage2.position.set(2.6, 0, 15.5);
       var tank = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.9, 20), steelMat);
       tank.position.y = 0.95;
       stage2.add(tank);
@@ -609,17 +615,17 @@
         var gear = new THREE.Mesh(new THREE.TorusGeometry(0.45 - gIdx * 0.12, 0.09, 6, 8), goldMat);
         gear.position.set(-0.65 + gIdx * 0.65, 1.2 + gIdx * 0.45, 0.88);
         stage2.add(gear);
-        spinningGears.push({ mesh: gear, dir: gIdx === 0 ? 1 : -1 });
+        spinningGears.push({ mesh: gear, dir: gIdx === 0 ? 1.6 : -2.1, axis: 'z' });
       }
-      var sign2 = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.1, 0.1), new THREE.MeshBasicMaterial({ map: makeProductTexture('2. БОЛОВСРУУЛАЛТ', 'Жор технологи • Ур чадвар', '#b45309') }));
-      sign2.position.set(0, 2.65, 0);
+      var sign2 = new THREE.Mesh(new THREE.BoxGeometry(1.95, 1.1, 0.1), new THREE.MeshBasicMaterial({ map: makeProductTexture('2. БОЛОВСРУУЛАЛТ', 'Жор технологи • Ур чадвар', '#b45309') }));
+      sign2.position.set(0, 2.68, 0);
       sign2.rotation.y = -0.35;
       stage2.add(sign2);
       scene.add(stage2);
 
       // Stage 3 (z = 7.5): Packaging & Quality Dispatch Station
       var stage3 = new THREE.Group();
-      stage3.position.set(-2.65, 0, 7.5);
+      stage3.position.set(-2.6, 0, 7.5);
       var packPed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 2.4), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, metalness: 0.4, roughness: 0.3 }));
       packPed.position.y = 0.5;
       stage3.add(packPed);
@@ -627,11 +633,11 @@
       portal.position.set(0, 1.0, 0);
       stage3.add(portal);
       var giftBox = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.65), redOrbMat);
-      giftBox.position.set(0, 1.35, 0);
+      giftBox.position.set(0, 1.38, 0);
       stage3.add(giftBox);
-      spinningGears.push({ mesh: giftBox, dir: 0.6 });
-      var sign3 = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.1, 0.1), new THREE.MeshBasicMaterial({ map: makeProductTexture('3. САВЛАХ ХЭСЭГ', 'Дээд чанар • Бэлэн бүтээгдэхүүн', '#065f46') }));
-      sign3.position.set(0, 2.55, 0);
+      spinningGears.push({ mesh: giftBox, dir: 1.1, axis: 'y' });
+      var sign3 = new THREE.Mesh(new THREE.BoxGeometry(1.95, 1.1, 0.1), new THREE.MeshBasicMaterial({ map: makeProductTexture('3. САВЛАХ ХЭСЭГ', 'Дээд чанар • Бэлэн бүтээгдэхүүн', '#065f46') }));
+      sign3.position.set(0, 2.58, 0);
       sign3.rotation.y = 0.35;
       stage3.add(sign3);
       scene.add(stage3);
@@ -645,6 +651,7 @@
         var fOrb = new THREE.Mesh(orbGeo, redOrbMat);
         fOrb.position.set(Math.cos(fa) * 3.55, Math.sin(fa) * 3.55 - 0.25, 0);
         archGroup.add(fOrb);
+        floatingOrbs.push({ mesh: fOrb, baseY: Math.sin(fa) * 3.55 - 0.25, phase: fa * 3 });
       }
       var star = new THREE.Mesh(
         new THREE.OctahedronGeometry(0.95, 0),
@@ -654,7 +661,7 @@
       archGroup.add(star);
       scene.add(archGroup);
 
-      // Elegant 3D Companion Character (Guide who ushers each step forward)
+      // Elegant 3D Companion Character (Guide who walks & ushers each step forward)
       var worker = new THREE.Group();
       workerSuitMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.45 });
       workerHatMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 });
@@ -662,7 +669,6 @@
       var hairMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.6 });
       var eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
 
-      // Coat / Dress silhouette
       var skirtMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.48, 0.78, 18), workerSuitMat);
       skirtMesh.position.y = 0.55;
       worker.add(skirtMesh);
@@ -671,7 +677,6 @@
       torsoMesh.position.y = 1.18;
       worker.add(torsoMesh);
 
-      // Festive Red Scarf & Gold Belt
       var beltMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 18), goldMat);
       beltMesh.position.y = 0.94;
       worker.add(beltMesh);
@@ -681,28 +686,28 @@
       scarfMesh.position.y = 1.46;
       worker.add(scarfMesh);
 
-      // Head, Hair & Expressive Face
+      var headGroup = new THREE.Group();
+      headGroup.position.y = 1.74;
       var headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 20), skinMat);
-      headMesh.position.y = 1.74;
-      worker.add(headMesh);
+      headGroup.add(headMesh);
 
       var hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.29, 18, 18, 0, Math.PI * 2, 0, Math.PI * 0.65), hairMat);
-      hairBack.position.set(0, 1.77, -0.04);
+      hairBack.position.set(0, 0.03, -0.04);
       hairBack.rotation.x = -0.25;
-      worker.add(hairBack);
+      headGroup.add(hairBack);
 
       [-0.09, 0.09].forEach(function (ex) {
         var eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), eyeMat);
-        eye.position.set(ex, 1.76, 0.24);
-        worker.add(eye);
+        eye.position.set(ex, 0.02, 0.24);
+        headGroup.add(eye);
       });
 
       var hatMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.31, 0.16, 18), workerHatMat);
-      hatMesh.position.set(0, 1.98, 0);
+      hatMesh.position.set(0, 0.24, 0);
       hatMesh.rotation.z = -0.08;
-      worker.add(hatMesh);
+      headGroup.add(hatMesh);
+      worker.add(headGroup);
 
-      // Arms (Right arm gestures forward to pass to the next stage)
       var armGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.58, 10);
       var leftArm = new THREE.Mesh(armGeo, workerSuitMat);
       leftArm.position.set(-0.36, 1.18, 0);
@@ -721,15 +726,10 @@
       rightArmGroup.add(handGlow);
       worker.add(rightArmGroup);
 
-      worker.position.set(1.45, 0, 36);
+      worker.position.set(1.4, 0, 36);
       scene.add(worker);
 
       // Snowfall Particles
-      var snowCount = 900;
+      var snowCount = 950;
       var snowPos = new Float32Array(snowCount * 3);
-      for (var i = 0; i < snowCount; i++) {
-        snowPos[i * 3] = (Math.random() - 0.5) * 48;
-        snowPos[i * 3 + 1] = Math.random() * 24;
-        snowPos[i * 3 + 2] = Math.random() * 56 - 10;
-      }
-      
+      for (var i = 0; i < snowCount; i++)
