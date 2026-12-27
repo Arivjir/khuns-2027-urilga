@@ -114,7 +114,6 @@
 
 <div class="stage" id="stage"></div>
 
-<script src="https://cloudflare.com"></script>
 <script>
   function checkLogos() {
     var imgs = document.querySelectorAll('#logoWrap img'), visible = 0;
@@ -259,6 +258,9 @@
       el.addEventListener('click', function () { state.mode = 'tour'; state.idx = 0; pushPulse = 1; buildStage(); });
     });
   }
+
+  // Show UI buttons immediately even before 3D script finishes loading
+  buildStage();
 
   var bgm = document.getElementById('bgm');
   var sbtn = document.getElementById('sbtn');
@@ -732,4 +734,19 @@
       // Snowfall Particles
       var snowCount = 950;
       var snowPos = new Float32Array(snowCount * 3);
-      for (var i = 0; i < snowCount; i++)
+      for (var i = 0; i < snowCount; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * 48;
+        snowPos[i * 3 + 1] = Math.random() * 24;
+        snowPos[i * 3 + 2] = Math.random() * 56 - 10;
+      }
+      var snowGeo = new THREE.BufferGeometry();
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      var snowMat = new THREE.PointsMaterial({
+        size: 0.45, map: makeSnowflakeTexture(), transparent: true, opacity: 0.92, depthWrite: false
+      });
+      var snowPoints = new THREE.Points(snowGeo, snowMat);
+      scene.add(snowPoints);
+
+      // Step Transition Sparkles & Fireworks System
+      var fireworks = [];
+      function createBurst(ox
